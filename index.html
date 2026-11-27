@@ -20,7 +20,7 @@
   --back1:#3d5a4a; --back2:#2c4436; --gold:#b98a3a;
   --s-principio:#b98a3a; --s-ar:#4f86a6; --s-despertar:#c8743a; --s-bicho:#5f8a4a;
   --s-postura:#2f8a80; --s-caminho:#7a7a2a; --s-chao:#a65a3f; --s-forca:#94455f; --s-equilibrio:#7d63a3; --s-repouso:#4a5a86;
-  --o-bg:#3f7fa3; --o-gn:#a65a3f; --o-io:#a07a1e; --o-ca:#94455f;
+  --o-bg:#3f7fa3; --o-gn:#a65a3f; --o-io:#a07a1e; --o-ca:#94455f; --o-mn:#6e5a2e; --o-ip:#4f5f8f;
   --shadow:0 2px 6px rgba(43,38,32,.12),0 8px 24px rgba(43,38,32,.10);
 }
 @media (prefers-color-scheme:dark){
@@ -29,7 +29,7 @@
     --back1:#2f4a3c; --back2:#22362b; --shadow:0 2px 6px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);
     --s-principio:#d0a457; --s-ar:#72a8c8; --s-despertar:#e0915a; --s-bicho:#86b46e;
     --s-postura:#5bb3a8; --s-caminho:#b5b55c; --s-chao:#cd7d60; --s-forca:#c8738f; --s-equilibrio:#a48cc9; --s-repouso:#8193c4;
-    --o-bg:#72a8c8; --o-gn:#cd7d60; --o-io:#d0a457; --o-ca:#c8738f;
+    --o-bg:#72a8c8; --o-gn:#cd7d60; --o-io:#d0a457; --o-ca:#c8738f; --o-mn:#c4a46a; --o-ip:#8f9fd0;
   }
 }
 *{box-sizing:border-box}
@@ -198,7 +198,7 @@ dialog.aula[open]{display:flex}
 .fig .eq{stroke:var(--muted);stroke-width:2.4;fill:none;stroke-linecap:round}
 .fig rect.eq{fill:color-mix(in srgb,var(--muted) 16%,transparent);stroke-width:1.6}
 .fig circle.eq{stroke-width:1.8}
-.fig .eq.cheio{fill:var(--muted)}
+.fig .eq.cheio,.fig .eq.bola{fill:var(--muted)}
 .fig .eq.fino{stroke-width:1.3}
 .fig .tracejado{stroke-dasharray:3 2}
 .emblem{min-height:0;padding:4px 0}
@@ -227,6 +227,92 @@ dialog.aula[open]{display:flex}
 @keyframes pulsa{50%{opacity:.35}}
 .j-msg{font-size:14px;color:var(--muted);margin-top:8px}
 .jornada.festa .j-msg b{color:var(--gold)}
+.d-grupo{margin-bottom:26px}
+.d-grupo h2{font-size:22px;margin:0 0 6px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.d-grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;margin:8px 0 18px}
+.d-cat{font-size:17px;margin:14px 0 0;color:var(--muted);font-family:"Source Sans 3",system-ui,sans-serif;text-transform:uppercase;letter-spacing:.06em}
+.d-cat .small{text-transform:none;letter-spacing:0}
+.d-eq{color:var(--muted)}
+.d-eq.falta{color:var(--s-chao)}
+.desafio{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.desafio.ativo{border-top:5px solid var(--gold)}
+.desafio p{margin:0}
+.d-cab{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.d-cab h3{margin:0;font-size:19px}
+.d-hoje{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.d-tempo{font-family:Fraunces,Georgia,serif;font-size:34px;font-variant-numeric:tabular-nums}
+.d-hoje b{color:var(--back1)}
+.d-barra-hoje{height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.d-barra-hoje i{display:block;height:100%;background:var(--gold);border-radius:99px;transition:width .8s}
+.d-btns{display:flex;flex-wrap:wrap;gap:8px}
+.desafio.rodando [data-acao="cron"]{background:var(--gold);border-color:var(--gold)}
+.d-dias{height:12px}
+.d-rodape{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center}
+.link{background:none;border:0;color:var(--muted);text-decoration:underline;font:inherit;font-size:13px;cursor:pointer;padding:0}
+.d-dica{border-left:3px solid var(--line);padding-left:8px}
+.d-ok{color:var(--back1);font-weight:600}
+.guia{display:flex;align-items:center;gap:14px;font-family:Fraunces,Georgia,serif;font-size:20px;color:var(--s-ar)}
+.bolha{width:46px;height:46px;border-radius:50%;background:color-mix(in srgb,var(--s-ar) 30%,transparent);border:2px solid var(--s-ar);animation:respira 10s ease-in-out infinite}
+@keyframes respira{0%,100%{transform:scale(.55)}50%{transform:scale(1)}}
+#t-srt{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:10px}
+#t-srt>p{margin:0 0 10px}
+.t-status{font-weight:600}
+.t-status.devido{color:var(--gold)}
+.t-form summary{cursor:pointer;font-weight:600;margin-bottom:8px}
+.t-campos{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px 16px;align-items:end;margin:8px 0}
+.t-chk{font-size:14px;display:flex;gap:6px;align-items:center}
+.t-nota{font-size:18px;margin:6px 0 10px}
+.t-nota b{font-family:Fraunces,Georgia,serif;font-size:28px}
+.t-hist{display:grid;gap:4px;margin-top:12px}
+.t-hist div{display:grid;grid-template-columns:70px 1fr 34px;gap:8px;align-items:center;font-size:13px}
+.t-hist i{height:10px;border-radius:99px;background:var(--s-chao);display:block}
+.t-hist b{text-align:right}
+.conquistas{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin-top:10px}
+.conq{background:var(--paper);border:1px dashed var(--line);border-radius:12px;padding:12px 8px;text-align:center;display:flex;flex-direction:column;gap:4px;align-items:center;opacity:.6}
+.conq.ganha{opacity:1;border-style:solid;border-color:var(--cc)}
+.c-ico{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-family:Fraunces,Georgia,serif;font-size:17px;color:var(--muted);border:2px solid var(--line)}
+.c-ico svg{width:24px;height:24px}
+.conq.ganha .c-ico{background:var(--cc);border-color:var(--cc);color:#fff}
+.conq b{font-size:13.5px;line-height:1.2}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:50;background:var(--ink);color:var(--paper);padding:12px 18px;border-radius:12px;box-shadow:var(--shadow);font-weight:600;max-width:calc(100% - 32px);cursor:pointer}
+.r-ctrl{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:10px 16px 16px;border-top:1px solid var(--line)}
+.r-ctrl .btn{padding:12px 16px}
+dialog.resp{--c:var(--s-ar)}
+.r-topo{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:12px 0 18px}
+.r-box{border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;font-size:15px}
+.r-box h3,.r-nivel h3{margin:0;font-size:18px}
+.r-box p{margin:0}
+.r-bolt b{font-family:Fraunces,Georgia,serif;font-size:30px;color:var(--s-ar)}
+.r-ref{display:flex;align-items:center;gap:10px}
+.r-ref b{font-family:Fraunces,Georgia,serif;font-size:22px;min-width:40px;text-align:center}
+.r-nivel{border:1px solid var(--line);border-left:5px solid var(--s-ar);border-radius:12px;padding:12px 14px;margin-bottom:12px;font-size:15px}
+.r-nivel.bloq{border-left-color:var(--line);opacity:.75}
+.r-nivel p{margin:4px 0}
+.r-num{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--s-ar);color:#fff;font-size:14px;margin-right:8px}
+.r-nivel.bloq .r-num{background:var(--muted)}
+.r-falta{color:var(--gold)}
+.r-sessoes{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin-top:8px}
+.r-ses{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;font-weight:400;font-size:14px}
+.r-ses b{font-size:15px}
+.r-ses span{color:var(--muted);font-size:13px}
+.r-ses:disabled{opacity:.5;cursor:not-allowed}
+.r-hist{font-size:14px;color:var(--muted);padding-left:18px}
+.r-hist b{color:var(--ink)}
+.r-aviso{max-width:560px;margin:0 auto;display:flex;flex-direction:column;gap:12px;font-size:16px}
+.r-aviso .t-chk{font-size:16px;align-items:flex-start}
+.r-aviso .t-chk input{margin-top:5px}
+.r-sessao{display:flex;flex-direction:column;gap:8px;align-items:stretch}
+.r-prog{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-weight:600;font-size:15px}
+.r-fig{color:var(--s-ar);height:clamp(70px,14vh,120px)}
+.r-fig svg{width:100%;height:100%}
+.r-pacer{position:relative;width:min(62vw,280px);aspect-ratio:1;margin:4px auto}
+.r-bola{position:absolute;inset:0;border-radius:50%;background:color-mix(in srgb,var(--s-ar) 22%,transparent);border:3px solid var(--s-ar);transform:scale(.45);will-change:transform}
+.r-bola[data-fase="hold"],.r-bola[data-fase="holdout"]{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 18%,transparent)}
+.r-bola[data-fase="medida"]{border-color:var(--s-chao);background:color-mix(in srgb,var(--s-chao) 18%,transparent)}
+.r-txt{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 18%}
+.r-txt b{font-family:Fraunces,Georgia,serif;font-size:clamp(18px,4.5vw,24px);line-height:1.15}
+.r-txt span{font-family:Fraunces,Georgia,serif;font-size:clamp(28px,7vw,40px);font-variant-numeric:tabular-nums}
+.r-desc{text-align:center;color:var(--muted);font-size:16px;margin:0 auto;max-width:560px}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media (max-width:520px){.slot-label span+span{display:none}.spread{grid-template-columns:repeat(2,1fr);gap:12px}.front h3{font-size:15px}.front .meta{font-size:11px}.front .foco{font-size:10px}}
@@ -243,6 +329,7 @@ dialog.aula[open]{display:flex}
     <div class="tabs" role="tablist">
       <button role="tab" aria-selected="true" data-tab="dia">Tiragem do dia</button>
       <button role="tab" aria-selected="false" data-tab="baralho">Baralho completo</button>
+      <button role="tab" aria-selected="false" data-tab="desafios">Desafios</button>
     </div>
   </header>
 
@@ -285,7 +372,7 @@ dialog.aula[open]{display:flex}
     </div>
     <div class="retomar" id="retomar" role="status" hidden></div>
     <div class="eixos" id="eixos"></div>
-    <div class="start-row"><button class="btn primary" id="comecar" hidden>▶ Começar a prática</button><span class="small" id="estimativa"></span></div>
+    <div class="start-row"><button class="btn primary" id="comecar" hidden>▶ Começar a prática</button><button class="btn" id="abrir-resp">≋ Treino de respiração</button><span class="small" id="estimativa"></span></div>
     <div class="table">
       <div class="deck" id="deck"></div>
       <div class="spread" id="spread"></div>
@@ -322,6 +409,22 @@ dialog.aula[open]{display:flex}
     <div class="grid" id="grid"></div>
   </section>
 
+  <section id="tab-desafios" hidden>
+    <div class="d-grupo">
+      <h2>Desafios de 30 dias</h2>
+      <p class="small">Desafios extras, que correm junto com o baralho. Cada dia em que você atinge a meta conta um dia; os dias perdidos não zeram o desafio, só adiam o fim. Para começar, escolha um ou dois: é melhor concluir um desafio do que abandonar cinco.</p>
+      <div class="d-lista" id="d-lista"></div>
+    </div>
+    <div class="d-grupo">
+      <h2>Teste do mês: sentar e levantar</h2>
+      <div id="t-srt"></div>
+    </div>
+    <div class="d-grupo">
+      <h2>Conquistas <span class="small" id="c-resumo"></span></h2>
+      <div class="conquistas" id="conquistas"></div>
+    </div>
+  </section>
+
   <section class="about">
     <h2>Sobre o baralho</h2>
     <p>O Baralho do Movimento Natural é uma prática diária de movimento com o próprio corpo, organizada em cartas. A ideia de fundo é simples: o corpo aprende melhor quando se move por inteiro, guiado pela respiração, e quando cada dia alterna força e entrega, chão e equilíbrio, o gesto livre do bicho e a forma precisa da postura. Em vez de um treino fixo, o baralho propõe a cada dia uma aula diferente, completa e sorteada. As cartas dizem o que fazer e como fazer, nunca o quanto é preciso aguentar.</p>
@@ -333,19 +436,31 @@ dialog.aula[open]{display:flex}
     <p>O <b>eixo temático</b> define a qualidade que a prática cultiva: força, flexibilidade, fluidez, equilíbrio, calma ou energia. O <b>eixo de foco</b> define a região do corpo que recebe mais atenção: coluna, quadril, ombros e braços, centro, pernas e pés, ou o corpo inteiro. O <b>eixo de nível</b> define o alvo de dificuldade: as cartas desse nível ganham peso, as mais fáceis completam a aula e as mais difíceis ficam de fora. No nível desafiador, a aula traz em geral até duas cartas desafiadoras. Cada carta tem um ou dois temas e um ou dois focos, e as que combinam com os eixos do dia têm mais chance de sair. Tema e foco podem ser escolhidos, deixados livres ou sorteados pelo próprio baralho.</p>
     <h3>Durante a prática</h3>
     <p>Depois da tiragem, “Começar a prática” abre o modo aula: uma carta por vez, em letra grande, com cronômetro, temporizadores de 30 segundos, 1 minuto ou da dose da carta, e um aviso sonoro ao fim. A tela fica acesa enquanto o modo aula estiver aberto, nos navegadores que permitem. A duração mostrada é uma estimativa feita a partir das doses de cada carta, e o seu ritmo decide o resto. As figuras das cartas são esquemáticas: mostram o momento principal de cada movimento, visto de lado ou de frente. O membro mais claro é o do lado de lá do corpo. Para os detalhes, valem os passos escritos.</p>
+    <h3>Desafios e conquistas</h3>
+    <p>A aba Desafios traz desafios extras de 30 dias, que correm junto com o baralho, em três grupos. No corpo: Cócoras 30/30 (inspirado em Ido Portal), Pendurar todo dia, Uma perna só, Prancha somada e Flexões espalhadas. Na mente e na respiração: Respiração lenta, Meditação diária e Acordar sem tela. No dia a dia: Chão sem mãos, Lanches de movimento, Descalço, Caminhada ao ar livre e Viver no chão. Os de tempo têm um cronômetro que soma o tempo do dia; os de repetições, um contador. Uma vez por mês, o teste de sentar e levantar dá uma nota de 0 a 10, para acompanhar a evolução. As conquistas reconhecem o caminho: completar todas as cartas de um naipe, atingir as metas da jornada, recomeçar depois de uma pausa, concluir um desafio.</p>
+    <h3>Treino de respiração</h3>
+    <p>O botão “Treino de respiração” abre sessões guiadas: um círculo cresce na inspiração, para nas retenções e diminui na expiração, com som e vibração a cada troca de fase. Movimentos simples, como o gato, as asas e as torções, entram onde ajudam a abrir as costelas e a coluna. São cinco níveis: fundamentos; ritmo e proporções; retenções (kumbhaka); tolerância ao CO2 (respiração reduzida, tabelas e caminhadas sem ar); e práticas intensas (respiração cíclica com retenção, bhastrika e tabelas de O2). Cada nível se abre com oito sessões do anterior e, a partir do terceiro, com o teste BOLT; quem já tem experiência pode liberar todos. As retenções medidas ficam registradas, sem metas a bater. Nas práticas dos níveis 4 e 5: sempre sentado ou deitado, nunca na água ou dirigindo, e não com gestação, epilepsia, doença cardiovascular, hipertensão não controlada, transtorno de pânico, glaucoma ou descolamento de retina.</p>
     <h3>No celular</h3>
     <p>O baralho pode ser instalado como um aplicativo: abre em tela cheia, ganha um ícone na tela inicial e funciona sem internet depois da primeira abertura. No Android, com o Chrome, use o botão “Instalar no aparelho” quando ele aparecer, ou o menu ⋮ e depois “Instalar app” (ou “Adicionar à tela inicial”). No iPhone, abra no Safari, toque em Compartilhar e depois em “Adicionar à Tela de Início”. Ao fechar e reabrir, o baralho volta ao ponto em que você parou naquele dia. A barra de jornada, no topo, soma um dia a cada dia em que você marca ao menos uma carta como feita, rumo a metas de 7, 14, 21, 30, 45, 66 e 100 dias. Ela segue a regra “nunca falhe duas vezes”: faltar um dia não a interrompe, mas dois dias seguidos sem prática a recomeçam. O histórico fica guardado no próprio aparelho; para fazer uma cópia ou levá-lo a outro aparelho, use Exportar e Importar.</p>
     <h3>Equipamento, equilíbrio e memória</h3>
     <p>A prática pede só o corpo, mas algumas cartas aproveitam o que estiver à mão: parede, banco, mesa, porta, degrau, peso para carregar, um espaço livre para correr e saltar, barra, paralelas, argolas, corda ou elástico. O baralho sorteia apenas o que você marcou como disponível. Dentro da aula, três regras cuidam do corpo. Antes de uma carta exigente, o Despertar traz o preparo correspondente: punhos antes de apoios nas mãos, coluna antes de extensões fortes e rolamentos, tornozelos e joelhos antes de saltos, ombros antes de barras e argolas. A força alterna empurrar e puxar, e uma extensão forte da coluna tende a ser seguida de uma contrapostura no repouso. O baralho também guarda o que você marca como feito: as cartas recentes ficam mais raras por alguns dias e as que você ainda não fez aparecem com mais frequência. A Força é a exceção: suas cartas voltam depois de dois a quatro dias, porque é a repetição que faz progredir. Cada carta tem um campo de anotação para registrar repetições, degrau ou sensações, e as últimas anotações aparecem na próxima vez. O histórico fica neste navegador. Para levá-lo a outro aparelho ou guardar uma cópia, use Exportar e Importar no painel “Seu percurso”.</p>
-    <p class="small">O repertório conversa com tradições que também cultivam o movimento natural: a bioginástica de Orlando Cani, a ginástica natural de Álvaro Romano, a ioga e a calistenia. As pequenas etiquetas nas cartas (<span class="tag" style="color:var(--o-bg)">BG</span> <span class="tag" style="color:var(--o-gn)">GN</span> <span class="tag" style="color:var(--o-io)">IO</span> <span class="tag" style="color:var(--o-ca)">CA</span>) indicam esses parentescos. Cartas sem etiqueta são criações do próprio baralho.</p>
+    <p class="small">O repertório conversa com tradições que também cultivam o movimento natural: a bioginástica de Orlando Cani, a ginástica natural de Álvaro Romano, a ioga, a calistenia, o método natural de Georges Hébert e o MovNat de Erwan Le Corre, e a cultura de movimento de Ido Portal. As pequenas etiquetas nas cartas (<span class="tag" style="color:var(--o-bg)">BG</span> <span class="tag" style="color:var(--o-gn)">GN</span> <span class="tag" style="color:var(--o-io)">IO</span> <span class="tag" style="color:var(--o-ca)">CA</span> <span class="tag" style="color:var(--o-mn)">MN</span> <span class="tag" style="color:var(--o-ip)">IP</span>) indicam esses parentescos. Cartas sem etiqueta são criações do próprio baralho.</p>
     <p class="small">Atenção: esta é uma prática livre e não substitui orientação profissional. Respeite dores e limites, pule o que não couber no seu corpo hoje e procure um médico ou professor se tiver lesões, hipertensão, gestação, labirintite ou problemas de coluna.</p>
   </section>
 </div>
+
+<div class="toast" id="toast" role="status" hidden></div>
 
 <dialog id="modal">
   <div class="m-head"><div class="kicker" id="m-kick"></div><div class="m-fig" id="m-fig"></div><h2 id="m-title"></h2><div class="info" id="m-info"></div><div class="axes" id="m-axes"></div></div>
   <div class="m-body" id="m-body"></div>
   <div class="m-foot"><button class="btn" id="m-close">Fechar</button><button class="btn primary" id="m-done"></button></div>
+</dialog>
+
+<dialog id="resp" class="aula resp" aria-label="Treino de respiração">
+  <div class="a-top"><span id="r-titulo">Treino de respiração</span><button class="btn" id="r-sair">Sair</button></div>
+  <div class="a-card" id="r-corpo"></div>
+  <div class="r-ctrl" id="r-ctrl"></div>
 </dialog>
 
 <dialog id="aula" class="aula" aria-label="Modo aula">
@@ -382,7 +497,7 @@ const S = {
   repouso:{nome:"Repouso",cor:"--s-repouso",desc:"Relaxamento, alongamento final e integração.",
     svg:'<path d="M15.5 3.5A8.5 8.5 0 1 0 20.5 15 7 7 0 0 1 15.5 3.5z" fill="currentColor"/>'}
 };
-const ESC = {BG:{nome:"Bioginástica",cor:"--o-bg"},GN:{nome:"Ginástica Natural",cor:"--o-gn"},IO:{nome:"Ioga",cor:"--o-io"},CA:{nome:"Calistenia",cor:"--o-ca"}};
+const ESC = {BG:{nome:"Bioginástica",cor:"--o-bg"},GN:{nome:"Ginástica Natural",cor:"--o-gn"},IO:{nome:"Ioga",cor:"--o-io"},CA:{nome:"Calistenia",cor:"--o-ca"},MN:{nome:"Método natural e MovNat",cor:"--o-mn"},IP:{nome:"Ido Portal",cor:"--o-ip"}};
 const TEMAS = {forca:"Força",flex:"Flexibilidade",fluidez:"Fluidez",equil:"Equilíbrio",calma:"Calma",energia:"Energia"};
 const FOCOS = {coluna:"Coluna",quadril:"Quadril",ombros:"Ombros e braços",centro:"Centro (abdômen)",pernas:"Pernas e pés",inteiro:"Corpo inteiro"};
 const NIVEL = {1:"suave",2:"intermediário",3:"desafiador"};
@@ -392,13 +507,14 @@ const EQUIP = {
   barra:{nome:"Barra fixa",curto:"barra"}, paralelas:{nome:"Paralelas",curto:"paralelas"},
   argolas:{nome:"Argolas",curto:"argolas"}, corda:{nome:"Corda de pular",curto:"corda"},
   elastico:{nome:"Faixa elástica",curto:"elástico"}, degrau:{nome:"Degrau ou escada",curto:"degrau"},
-  peso:{nome:"Peso para carregar (mochila, garrafas)",curto:"peso"}, espaco:{nome:"Espaço livre (5 m ou mais)",curto:"espaço"}
+  peso:{nome:"Peso para carregar (mochila, garrafas)",curto:"peso"}, espaco:{nome:"Espaço livre (5 m ou mais)",curto:"espaço"},
+  bola:{nome:"Bola ou objeto macio para lançar",curto:"bola"}
 };
 const PRESETS = {
   corpo:{nome:"Só o corpo",eq:[]},
-  casa:{nome:"Casa",eq:["parede","banco","mesa","porta","peso"]},
-  kit:{nome:"Casa com acessórios",eq:["parede","banco","mesa","porta","peso","corda","elastico"]},
-  praca:{nome:"Praça ou parque",eq:["parede","banco","barra","paralelas","degrau","espaco"]},
+  casa:{nome:"Casa",eq:["parede","banco","mesa","porta","peso","bola"]},
+  kit:{nome:"Casa com acessórios",eq:["parede","banco","mesa","porta","peso","corda","elastico","bola"]},
+  praca:{nome:"Praça ou parque",eq:["parede","banco","barra","paralelas","degrau","espaco","bola"]},
   tudo:{nome:"Tudo",eq:Object.keys(EQUIP)}
 };
 
@@ -443,7 +559,7 @@ const C = [
 {n:"despertar",t:"Braços de chicote",o:"",l:1,te:"fluidez energia",fo:"coluna ombros",d:"1 min",p:["Em pé, pés afastados, joelhos macios.","Gire o tronco de um lado para o outro e deixe os braços soltos baterem no corpo como chicotes.","O movimento nasce dos pés e do quadril, não dos ombros.","Diminua aos poucos até parar."],r:"Expire a cada batida, sem prender o ar.",v:"Deixe os calcanhares girarem junto, como um pião."},
 {n:"despertar",t:"Círculos de quadril",o:"",l:1,te:"fluidez",fo:"quadril",d:"10 para cada lado",p:["Em pé, mãos na cintura, joelhos levemente dobrados.","Desenhe círculos amplos com o quadril, cabeça quieta sobre os ombros.","Aumente o círculo aos poucos e diminua de novo."],r:"Meio círculo inspirando, meio círculo expirando.",v:"Desenhe um oito deitado (∞) em vez de círculos."},
 {n:"despertar",t:"Sacudir",o:"",l:1,te:"energia",fo:"inteiro",d:"2 min",p:["Em pé, comece balançando as mãos, depois os braços inteiros.","Espalhe a vibração: ombros, tronco, quadril, pernas, um pé de cada vez.","No fim, o corpo inteiro treme solto, como um cão saindo da água.","Pare de repente e sinta o formigamento."],r:"Solta, com a boca entreaberta e suspiros.",v:"Sacuda com som: “ahhh” vibrando junto."},
-{n:"despertar",t:"Cócoras profunda",o:"IO",l:1,te:"flex",fo:"quadril pernas",d:"1 a 2 min",p:["Pés na largura dos ombros, pontas um pouco para fora.","Desça até sentar entre os calcanhares, mantendo-os no chão se possível.","Cotovelos por dentro dos joelhos e mãos juntas à frente do peito.","Balance de leve de um lado para o outro."],r:"Respire para as costas, deixando a lombar se abrir.",c:"Se o calcanhar subir, coloque algo dobrado embaixo dele.",v:"Da cócora, caminhe para frente sem levantar (veja o Pato)."},
+{n:"despertar",t:"Cócoras profunda",o:"IO·IP",l:1,te:"flex",fo:"quadril pernas",d:"1 a 2 min",p:["Pés na largura dos ombros, pontas um pouco para fora.","Desça até sentar entre os calcanhares, mantendo-os no chão se possível.","Cotovelos por dentro dos joelhos e mãos juntas à frente do peito.","Balance de leve de um lado para o outro."],r:"Respire para as costas, deixando a lombar se abrir.",c:"Se o calcanhar subir, coloque algo dobrado embaixo dele.",v:"Da cócora, caminhe para frente sem levantar (veja o Pato)."},
 {n:"despertar",t:"Espreguiçar",o:"",l:1,te:"flex calma",fo:"inteiro",d:"1 min",p:["Comece de olhos fechados, em pé ou deitado.","Espreguice como ao acordar: estique braços, pernas e tronco em direções diferentes.","Siga a vontade do corpo, sem forma certa.","Pode bocejar: o bocejo é bem-vindo."],r:"Inspire esticando, expire soltando com um suspiro.",v:"Espreguice em câmera lenta, por uma respiração inteira."},
 {n:"despertar",t:"Ombros em rodas",o:"",l:1,te:"fluidez",fo:"ombros",d:"10 para cada lado",p:["Braços soltos ao lado do corpo.","Suba os ombros até as orelhas, leve-os para trás, desça e traga à frente.","Depois inverta o sentido.","Termine com braços estendidos girando em círculos grandes, como hélices."],r:"Inspire subindo os ombros, expire descendo.",v:"Um braço gira para frente e o outro para trás."},
 {n:"despertar",t:"Inclinações laterais",o:"IO",l:1,te:"flex",fo:"coluna",d:"5 de cada lado",p:["Em pé, pés juntos, braço direito sobe pela lateral.","Incline o tronco para a esquerda, alongando todo o lado direito, do pé à ponta dos dedos.","Volte ao centro e troque o lado.","O quadril não foge: o tronco se arqueia como bambu."],r:"Inspire subindo o braço, expire inclinando.",v:"Cruze a perna do lado alongado por trás da outra."},
@@ -463,7 +579,7 @@ const C = [
 {n:"bicho",t:"Caranguejo",o:"CA",l:2,te:"forca",fo:"ombros quadril",d:"4 travessias",p:["Sentado, mãos no chão atrás do quadril com os dedos para fora, pés à frente.","Suba o quadril do chão.","Caminhe para trás, para frente e para os lados, com o quadril elevado.","Mantenha o pescoço neutro e o peito aberto."],r:"Contínua, sem prender o ar.",c:"Gire os dedos das mãos para os lados se os punhos reclamarem.",v:"Erga uma perna e uma mão opostas e segure por 3 respirações."},
 {n:"bicho",t:"Jacaré",o:"",l:3,te:"forca",fo:"ombros centro",d:"3 travessias curtas",p:["Em prancha baixa, cotovelos dobrados junto ao corpo, peito perto do chão.","Avance a mão direita e o pé esquerdo juntos, levando o joelho em direção ao cotovelo.","Troque o lado, rastejando para frente sem tocar o chão com o corpo.","O corpo fica baixo e longo como um jacaré."],r:"Expire a cada avanço.",c:"Exige muito de ombros e punhos. Nível suave: faça com os joelhos no chão.",v:"Rasteje para trás."},
 {n:"bicho",t:"Pato",o:"",l:2,te:"forca",fo:"pernas",d:"3 travessias",p:["Em cócoras, mãos nos joelhos ou à frente do peito.","Caminhe para frente sem levantar, um pé de cada vez.","Tronco ereto, olhar à frente.","Depois ande para trás."],r:"Curta e regular, seguindo os passos.",c:"Evite se tiver problemas nos joelhos; troque por cócoras parada.",v:"Ande de lado, como o macaco, mas sem usar as mãos."},
-{n:"bicho",t:"Andar do urso",o:"CA",l:2,te:"forca",fo:"centro ombros",d:"4 travessias",p:["De quatro, mãos sob os ombros e joelhos sob o quadril.","Suba os joelhos a um palmo do chão.","Ande para frente movendo mão e pé opostos juntos, joelhos sempre baixos.","Costas planas como uma mesa: um copo d’água não cairia."],r:"Ritmada, um ciclo por passo.",c:"Nível suave: segure a posição de joelhos suspensos por 3 respirações, sem andar.",v:"Ande para trás e para os lados."},
+{n:"bicho",t:"Andar do urso",o:"CA·MN",l:2,te:"forca",fo:"centro ombros",d:"4 travessias",p:["De quatro, mãos sob os ombros e joelhos sob o quadril.","Suba os joelhos a um palmo do chão.","Ande para frente movendo mão e pé opostos juntos, joelhos sempre baixos.","Costas planas como uma mesa: um copo d’água não cairia."],r:"Ritmada, um ciclo por passo.",c:"Nível suave: segure a posição de joelhos suspensos por 3 respirações, sem andar.",v:"Ande para trás e para os lados."},
 {n:"bicho",t:"Lagarta mede-palmo",o:"CA",l:2,te:"flex forca",fo:"pernas ombros",d:"6 repetições",p:["Em pé, dobre o tronco e ponha as mãos no chão à frente dos pés.","Caminhe com as mãos para frente até a prancha.","Agora caminhe com os pés em direção às mãos, com passos curtos, pernas o mais retas possível.","Repita, avançando como lagarta."],r:"Expire indo para a prancha, inspire trazendo os pés.",c:"Dobre os joelhos o quanto precisar.",v:"Na prancha, faça uma flexão antes de trazer os pés."},
 
 // ===== POSTURA (ioga) =====
@@ -541,7 +657,7 @@ const C = [
 C.push(
 {n:"despertar",t:"Pular corda",o:"CA",l:1,te:"energia",fo:"pernas",eq:"corda",d:"3 × 1 min",p:["Corda na altura das axilas quando pisada no meio.","Cotovelos junto ao corpo; o giro vem dos punhos, não dos braços.","Saltos baixos, na ponta dos pés, joelhos macios.","Descanse 30 s entre as séries."],r:"Ritmada e solta, pelo nariz enquanto der.",c:"Piso firme e não escorregadio. Sem corda, imite o gesto saltando no lugar.",v:"Alterne os pés, como uma corrida no lugar."},
 {n:"forca",t:"Tiros de corda",o:"CA",l:2,te:"energia forca",fo:"pernas",eq:"corda",d:"6 × 30 s",p:["Pule corda o mais rápido que conseguir com boa técnica por 30 segundos.","Descanse 30 segundos caminhando e respirando.","Repita, mantendo a mesma qualidade de saltos.","Pare se a técnica se desfizer."],r:"Recupere com expirações longas no intervalo.",c:"Evite se tiver dor nas canelas ou nos tornozelos.",v:"Inclua giros duplos (a corda passa duas vezes por salto)."},
-{n:"forca",t:"Pendurar na barra",o:"CA",l:1,te:"forca flex",fo:"ombros",eq:"barra|argolas",mv:"puxar",d:"3 × 20 a 40 s",p:["Segure a barra com as mãos na largura dos ombros e deixe o corpo pender.","Primeiro, pendure solto: ombros perto das orelhas, coluna alongando.","Depois, ative as escápulas: puxe os ombros para baixo sem dobrar os cotovelos.","Desça com os pés, sem saltar."],r:"Lenta; sinta as costelas se abrirem.",c:"Use um banco para subir e descer; não salte da barra alta.",v:"Pendure com uma mão por vez, apoiando os pés."},
+{n:"forca",t:"Pendurar na barra",o:"CA·MN",l:1,te:"forca flex",fo:"ombros",eq:"barra|argolas",mv:"puxar",d:"3 × 20 a 40 s",p:["Segure a barra com as mãos na largura dos ombros e deixe o corpo pender.","Primeiro, pendure solto: ombros perto das orelhas, coluna alongando.","Depois, ative as escápulas: puxe os ombros para baixo sem dobrar os cotovelos.","Desça com os pés, sem saltar."],r:"Lenta; sinta as costelas se abrirem.",c:"Use um banco para subir e descer; não salte da barra alta.",v:"Pendure com uma mão por vez, apoiando os pés."},
 {n:"forca",t:"Joelhos ao peito pendurado",o:"CA",l:2,te:"forca",fo:"centro",eq:"barra|argolas",d:"3 × 8",p:["Pendurado, escápulas ativas, corpo quieto.","Suba os joelhos em direção ao peito, arredondando a lombar.","Desça devagar, sem balançar.","Se balançar, pause entre as repetições."],r:"Expire subindo, inspire descendo.",c:"Nível suave: faça deitado (Elevação de pernas).",v:"Pernas estendidas até a horizontal."},
 {n:"forca",t:"Barra assistida com elástico",o:"CA",l:2,te:"forca",fo:"ombros",eq:"barra+elastico",mv:"puxar",d:"3 × 5",p:["Prenda o elástico na barra e apoie um pé ou joelho na alça.","Segure a barra, ative as escápulas.","Puxe até o queixo passar a barra; o elástico ajuda embaixo.","Desça devagar."],r:"Expire puxando, inspire descendo.",c:"Prenda o elástico com firmeza e desça da alça com cuidado.",v:"Troque por um elástico mais fino conforme ficar fácil."},
 {n:"forca",t:"Remada com elástico",o:"CA",l:1,te:"forca",fo:"ombros coluna",eq:"elastico",mv:"puxar",d:"3 × 12",p:["Prenda o elástico num ponto firme na altura do peito (ou pise nele e incline o tronco).","Braços estendidos à frente, segurando as pontas.","Puxe os cotovelos para trás, junto ao corpo, juntando as escápulas.","Volte devagar, resistindo ao elástico."],r:"Expire puxando, inspire voltando.",v:"Puxe para o alto, abrindo os cotovelos para fora (puxada ao rosto)."},
@@ -554,24 +670,32 @@ C.push(
 
 /* ---------- naipe Caminho (locomoção) ---------- */
 C.push(
-{n:"caminho",t:"Andar descalço, atento",o:"",l:1,te:"calma equil",fo:"pernas",d:"3 min",p:["Tire os calçados e caminhe devagar pelo espaço.","Sinta cada pé rolar: calcanhar, borda de fora, base dos dedos, dedão.","Se puder, passe por texturas diferentes: piso, tapete, grama, areia.","Olhar no horizonte, não nos pés."],r:"Natural, no ritmo dos passos.",c:"Cuidado com o chão: nada cortante ou escorregadio.",v:"No lugar: marche lentamente, sentindo cada parte do pé."},
+{n:"caminho",t:"Andar descalço, atento",o:"MN",l:1,te:"calma equil",fo:"pernas",d:"3 min",p:["Tire os calçados e caminhe devagar pelo espaço.","Sinta cada pé rolar: calcanhar, borda de fora, base dos dedos, dedão.","Se puder, passe por texturas diferentes: piso, tapete, grama, areia.","Olhar no horizonte, não nos pés."],r:"Natural, no ritmo dos passos.",c:"Cuidado com o chão: nada cortante ou escorregadio.",v:"No lugar: marche lentamente, sentindo cada parte do pé."},
 {n:"caminho",t:"Pontas e calcanhares",o:"",l:1,te:"forca equil",fo:"pernas",d:"4 × 10 passos",p:["Caminhe 10 passos na ponta dos pés, calcanhares bem altos.","Depois 10 passos só nos calcanhares, pontas dos pés para cima.","Alterne as duas formas, corpo alto, sem inclinar.","Braços soltos acompanhando."],r:"Regular, sem prender.",v:"No lugar: alterne subir na ponta e apoiar só os calcanhares."},
 {n:"caminho",t:"Bordas dos pés",o:"",l:1,te:"fluidez flex",fo:"pernas",d:"3 × 10 passos",p:["Caminhe apoiando as bordas de fora dos pés, solas voltadas uma para a outra.","Depois caminhe nas bordas de dentro.","Passos curtos e lentos, joelhos macios.","Termine sacudindo os tornozelos."],r:"Tranquila.",c:"Evite com entorse recente no tornozelo.",v:"Alterne borda de fora e de dentro a cada passo."},
 {n:"caminho",t:"Andar para trás",o:"",l:1,te:"equil",fo:"pernas",d:"4 travessias",p:["Caminhe para trás, tocando primeiro a ponta do pé.","Passos curtos, tronco ereto, olhar à frente.","Use a visão de lado para não bater em nada.","Acelere aos poucos se estiver seguro."],r:"Natural.",c:"Espaço livre atrás de você, sem degraus.",v:"Ande para trás de olhos fechados por alguns passos, com alguém olhando."},
-{n:"caminho",t:"Andar na linha",o:"",l:1,te:"equil calma",fo:"pernas",d:"4 travessias",p:["Escolha uma linha no chão: junta do piso, fita, borda de tapete ou meio-fio baixo.","Caminhe sobre ela, calcanhar encostando na ponta do outro pé.","Braços abertos, olhar adiante na linha.","Volte de costas."],r:"Lenta, um passo por respiração.",v:"Pare no meio, numa perna só, por três respirações."},
+{n:"caminho",t:"Andar na linha",o:"MN",l:1,te:"equil calma",fo:"pernas",d:"4 travessias",p:["Escolha uma linha no chão: junta do piso, fita, borda de tapete ou meio-fio baixo.","Caminhe sobre ela, calcanhar encostando na ponta do outro pé.","Braços abertos, olhar adiante na linha.","Volte de costas."],r:"Lenta, um passo por respiração.",v:"Pare no meio, numa perna só, por três respirações."},
 {n:"caminho",t:"Passo cruzado",o:"",l:2,te:"fluidez energia",fo:"quadril",eq:"espaco",d:"4 travessias",p:["Desloque-se de lado.","A perna de trás cruza alternadamente pela frente e por trás da outra.","O quadril gira, os ombros ficam de frente.","Comece devagar e aumente o ritmo."],r:"Ritmada.",v:"Faça mais baixo, com os joelhos bem dobrados."},
-{n:"caminho",t:"Trote leve",o:"",l:1,te:"energia",fo:"inteiro",d:"3 a 5 min",p:["Corra devagar, numa passada curta e leve.","Pise com o meio do pé, sem bater o calcanhar.","Braços dobrados a 90°, balançando para frente e para trás.","Ritmo em que ainda dá para conversar."],r:"Pelo nariz enquanto der; se precisar da boca, diminua.",v:"No lugar: trote sem sair do lugar, mesma postura."},
+{n:"caminho",t:"Trote leve",o:"MN",l:1,te:"energia",fo:"inteiro",d:"3 a 5 min",p:["Corra devagar, numa passada curta e leve.","Pise com o meio do pé, sem bater o calcanhar.","Braços dobrados a 90°, balançando para frente e para trás.","Ritmo em que ainda dá para conversar."],r:"Pelo nariz enquanto der; se precisar da boca, diminua.",v:"No lugar: trote sem sair do lugar, mesma postura."},
 {n:"caminho",t:"Joelhos altos",o:"",l:1,te:"energia forca",fo:"quadril centro",d:"4 × 20 s",p:["No lugar ou avançando devagar, eleve os joelhos até a altura do quadril.","Apoio na ponta dos pés, tronco ereto.","Braços opostos às pernas, como na corrida.","Descanse 20 s entre as séries."],r:"Curta e ritmada.",c:"Nível suave: marche elevando os joelhos, sem saltar.",v:"Avance pelo espaço mantendo o ritmo."},
 {n:"caminho",t:"Calcanhar ao glúteo",o:"",l:1,te:"energia flex",fo:"pernas",d:"4 × 20 s",p:["No lugar ou avançando devagar, leve os calcanhares em direção aos glúteos.","Joelhos apontando para o chão.","Ritmo leve e rápido, na ponta dos pés.","Braços acompanhando."],r:"Ritmada.",c:"Nível suave: um calcanhar de cada vez, caminhando.",v:"Alterne 10 s de joelhos altos e 10 s de calcanhar ao glúteo."},
 {n:"caminho",t:"Saltitos",o:"",l:1,te:"energia fluidez",fo:"pernas",eq:"espaco",d:"4 travessias",p:["Avance em saltitos alternados: passo e pulinho na mesma perna, depois na outra.","O braço oposto sobe junto com o joelho.","Saltos leves e elásticos, como uma criança brincando.","Volte caminhando."],r:"Solta.",v:"Saltite para trás ou de lado."},
-{n:"caminho",t:"Salto em distância",o:"",l:2,te:"forca energia",fo:"pernas",eq:"espaco",d:"3 × 5 saltos",p:["Pés na largura do quadril. Balance os braços para trás dobrando os joelhos.","Lance os braços à frente e salte o mais longe que puder com os dois pés.","Aterrisse macio, joelhos dobrados, sem barulho.","Pare firme por um segundo antes do próximo salto."],r:"Inspire ao carregar, expire no salto.",c:"Piso firme e sem obstáculos. Nível suave: saltos curtos, priorizando a aterrissagem.",v:"Aterrisse numa perna só."},
+{n:"caminho",t:"Salto em distância",o:"MN",l:2,te:"forca energia",fo:"pernas",eq:"espaco",d:"3 × 5 saltos",p:["Pés na largura do quadril. Balance os braços para trás dobrando os joelhos.","Lance os braços à frente e salte o mais longe que puder com os dois pés.","Aterrisse macio, joelhos dobrados, sem barulho.","Pare firme por um segundo antes do próximo salto."],r:"Inspire ao carregar, expire no salto.",c:"Piso firme e sem obstáculos. Nível suave: saltos curtos, priorizando a aterrissagem.",v:"Aterrisse numa perna só."},
 {n:"caminho",t:"Saltos de patinador",o:"CA",l:2,te:"energia equil",fo:"pernas quadril",d:"3 × 10 de cada lado",p:["Salte de lado de uma perna para a outra, como um patinador.","Aterrisse numa perna só, joelho dobrado, a outra perna cruzando atrás.","Braços balançam para o lado do salto.","Pare um instante em cada aterrissagem."],r:"Expire em cada aterrissagem.",c:"Nível suave: dê um passo largo em vez de saltar.",v:"Aumente a distância dos saltos."},
 {n:"caminho",t:"Amarelinha",o:"",l:2,te:"equil energia",fo:"pernas",d:"4 percursos",p:["Desenhe ou imagine um percurso de casas no chão.","Avance saltando numa perna só nas casas simples e com os dois pés nas duplas.","Na volta, troque a perna de apoio.","Aterrissagens leves e precisas."],r:"Natural.",v:"Percorra de olhos fixos num ponto à frente, sem olhar as casas."},
 {n:"caminho",t:"Rastejo",o:"",l:2,te:"forca fluidez",fo:"ombros centro",d:"4 travessias curtas",p:["Deitado de barriga para baixo, apoiado nos antebraços.","Avance puxando com um antebraço e empurrando com o joelho do lado oposto.","O corpo fica rente ao chão, quadril baixo.","Alterne os lados num ritmo contínuo."],r:"Expire a cada puxada.",c:"Use roupa que proteja cotovelos e joelhos, ou um piso macio.",v:"Rasteje de costas, empurrando com os pés."},
 {n:"caminho",t:"Subir no degrau",o:"CA",l:1,te:"forca equil",fo:"pernas",eq:"degrau|banco",d:"3 × 10 de cada lado",p:["De frente para um degrau ou banco baixo e firme.","Apoie o pé inteiro em cima e suba empurrando com essa perna, sem impulso da de baixo.","Fique em pé no alto e desça devagar com a mesma perna.","Troque o lado."],r:"Expire subindo, inspire descendo.",c:"Banco firme, que não deslize nem tombe.",v:"No alto, erga o joelho livre até a altura do quadril."},
 {n:"caminho",t:"Subir escada",o:"",l:2,te:"energia forca",fo:"pernas",eq:"degrau",d:"5 subidas",p:["Suba uma escada num ritmo firme, pisando o degrau inteiro.","Ou suba de dois em dois degraus, empurrando com a perna da frente.","Desça devagar, com a mão perto do corrimão.","Recupere a respiração lá embaixo."],r:"Expire em cada passada forte.",c:"Sempre com corrimão ao alcance.",v:"Suba de lado, cruzando as pernas."},
-{n:"caminho",t:"Carregar peso",o:"",l:1,te:"forca",fo:"centro ombros",eq:"peso",d:"4 travessias",p:["Segure um peso em cada mão: garrafas cheias, sacolas ou uma mochila carregada pelas alças.","Fique alto, ombros para trás e para baixo.","Caminhe em passos normais, sem deixar o corpo pender.","Apoie no chão com os joelhos dobrados."],r:"Contínua, sem prender.",c:"Pegue e solte o peso dobrando os joelhos, com as costas longas.",v:"Carregue só de um lado: o centro trabalha para não inclinar."},
+{n:"caminho",t:"Carregar peso",o:"MN",l:1,te:"forca",fo:"centro ombros",eq:"peso",d:"4 travessias",p:["Segure um peso em cada mão: garrafas cheias, sacolas ou uma mochila carregada pelas alças.","Fique alto, ombros para trás e para baixo.","Caminhe em passos normais, sem deixar o corpo pender.","Apoie no chão com os joelhos dobrados."],r:"Contínua, sem prender.",c:"Pegue e solte o peso dobrando os joelhos, com as costas longas.",v:"Carregue só de um lado: o centro trabalha para não inclinar."},
 {n:"caminho",t:"Braquiação",o:"CA",l:3,te:"forca fluidez",fo:"ombros",eq:"barra",d:"3 percursos",p:["Numa barra horizontal ou trepa-trepa, pendure-se com as duas mãos.","Balance o corpo e leve uma mão à frente, depois a outra.","Avance como um macaco, usando o balanço e não só a força dos braços.","Desça com os pés, sem saltar de alto."],r:"Natural; expire a cada pegada.",c:"Precisa de uma escada horizontal ou trepa-trepa. Progressão: Pendurar na barra.",v:"Avance de lado, uma mão ao lado da outra."}
+);
+
+/* ---------- método natural e MovNat: lançar, pegar e levantar ---------- */
+C.push(
+{n:"principio",t:"Forte para ser útil",o:"MN",l:1,te:"forca energia",fo:"inteiro",d:"toda a prática",p:["“Ser forte para ser útil”: o lema do método natural lembra que o movimento serve à vida.","Em cada carta, pense numa situação real em que esse gesto ajudaria: levantar alguém, carregar compras, subir num muro, pegar algo que cai.","Treine como quem se prepara para o dia, não para o espelho."],r:"Respiração de quem trabalha: ritmada, sem pressa.",v:"Termine a prática fazendo uma tarefa física real da casa, com atenção ao corpo."},
+{n:"despertar",t:"Lançar e pegar",o:"MN",l:1,te:"fluidez energia",fo:"ombros",eq:"bola",d:"3 min",p:["Em pé, segure uma bola ou um objeto macio: meia enrolada, almofada pequena, saquinho de arroz.","Lance para o alto, até a altura dos olhos, e pegue com as duas mãos, amortecendo.","Depois lance com uma mão e pegue com a outra.","Aumente a altura aos poucos, olhando o objeto até ele chegar à mão."],r:"Natural; expire ao lançar.",v:"Agache entre o lançamento e a pegada, ou bata palmas antes de pegar."},
+{n:"despertar",t:"Bola na parede",o:"MN",l:2,te:"energia equil",fo:"ombros",eq:"bola+parede",d:"3 × 1 min",p:["De frente para uma parede, a dois ou três passos dela.","Lance a bola contra a parede e pegue no retorno, sem deixar cair.","Alterne as mãos: lança com a direita, pega com a esquerda, e vice-versa.","Joelhos macios, olhar na bola, pés prontos para ajustar."],r:"Solta, sem prender.",c:"Use uma bola que não danifique a parede, longe de janelas e objetos frágeis.",v:"Faça numa perna só, ou aumente a distância."},
+{n:"forca",t:"Levantar do chão",o:"MN",l:1,te:"forca",fo:"quadril coluna",eq:"peso",d:"3 × 8",p:["Pés na largura do quadril, com o objeto (mochila, caixa, garrafas) entre os pés.","Empurre o quadril para trás, dobrando um pouco os joelhos, com a coluna longa, até alcançar o objeto.","Suba estendendo o quadril, com o objeto rente ao corpo, até ficar de pé.","Desça pelo mesmo caminho, devagar, e solte o objeto no chão."],r:"Inspire antes de subir e expire ao chegar de pé.",c:"A coluna não arredonda. Se arredondar, use um objeto mais leve ou apoie-o num degrau.",v:"Sem peso: faça o movimento com as mãos no quadril, ou numa perna só."}
 );
 
 /* equipamento, sentido do esforço (empurrar/puxar) e contraposturas das cartas originais */
@@ -766,7 +890,10 @@ const FIG = {
 "Subir no degrau":"88 0 -70 -60 -110 -100 -30 -95 -92 -92 ; degrau@p1",
 "Subir escada":"88 0 -70 -60 -110 -100 -30 -95 -92 -92 ; escada@p1",
 "Carregar peso":"90 0 -90 -90 -90 -90 -80 -95 -100 -90 ; peso@h",
-"Braquiação":"95 0 95 95 60 60 -100 -100 -85 -85 ; barra@h nochao"
+"Braquiação":"95 0 95 95 60 60 -100 -100 -85 -85 ; barra@h nochao",
+"Lançar e pegar":"90 0 55 85 125 95 -86 -90 -94 -90 ; f bola@cima",
+"Bola na parede":"88 0 15 30 20 35 -85 -92 -95 -90 ; bola@frente parede@dir",
+"Levantar do chão":"20 -15 -90 -90 -88 -88 -75 -100 -78 -98 ; peso@h"
 };
 const LEN = {tronco:26, pescoco:3, cabeca:5.5, braco:13, antebraco:12, coxa:16, canela:16};
 const rad = g=>g*Math.PI/180;
@@ -805,11 +932,13 @@ function figura(c,cls="fig"){
   if(m.has("degrau@p1")) caixa(A.p1,18);
   if(m.has("escada@p1")){caixa(A.p1,16);caixa({x:A.p1.x+16,y:A.p1.y+7},16)}
   if(m.has("parede@esq")) extra.push(`<line class="eq" x1="${f(minX-1)}" y1="0" x2="${f(minX-1)}" y2="-66"/>`);
-  if(m.has("parede@dir")) extra.push(`<line class="eq" x1="${f(maxX+1)}" y1="0" x2="${f(maxX+1)}" y2="-66"/>`);
+  if(m.has("parede@dir")) extra.push(`<line class="eq" x1="${f(maxX+(m.has("bola@frente")?4:1))}" y1="0" x2="${f(maxX+1)}" y2="-66"/>`);
   if(m.has("porta@dir")){const x=maxX+10;extra.push(`<line class="eq" x1="${f(x)}" y1="0" x2="${f(x)}" y2="-66"/>`,`<line class="eq fino" x1="${f(A.m1.x)}" y1="${f(sy(A.m1.y))}" x2="${f(x)}" y2="${f(sy(A.m1.y))}"/>`)}
   if(m.has("elastico@h")){const x=A.m1.x+26;extra.push(`<line class="eq fino tracejado" x1="${f(A.m1.x)}" y1="${f(sy(A.m1.y))}" x2="${f(x)}" y2="${f(sy(A.m1.y))}"/><circle class="eq" cx="${f(x)}" cy="${f(sy(A.m1.y))}" r="1.8"/>`)}
   if(m.has("elastico@joelho")) extra.push(`<line class="eq fino tracejado" x1="${f(A.m1.x)}" y1="${f(sy(A.m1.y))}" x2="${f(A.j1.x)}" y2="${f(sy(A.j1.y-2))}"/>`);
   if(m.has("corda")){const a=A.m1,b=A.m2;extra.push(`<path class="eq fino" fill="none" d="M${f(a.x)} ${f(sy(a.y))} Q${f((a.x+b.x)/2)} ${f(sy(-14))} ${f(b.x)} ${f(sy(b.y))}"/>`)}
+  if(m.has("bola@cima")) extra.push(`<circle class="eq bola" cx="${f((A.m1.x+A.m2.x)/2)}" cy="${f(sy(altoM+10))}" r="4.2"/>`);
+  if(m.has("bola@frente")) extra.push(`<circle class="eq bola" cx="${f(maxX-3)}" cy="${f(sy(A.m1.y+6))}" r="4.2"/>`);
   if(m.has("peso@h")) for(const h of [A.m1,A.m2]) extra.push(`<rect class="eq cheio" x="${f(h.x-3)}" y="${f(sy(h.y-1))}" width="6" height="7" rx="1.5"/>`);
   const fr=m.has("f")?"":` opacity=".42"`;
   const corpo=[
@@ -819,7 +948,7 @@ function figura(c,cls="fig"){
     `<circle cx="${f(A.cab.x)}" cy="${f(sy(A.cab.y))}" r="${LEN.cabeca}" class="cab"/>`
   ];
   const todosY=pontos.map(p=>p.y).concat([A.cab.y+LEN.cabeca]);
-  const topo=Math.max(...todosY,m.has("barra@h")?altoM+3:0,m.has("argolas@h")?altoM+22:0,[...m].some(k=>/parede|porta/.test(k))?66:0);
+  const topo=Math.max(...todosY,m.has("barra@h")?altoM+3:0,m.has("argolas@h")?altoM+22:0,m.has("bola@cima")?altoM+16:0,[...m].some(k=>/parede|porta/.test(k))?66:0);
   let x0=minX-4, x1=maxX+4;
   if(m.has("porta@dir")) x1=maxX+14;
   if(m.has("elastico@h")) x1=Math.max(x1,A.m1.x+30);
@@ -873,6 +1002,14 @@ if(store.get("mn-eqver",1)<2){
   if(p) eqs=PRESETS[p].eq.slice();
   else if(eqs.length===9) eqs=PRESETS.tudo.eq.slice();
   store.set("mn-eq",eqs); store.set("mn-eqver",2);
+}
+if(store.get("mn-eqver",1)<3){
+  /* conjuntos prontos ganharam a bola: quem usava um deles continua nele */
+  const v2={casa:"parede,banco,mesa,porta,peso",kit:"parede,banco,mesa,porta,corda,elastico,peso",praca:"parede,banco,barra,paralelas,degrau,espaco"};
+  const p=Object.keys(v2).find(k=>v2[k]===eqs.join(","));
+  if(p) eqs=Object.keys(EQUIP).filter(e=>PRESETS[p].eq.includes(e));
+  else if(eqs.length===Object.keys(EQUIP).length-1) eqs=PRESETS.tudo.eq.slice();
+  store.set("mn-eq",eqs); store.set("mn-eqver",3);
 }
 let reroll = store.get("mn-reroll-"+hojeISO,0);
 /* histórico: {"AAAA-MM-DD": ["naipe:Título", ...]} — só o que foi marcado como feito */
@@ -1128,7 +1265,7 @@ function marcar(c,valor){
   if(done.size) hist[hojeISO]=[...done]; else delete hist[hojeISO];
   store.set("mn-hist",hist);
   document.querySelectorAll(`.card[data-id="${c.id}"]`).forEach(e=>e.classList.toggle("done",done.has(c.k)));
-  progresso();renderHist();
+  progresso();renderHist();checarConquistas();
 }
 /* anotações por carta e por dia */
 function salvarReg(k,v){
@@ -1151,7 +1288,7 @@ document.addEventListener("input",e=>{if(e.target.matches(".reg input"))salvarRe
 function aviso(txt,tipo){const m=$("#ioMsg");m.textContent=txt;m.className="small io-msg "+(tipo||"")}
 $("#exportar").onclick=()=>{
   const dados={app:"baralho-movimento-natural",versao:2,exportadoEm:new Date().toISOString(),
-    preferencias:{dur,niv,tema,foco,equipamentos:eqs},historico:hist,anotacoes:reg};
+    preferencias:{dur,niv,tema,foco,equipamentos:eqs},historico:hist,anotacoes:reg,desafios:des,testes,respiracao:rsp};
   const blob=new Blob([JSON.stringify(dados,null,2)],{type:"application/json"});
   const a=document.createElement("a");
   a.href=URL.createObjectURL(blob);a.download=`baralho-movimento-${hojeISO}.json`;
@@ -1209,6 +1346,28 @@ $("#arquivo").onchange=async e=>{
       modo="substituir";
     }
   }
+  const novoDes=objOuVazio(dados.desafios), novoTes=objOuVazio(dados.testes);
+  for(const k of ["ativos","dias","concluidos"]) novoDes[k]=objOuVazio(novoDes[k]);
+  for(const id of Object.keys(novoDes.dias)) if(!DESAFIOS[id]) delete novoDes.dias[id];
+  const srtNovo=(Array.isArray(novoTes.srt)?novoTes.srt:[]).filter(r=>r&&/^\d{4}-\d{2}-\d{2}$/.test(r.d)&&typeof r.nota==="number"&&r.nota>=0&&r.nota<=10);
+  if(modo==="substituir"){ des={ativos:{},dias:{},concluidos:{},...novoDes}; testes={srt:srtNovo}; }
+  else{
+    for(const [id,a] of Object.entries(novoDes.ativos)) if(DESAFIOS[id]&&!des.ativos[id]) des.ativos[id]=a;
+    for(const [id,o] of Object.entries(novoDes.dias)){ des.dias[id]=des.dias[id]||{}; for(const [d,sg] of Object.entries(objOuVazio(o))) if(typeof sg==="number") des.dias[id][d]=Math.max(des.dias[id][d]||0,sg); }
+    for(const [id,l] of Object.entries(novoDes.concluidos)) if(Array.isArray(l)){ const ja=new Set((des.concluidos[id]||[]).map(x=>x.inicio)); des.concluidos[id]=(des.concluidos[id]||[]).concat(l.filter(x=>x&&!ja.has(x.inicio))); }
+    const dts=new Set(testes.srt.map(r=>r.d)); testes.srt=testes.srt.concat(srtNovo.filter(r=>!dts.has(r.d)));
+  }
+  const nr=objOuVazio(dados.respiracao);
+  const sesN=(Array.isArray(nr.sessoes)?nr.sessoes:[]).filter(x=>x&&/^\d{4}-\d{2}-\d{2}$/.test(x.d)&&NIVEIS_RESP[x.nivel]&&typeof x.dur==="number");
+  const boltN=(Array.isArray(nr.bolt)?nr.bolt:[]).filter(x=>x&&/^\d{4}-\d{2}-\d{2}$/.test(x.d)&&typeof x.s==="number");
+  if(modo==="substituir"){ rsp={...rsp,sessoes:sesN,bolt:boltN,ref:+nr.ref>0?+nr.ref:rsp.ref,liberado:!!nr.liberado}; }
+  else{
+    const ch=x=>x.d+"|"+x.id+"|"+x.dur, ja=new Set(rsp.sessoes.map(ch));
+    rsp.sessoes=rsp.sessoes.concat(sesN.filter(x=>!ja.has(ch(x)))).sort((a,b)=>a.d<b.d?-1:1);
+    const bd=new Set(rsp.bolt.map(b=>b.d)); rsp.bolt=rsp.bolt.concat(boltN.filter(b=>!bd.has(b.d)));
+  }
+  salvarResp();
+  salvarDes(); store.set("mn-testes",testes);
   if(modo==="substituir"){ hist=novo; reg=novoReg; }
   else{
     for(const [d,ks] of Object.entries(novo)) hist[d]=[...new Set([...(hist[d]||[]),...ks])];
@@ -1220,7 +1379,7 @@ $("#arquivo").onchange=async e=>{
   recalcHist();
   let prefs=false;
   if(dados.preferencias&&confirm("Aplicar também as preferências do arquivo (duração, eixos, nível e equipamentos)?")) prefs=aplicarPrefs(dados.preferencias);
-  renderHist();distribuir();
+  renderHist();distribuir();checarConquistas();if(!$("#tab-desafios").hidden)renderPainelDesafios();
   aviso(`Importado: ${diasNovo} ${diasNovo===1?"dia":"dias"}, ${cartasNovo} ${cartasNovo===1?"carta feita":"cartas feitas"} (${modo==="substituir"?"histórico substituído":"histórico juntado"})${prefs?", preferências aplicadas":""}.`,"ok");
 };
 
@@ -1319,7 +1478,7 @@ $("#m-done").onclick=()=>{marcar(atual,!done.has(atual.k));$("#modal").close()};
 
 /* ---------- modo aula ---------- */
 let ai=0, wake=null, tm={rodando:false,ini:0,acum:0,alvo:null,int:null};
-async function manterAcesa(){try{if("wakeLock" in navigator&&$("#aula").open) wake=await navigator.wakeLock.request("screen")}catch{}}
+async function manterAcesa(){try{if("wakeLock" in navigator&&($("#aula").open||$("#resp").open)) wake=await navigator.wakeLock.request("screen")}catch{}}
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")manterAcesa()});
 function bip(){
   try{const ac=new (window.AudioContext||window.webkitAudioContext)();
@@ -1406,8 +1565,9 @@ $("#redo").onclick=()=>{reroll++;store.set("mn-reroll-"+hojeISO,reroll);distribu
 let fNaipe="todos";
 document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{
   document.querySelectorAll(".tabs button").forEach(x=>x.setAttribute("aria-selected",x===b));
-  $("#tab-dia").hidden=b.dataset.tab!=="dia";$("#tab-baralho").hidden=b.dataset.tab!=="baralho";
+  for(const t of ["dia","baralho","desafios"]) $("#tab-"+t).hidden=b.dataset.tab!==t;
   if(b.dataset.tab==="baralho")filtrar();
+  if(b.dataset.tab==="desafios")renderPainelDesafios();
   salvarSessao();
 });
 $("#f-esc").innerHTML=`<option value="">Todas</option>`+Object.entries(ESC).map(([k,e])=>`<option value="${k}">${e.nome}</option>`).join("")+`<option value="nenhuma">Sem etiqueta</option>`;
@@ -1440,7 +1600,7 @@ function salvarSessao(){
   store.set("mn-sessao",{
     dia:hojeISO, salvoEm:Date.now(), cartas:cartasDia.map(c=>c.k),
     aula:$("#aula").open, ai, tm:{acum:Math.round(decorrido()),alvo:tm.alvo},
-    aba:$("#tab-baralho").hidden?"dia":"baralho",
+    aba:["dia","baralho","desafios"].find(t=>!$("#tab-"+t).hidden)||"dia",
     filtros:{naipe:fNaipe,esc:$("#f-esc").value,tema:$("#f-tema").value,foco:$("#f-foco").value,niv:$("#f-niv").value,eq:$("#f-eq").value,hist:$("#f-hist").value},
     scroll:Math.round(scrollY), ficha:$("#modal").open&&atual?atual.k:null
   });
@@ -1469,7 +1629,7 @@ async function inicio(){
     fNaipe=f.naipe||"todos";
     for(const [id,v] of [["#f-esc",f.esc],["#f-tema",f.tema],["#f-foco",f.foco],["#f-niv",f.niv],["#f-eq",f.eq],["#f-hist",f.hist]]) if(v!=null) $(id).value=v;
     document.querySelector('.tabs [data-tab="baralho"]').click();
-  }
+  } else if(sess&&sess.aba==="desafios") document.querySelector('.tabs [data-tab="desafios"]').click();
   await distribuir(!!(sess&&sess.aula));
   restaurando=false;
   if(!sess){ salvarSessao(); return; }
@@ -1493,6 +1653,534 @@ function mostrarRetomar(sess){
   $("#ret-sim").onclick=()=>{b.hidden=true;abrirAulaEm(sess.ai,sess.tm)};
   $("#ret-nao").onclick=()=>{b.hidden=true;salvarSessao()};
 }
+/* ---------- treino de respiração ----------
+ mn-resp: {sessoes:[{d,id,nivel,dur,ret:[segundos]}], bolt:[{d,s}], ref:segundos, liberado:bool, som:bool} */
+let rsp = objOuVazio(store.get("mn-resp",{}));
+rsp.sessoes=Array.isArray(rsp.sessoes)?rsp.sessoes:[]; rsp.bolt=Array.isArray(rsp.bolt)?rsp.bolt:[];
+rsp.ref=+rsp.ref>0?+rsp.ref:60; rsp.som=rsp.som!==false; rsp.liberado=!!rsp.liberado;
+const salvarResp=()=>store.set("mn-resp",rsp);
+
+/* construtores de blocos */
+const P=(nome,desc,ritmo,dur,mov)=>({tipo:"pacer",nome,desc,ritmo,dur,mov});
+const Lv=(nome,desc,dur,mov)=>({tipo:"livre",nome,desc,dur,mov});
+const NARINAS=r=>[["in",r[0],"Inspire pela esquerda"],["out",r[1],"Expire pela direita"],["in",r[0],"Inspire pela direita"],["out",r[1],"Expire pela esquerda"]];
+
+const NIVEIS_RESP = {
+ 1:{nome:"Fundamentos",desc:"Respiração baixa, completa e lenta. A base de tudo o que vem depois.",sessoes:{
+   acalmar:{nome:"Acalmar",desc:"Para a noite ou depois de esforço. Deitado e depois sentado.",blocos:[
+     Lv("Chegar","Deitado, sem mudar nada: só observe o ar entrando e saindo.",60,"Relaxamento profundo"),
+     P("Respiração abdominal","Mão na barriga: ela sobe na inspiração e desce na expiração. O peito quase não se move.",[["in",4],["out",4]],120,"Respiração abdominal"),
+     P("Gato respirado","De quatro apoios: inspire afundando a coluna, expire arredondando.",[["in",4,"Inspire e afunde a coluna"],["out",4,"Expire e arredonde"]],60,"Gato que se espreguiça"),
+     P("Expiração longa","Sentado. A expiração mais longa que a inspiração acalma o corpo.",[["in",4],["out",6]],120,"Respiração do oceano"),
+     P("Zumbido da abelha","Expire com a boca fechada fazendo um “mmmm” grave.",[["in",4],["out",8,"Expire com “mmmm”"]],60,"Zumbido da abelha"),
+     P("Respiração lenta","Cerca de 6 respirações por minuto, sem esforço.",[["in",5],["out",5]],120,"Contar respirações"),
+     Lv("Silêncio","Solte o controle e respire como o corpo quiser.",60,"Contar respirações")]},
+   despertar:{nome:"Despertar",desc:"Para a manhã. Movimento e respiração juntos, terminando de pé.",blocos:[
+     P("Asas que respiram","Braços sobem pelos lados na inspiração e descem na expiração.",[["in",4,"Inspire e suba os braços"],["out",4,"Expire e desça"]],60,"Asas que respiram"),
+     P("Inclinações respiradas","Inspire com o braço subindo; expire inclinando para o lado. Alterne os lados.",[["in",4,"Inspire e cresça"],["out",4,"Expire e incline"]],60,"Inclinações laterais"),
+     P("Respiração completa","Abdômen, costelas e peito na inspiração; a ordem inversa na expiração.",[["in",6],["out",6]],120,"Respiração completa"),
+     {tipo:"rodadas",nome:"Fole suave",desc:"Expirações curtas e ativas pelo nariz; a inspiração vem sozinha. Evite com hipertensão, gestação ou labirintite.",rodadas:2,resp:20,cad:[["in",0.5,"Solte"],["out",0.5,"Expire"]],apos:"nenhuma",descanso:30,mov:"Fole suave"},
+     Lv("Sopro do leão","Cinco vezes: inspire pelo nariz e expire com força pela boca, língua para fora, num “ráaa”.",45,"Sopro do leão"),
+     P("Caminhada respirada","De pé, caminhe devagar: quatro passos inspirando, quatro expirando.",[["in",4,"Inspire em 4 passos"],["out",4,"Expire em 4 passos"]],120,"Caminhada respirada")]},
+   concentrar:{nome:"Concentrar",desc:"Antes de estudar ou trabalhar. Sentado.",blocos:[
+     P("Torção respirada","Sentado: inspire crescendo, expire girando. Alterne os lados.",[["in",4,"Inspire e cresça"],["out",4,"Expire e gire"]],60,"Torção sentada"),
+     P("Narinas alternadas","Polegar e anelar alternam as narinas.",NARINAS([4,4]),180,"Narinas alternadas"),
+     P("Respiração quadrada","Quatro tempos para cada fase.",[["in",4],["hold",4],["out",4],["holdout",4]],120,"Contar respirações"),
+     P("Respiração do oceano","Garganta levemente estreitada: o ar faz um som suave de mar.",[["in",5],["out",5]],120,"Respiração do oceano"),
+     Lv("Silêncio contando","Conte as expirações de 1 a 10 e recomece.",120,"Contar respirações")]}}},
+ 2:{nome:"Ritmo e proporções",desc:"Expirações mais longas, respiração quadrada crescente e narinas alternadas em 1:2.",sessoes:{
+   expiracao:{nome:"Expiração crescente",desc:"A expiração vai do dobro a duas vezes e meia a inspiração.",blocos:[
+     P("Expiração longa","Para entrar no ritmo.",[["in",4],["out",6]],90,"Respiração do oceano"),
+     P("Proporção 1:2","Expire no dobro do tempo, sem esvaziar à força.",[["in",4],["out",8]],180,"Respiração do oceano"),
+     P("Proporção 1:2,5","Expiração bem lenta e contínua.",[["in",4],["out",10]],120,"Respiração do oceano"),
+     P("Respiração lenta","Volte ao ritmo de 6 por minuto.",[["in",5],["out",5]],120,"Contar respirações"),
+     Lv("Silêncio","Respire como o corpo quiser.",60,"Contar respirações")]},
+   quadrada:{nome:"Quadrada progressiva",desc:"A respiração quadrada sobe de 4 para 6 tempos; depois, narinas alternadas em 1:2.",blocos:[
+     P("Quadrada 4","Quatro tempos por fase.",[["in",4],["hold",4],["out",4],["holdout",4]],120,"Contar respirações"),
+     P("Quadrada 5","Cinco tempos por fase.",[["in",5],["hold",5],["out",5],["holdout",5]],120,"Contar respirações"),
+     P("Quadrada 6","Seis tempos por fase. Se a respiração brigar, volte ao 5.",[["in",6],["hold",6],["out",6],["holdout",6]],120,"Contar respirações"),
+     Lv("Respiração natural","Um minuto sem contar.",60,"Contar respirações"),
+     P("Narinas alternadas 1:2","Expire pela narina oposta no dobro do tempo.",NARINAS([4,8]),180,"Narinas alternadas")]}}},
+ 3:{nome:"Retenções",desc:"Kumbhaka: retenções com ar em proporções clássicas, e retenções curtas sem ar.",req:{ses:8,bolt:15},sessoes:{
+   kumbhaka:{nome:"Kumbhaka 1:4:2",desc:"A retenção com ar cresce de igual à inspiração até o quádruplo.",blocos:[
+     P("Proporção 1:1:2","Inspire, segure o mesmo tempo, expire no dobro.",[["in",4],["hold",4],["out",8]],120,"Respiração completa"),
+     P("Proporção 1:2:2","A retenção dobra.",[["in",4],["hold",8],["out",8]],120,"Respiração completa"),
+     P("Proporção 1:4:2","A proporção clássica. Na retenção, queixo levemente recolhido e garganta relaxada; nada de força no rosto.",[["in",4],["hold",16],["out",8]],180,"Respiração completa"),
+     Lv("Respiração natural","Deixe a respiração voltar ao normal.",60,"Contar respirações")]},
+   vazia:{nome:"Retenção sem ar",desc:"Pausas curtas depois de expirar, com o abdômen recolhido (uddiyana) se você já pratica.",blocos:[
+     P("Pausa vazia de 4","Depois de expirar, fique sem ar por 4 tempos, relaxado.",[["in",4],["out",6],["holdout",4]],120,"Respiração do oceano"),
+     P("Pausa vazia de 8","A pausa dobra. Se sentir urgência, encurte.",[["in",4],["out",6],["holdout",8]],120,"Respiração do oceano"),
+     P("Respiração lenta","Volte ao ritmo de 6 por minuto.",[["in",5],["out",5]],120,"Contar respirações")]}}},
+ 4:{nome:"Tolerância ao CO2",desc:"Respiração reduzida, tabelas de CO2 e caminhadas com retenção sem ar.",req:{ses:8,bolt:20},sessoes:{
+   reduzida:{nome:"Respiração reduzida",desc:"Respirar menos que a vontade, pelo nariz, com uma leve fome de ar.",blocos:[
+     Lv("Respiração natural","Sentado, pelo nariz, observe o volume de cada respiração.",60,"Contar respirações"),
+     Lv("Respire menos 1","Diminua o volume: respirações pequenas e suaves, mantendo uma leve fome de ar. Sem prender, sem tensão.",180,"Respiração abdominal"),
+     Lv("Pausa","Respire normalmente.",60,"Contar respirações"),
+     Lv("Respire menos 2","De novo: pouco ar, pequena fome de ar tolerável.",180,"Respiração abdominal"),
+     Lv("Pausa","Respire normalmente.",60,"Contar respirações"),
+     Lv("Respire menos 3","Última rodada. Se a fome de ar virar aflição, solte.",180,"Respiração abdominal")]},
+   tabelaco2:{nome:"Tabela de CO2",desc:"Oito retenções de duração fixa (metade da sua referência), com descansos cada vez mais curtos. Em seco, sentado ou deitado.",blocos:[
+     P("Preparação","Respiração lenta para chegar calmo.",[["in",5],["out",5]],120,"Contar respirações"),
+     {tipo:"tabela",modo:"co2",nome:"Tabela de CO2",desc:"Segure com ar, sem encher demais. Toque em “Respirar” se precisar parar antes.",mov:"Contar respirações"}]},
+   caminhada:{nome:"Caminhada sem ar",desc:"Depois de uma expiração normal, tape o nariz e caminhe até a vontade forte de respirar. Seis vezes.",blocos:[
+     {tipo:"medida",nome:"Caminhada sem ar",desc:"Expire normalmente, tape o nariz e caminhe devagar. Toque em “Respirar” quando parar e respire pelo nariz, calmo.",reps:6,descanso:60,rot:"Caminhe sem ar",mov:"Caminhada respirada"}]}}},
+ 5:{nome:"Práticas intensas",desc:"Respiração cíclica com retenção, bhastrika com kumbhaka e tabelas de O2. Só sentado ou deitado, nunca na água.",req:{ses:8,bolt:25},sessoes:{
+   ciclica:{nome:"Cíclica com retenção",desc:"Três rodadas de 30 respirações profundas e soltas, seguidas de retenção sem ar e de uma recuperação com ar.",blocos:[
+     {tipo:"rodadas",nome:"Rodadas",desc:"Inspire fundo pela barriga e pelo peito, solte sem forçar. Depois da última, solte o ar e fique sem ar até a vontade de respirar.",rodadas:3,resp:30,cad:[["in",1.6,"Inspire fundo"],["out",1.4,"Solte"]],apos:"vazia",recup:15,descanso:0,mov:"Respiração completa"},
+     Lv("Silêncio","Respire naturalmente e observe.",90,"Relaxamento profundo")]},
+   bhastrika:{nome:"Bhastrika e kumbhaka",desc:"Três rodadas de 20 respirações rápidas e vigorosas, ativas nos dois sentidos, seguidas de retenção com ar.",blocos:[
+     {tipo:"rodadas",nome:"Rodadas",desc:"Inspire e expire com força e ritmo pelo nariz. Ao fim, inspire fundo e segure com ar até a vontade de soltar.",rodadas:3,resp:20,cad:[["in",0.6,"Inspire"],["out",0.6,"Expire"]],apos:"cheia",descanso:45,mov:"Fole suave"},
+     P("Respiração lenta","Volte ao ritmo calmo.",[["in",5],["out",5]],90,"Contar respirações")]},
+   tabelao2:{nome:"Tabela de O2",desc:"Descanso fixo de 2 minutos e retenções que crescem de 40% a 75% da sua referência. Em seco, sentado ou deitado.",blocos:[
+     P("Preparação","Respiração lenta para chegar calmo.",[["in",5],["out",5]],120,"Contar respirações"),
+     {tipo:"tabela",modo:"o2",nome:"Tabela de O2",desc:"Segure com ar, sem encher demais. Toque em “Respirar” se precisar parar antes.",mov:"Contar respirações"}]}}}
+};
+const ROT_FASE={in:"Inspire",out:"Expire",hold:"Segure",holdout:"Segure sem ar",livre:"",medida:""};
+
+/* expande um bloco em passos: {fase, s (null = até tocar), rot, rec (registrar), corta (pode parar antes)} */
+function passos(b){
+  const S=[];
+  if(b.tipo==="pacer"){
+    const ciclo=b.ritmo.reduce((a,f)=>a+f[1],0), n=Math.max(1,Math.round(b.dur/ciclo));
+    for(let i=0;i<n;i++) for(const [f,s,r] of b.ritmo) S.push({fase:f,s,rot:r||ROT_FASE[f]});
+  } else if(b.tipo==="livre") S.push({fase:"livre",s:b.dur,rot:""});
+  else if(b.tipo==="rodadas"){
+    for(let r=1;r<=b.rodadas;r++){
+      for(let i=1;i<=b.resp;i++) for(const [f,s,rot] of b.cad) S.push({fase:f,s,rot:`${rot} · ${i} de ${b.resp}`,rapido:true,cab:`Rodada ${r} de ${b.rodadas}`});
+      if(b.apos==="vazia"){ S.push({fase:"out",s:2,rot:"Solte o ar",cab:`Rodada ${r}`}); S.push({fase:"medida",s:null,rot:"Retenção sem ar",rec:true,cab:`Rodada ${r}`}); S.push({fase:"in",s:2,rot:"Inspire fundo"}); S.push({fase:"hold",s:b.recup,rot:"Segure com ar"}); S.push({fase:"out",s:3,rot:"Solte devagar"}); }
+      if(b.apos==="cheia"){ S.push({fase:"in",s:3,rot:"Inspire fundo",cab:`Rodada ${r}`}); S.push({fase:"medida",s:null,rot:"Retenção com ar",rec:true,cheia:true,cab:`Rodada ${r}`}); S.push({fase:"out",s:6,rot:"Expire devagar"}); }
+      if(b.descanso&&r<b.rodadas) S.push({fase:"livre",s:b.descanso,rot:"Respire naturalmente"});
+    }
+  } else if(b.tipo==="tabela"){
+    const ref=rsp.ref;
+    for(let i=0;i<8;i++){
+      const desc=b.modo==="co2"?120-15*i:120, hold=Math.round(b.modo==="co2"?ref*0.5:ref*(0.4+0.05*i));
+      S.push({fase:"livre",s:desc,rot:"Respire calmo",cab:`Linha ${i+1} de 8`});
+      S.push({fase:"in",s:3,rot:"Inspire, sem encher demais",cab:`Linha ${i+1} de 8`});
+      S.push({fase:"hold",s:hold,rot:"Segure",rec:true,corta:true,cab:`Linha ${i+1} de 8`});
+      S.push({fase:"out",s:3,rot:"Solte"});
+    }
+  } else if(b.tipo==="medida"){
+    for(let i=1;i<=b.reps;i++){
+      S.push({fase:"out",s:4,rot:"Expire normalmente e tape o nariz",cab:`${i} de ${b.reps}`});
+      S.push({fase:"medida",s:null,rot:b.rot,rec:true,cab:`${i} de ${b.reps}`});
+      if(i<b.reps) S.push({fase:"livre",s:b.descanso,rot:"Respire calmo pelo nariz"});
+    }
+  }
+  return S;
+}
+const durSessao=s=>s.blocos.reduce((a,b)=>a+passos(b).reduce((x,p)=>x+(p.s??45),0),0);
+
+/* liberação de níveis */
+const ultimoBolt=()=>{const l=rsp.bolt.slice().sort((a,b)=>a.d<b.d?-1:1);return l.length?l[l.length-1].s:0};
+const sessoesNivel=n=>rsp.sessoes.filter(x=>x.nivel===n).length;
+function liberado(n){
+  if(n===1||rsp.liberado) return true;
+  const req=NIVEIS_RESP[n].req||{ses:8,bolt:0};
+  return liberado(n-1)&&sessoesNivel(n-1)>=req.ses&&ultimoBolt()>=req.bolt;
+}
+
+/* som e vibração por fase */
+let actx=null;
+function tom(f){
+  if(rsp.som) try{
+    actx=actx||new (window.AudioContext||window.webkitAudioContext)();
+    const fr={in:660,out:440,hold:550,holdout:330,livre:520,medida:300}[f]||500;
+    const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=fr;o.type="sine";o.connect(g);g.connect(actx.destination);
+    const t=actx.currentTime;g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.18,t+0.02);g.gain.exponentialRampToValueAtTime(0.0001,t+0.35);o.start(t);o.stop(t+0.4);
+  }catch{}
+  try{navigator.vibrate&&navigator.vibrate({in:[60],out:[60,80,60],hold:[30],holdout:[30,60,30],livre:[20],medida:[200]}[f]||[40])}catch{}
+}
+
+/* ---------- painel e sessão ---------- */
+let R=null, rafR=null;
+function abrirResp(){ $("#resp").showModal(); manterAcesa(); painelResp(); }
+function painelResp(){
+  R=null; cancelAnimationFrame(rafR);
+  $("#r-titulo").textContent="Treino de respiração";
+  const bolt=ultimoBolt();
+  const niveis=Object.entries(NIVEIS_RESP).map(([n,N])=>{
+    n=+n; const ok=liberado(n), req=N.req||(n>1?{ses:8,bolt:0}:null), feitas=sessoesNivel(n);
+    const falta=!ok&&req?`Para liberar: ${Math.min(sessoesNivel(n-1),req.ses)} de ${req.ses} sessões no nível ${n-1}${req.bolt?` · BOLT ${bolt||0} de ${req.bolt} s`:""}`:"";
+    const ses=Object.entries(N.sessoes).map(([id,s])=>`<button class="btn r-ses" data-n="${n}" data-s="${id}"${ok?"":" disabled"}><b>${s.nome}</b><span>${s.desc} · cerca de ${Math.round(durSessao(s)/60)} min</span></button>`).join("");
+    return `<section class="r-nivel${ok?"":" bloq"}"><h3><span class="r-num">${n}</span>${N.nome}${ok?"":" 🔒"}</h3><p class="small">${N.desc}${feitas?` · ${feitas} ${feitas>1?"sessões feitas":"sessão feita"}`:""}</p>${falta?`<p class="small r-falta">${falta}</p>`:""}<div class="r-sessoes">${ses}</div></section>`;
+  }).join("");
+  const hist=rsp.sessoes.slice(-8).reverse().map(x=>{const s=(NIVEIS_RESP[x.nivel]||{sessoes:{}}).sessoes[x.id];const mx=x.ret&&x.ret.length?Math.max(...x.ret):0;
+    return `<li><b>${dataCurta(x.d)}</b> ${s?s.nome:x.id} · ${Math.max(1,Math.round(x.dur/60))} min${mx?` · retenção máxima ${mx} s`:""}</li>`}).join("");
+  const bolts=rsp.bolt.slice().sort((a,b)=>a.d<b.d?-1:1).slice(-8);
+  const bmax=Math.max(40,...bolts.map(b=>b.s));
+  $("#r-corpo").innerHTML=`<p class="small">Sessões guiadas com ritmo visual, som e vibração em cada fase: dá para praticar de olhos fechados. Os níveis se abrem com a prática e com o teste BOLT. <b>Sempre sentado ou deitado nas retenções. Nunca na água ou dirigindo. Pare se sentir tontura.</b></p>
+    <div class="r-topo">
+      <div class="r-box"><h3>Teste BOLT</h3><p class="small">Depois de uma expiração normal, quantos segundos até a primeira vontade clara de respirar. Mede a tolerância ao CO2.</p>
+        <p class="r-bolt"><b>${bolt?bolt+" s":"—"}</b> ${bolt?`<span class="small">${bolt<20?"base para crescer":bolt<30?"bom":bolt<40?"muito bom":"excelente"}</span>`:""}</p>
+        ${bolts.length>1?`<div class="t-hist">${bolts.map(b=>`<div><span>${dataCurta(b.d)}</span><i style="width:${(b.s/bmax*100).toFixed(0)}%;background:var(--s-ar)"></i><b>${b.s}</b></div>`).join("")}</div>`:""}
+        <button class="btn" id="r-bolt">Medir agora</button></div>
+      <div class="r-box"><h3>Ajustes</h3>
+        <div class="field">Retenção de referência, em segundos<span class="small" style="font-weight:400">Sua retenção máxima confortável com ar. Define as tabelas de CO2 e O2.</span>
+          <span class="r-ref"><button class="btn" data-ref="-5">−5</button><b id="r-refv">${rsp.ref}</b><button class="btn" data-ref="5">+5</button></span></div>
+        <label class="t-chk"><input type="checkbox" id="r-som"${rsp.som?" checked":""}> Som nas trocas de fase</label>
+        ${[2,3,4,5].some(n=>!liberado(n))?`<button class="btn" id="r-liberar">Tenho experiência: liberar todos os níveis</button>`:`<p class="small">Todos os níveis estão liberados.</p>`}</div>
+    </div>
+    ${niveis}
+    ${hist?`<h3>Últimas sessões</h3><ul class="r-hist">${hist}</ul>`:""}`;
+  $("#r-ctrl").innerHTML="";
+  $("#r-bolt").onclick=testeBolt;
+  document.querySelectorAll("[data-ref]").forEach(b=>b.onclick=()=>{rsp.ref=Math.min(300,Math.max(15,rsp.ref+ +b.dataset.ref));salvarResp();$("#r-refv").textContent=rsp.ref});
+  $("#r-som").onchange=e=>{rsp.som=e.target.checked;salvarResp()};
+  if($("#r-liberar")) $("#r-liberar").onclick=()=>{
+    if(!confirm("Liberar todos os níveis, incluindo retenções longas, tabelas de CO2 e O2 e respiração cíclica com retenção?\n\nEssas práticas podem causar tontura e desmaio. Só as faça sentado ou deitado, nunca na água, dirigindo ou de pé. Não as faça com gestação, epilepsia, doença cardiovascular, hipertensão não controlada, transtorno de pânico, glaucoma ou descolamento de retina.\n\nOK confirma que você tem experiência e assume esses cuidados.")) return;
+    rsp.liberado=true; salvarResp(); painelResp();
+  };
+  document.querySelectorAll(".r-ses").forEach(b=>b.onclick=()=>avisoResp(+b.dataset.n,b.dataset.s));
+  $("#r-corpo").scrollTop=0;
+}
+function avisoResp(n,id){
+  if(n<3){ iniciarSessao(n,id); return; }
+  const forte=n>=4;
+  $("#r-titulo").textContent=NIVEIS_RESP[n].sessoes[id].nome;
+  $("#r-corpo").innerHTML=`<div class="r-aviso"><h2>Antes de começar</h2>
+    <label class="t-chk"><input type="checkbox" class="r-ok"> Estou sentado ou deitado, num lugar seguro, fora da água e sem dirigir.</label>
+    ${forte?`<label class="t-chk"><input type="checkbox" class="r-ok"> Não tenho gestação, epilepsia, doença cardiovascular, hipertensão não controlada, transtorno de pânico, glaucoma nem descolamento de retina.</label>
+    <label class="t-chk"><input type="checkbox" class="r-ok"> Vou respirar quando o corpo pedir. A retenção não é uma competição.</label>`:""}
+    <p class="small">Tontura leve e formigamento podem aparecer nas práticas intensas. Se vierem, volte à respiração natural.</p></div>`;
+  $("#r-ctrl").innerHTML=`<button class="btn" id="r-voltar">Voltar</button><button class="btn primary" id="r-ir" disabled>Começar</button>`;
+  const oks=[...document.querySelectorAll(".r-ok")];
+  oks.forEach(c=>c.onchange=()=>$("#r-ir").disabled=!oks.every(x=>x.checked));
+  $("#r-voltar").onclick=painelResp; $("#r-ir").onclick=()=>iniciarSessao(n,id);
+}
+function iniciarSessao(n,id){
+  const S=NIVEIS_RESP[n].sessoes[id];
+  R={n,id,S,blocos:S.blocos.map(b=>({b,p:passos(b)})),bi:0,pi:0,ini:0,pausado:false,pausaEm:0,total:0,ret:[],fim:false};
+  $("#r-titulo").textContent=S.nome;
+  $("#r-corpo").innerHTML=`<div class="r-sessao">
+      <div class="r-prog"><span id="r-bloco"></span><span class="small" id="r-cab"></span></div>
+      <div class="d-barra-hoje"><i id="r-barra" style="width:0%"></i></div>
+      <div class="r-fig" id="r-fig"></div>
+      <div class="r-pacer"><span class="r-bola" id="r-bola"></span><div class="r-txt"><b id="r-rot"></b><span id="r-cont"></span></div></div>
+      <p class="r-desc" id="r-desc"></p></div>`;
+  $("#r-ctrl").innerHTML=`<button class="btn" id="r-pausa">Pausar</button><button class="btn" id="r-pular">Pular bloco</button><button class="btn primary" id="r-resp" hidden>Respirar</button>`;
+  $("#r-pausa").onclick=()=>{ if(!R) return; R.pausado=!R.pausado; if(R.pausado){R.pausaEm=performance.now();$("#r-pausa").textContent="Continuar"} else {R.ini+=performance.now()-R.pausaEm;$("#r-pausa").textContent="Pausar"} };
+  $("#r-pular").onclick=()=>{ if(!R) return; R.bi++; R.pi=0; entrarPasso(); };
+  $("#r-resp").onclick=()=>{ if(!R) return; const p=passoAtual(); if(p&&(p.fase==="medida"||p.corta)){ const s=Math.round((performance.now()-R.ini)/1000); R.ret.push(s); R.total+=s; R.pi++; entrarPasso(); } };
+  entrarPasso(); rafR=requestAnimationFrame(quadro);
+}
+const passoAtual=()=>R&&R.blocos[R.bi]?R.blocos[R.bi].p[R.pi]:null;
+function entrarPasso(){
+  if(!R) return;
+  while(R.blocos[R.bi]&&R.pi>=R.blocos[R.bi].p.length){R.bi++;R.pi=0}
+  if(!R.blocos[R.bi]){ fimSessao(); return; }
+  const B=R.blocos[R.bi], p=B.p[R.pi];
+  if(R.pi===0){
+    $("#r-bloco").textContent=`${R.bi+1} de ${R.blocos.length} · ${B.b.nome}`;
+    $("#r-desc").textContent=B.b.desc;
+    const c=B.b.mov&&C.find(x=>x.t===B.b.mov);
+    $("#r-fig").innerHTML=c&&FIG[c.t]?figura(c):"";
+  }
+  $("#r-cab").textContent=p.cab||"";
+  $("#r-rot").textContent=p.rot||"Respire livremente";
+  $("#r-resp").hidden=!(p.fase==="medida"||p.corta);
+  $("#r-resp").textContent=p.cheia?"Soltar o ar":"Respirar";
+  $("#r-pular").hidden=p.fase==="medida";
+  R.ini=performance.now(); R.pausado=false; $("#r-pausa").textContent="Pausar";
+  if(!p.rapido||/ 1 de /.test(p.rot)) tom(p.fase);
+  $("#r-barra").style.width=(R.bi/R.blocos.length*100).toFixed(1)+"%";
+}
+/* o avanço das fases roda num relógio próprio (continua mesmo se a animação pausar); a animação só desenha o círculo */
+function quadro(){ passoTempo(); if(R&&!R.fim) rafR=requestAnimationFrame(quadro); }
+setInterval(()=>{ if(R&&!R.fim) passoTempo(); },100);
+function passoTempo(){
+  if(!R||R.fim) return;
+  const p=passoAtual(); if(!p){ fimSessao(); return; }
+  if(!R.pausado){
+    const e=(performance.now()-R.ini)/1000;
+    let esc;
+    if(p.fase==="in") esc=.45+.55*Math.min(1,e/p.s);
+    else if(p.fase==="out") esc=1-.55*Math.min(1,e/p.s);
+    else if(p.fase==="hold") esc=1;
+    else if(p.fase==="holdout"||p.fase==="medida") esc=.45;
+    else esc=.62+.04*Math.sin(e*1.3);
+    const bola=$("#r-bola"); bola.style.transform=`scale(${esc.toFixed(3)})`; bola.dataset.fase=p.fase;
+    $("#r-cont").textContent=p.s==null?mmss(e):(p.rapido?"":String(Math.max(1,Math.ceil(p.s-e))));
+    if(p.s!=null&&e>=p.s){
+      R.total+=p.s;
+      if(p.rec) R.ret.push(Math.round(p.s));
+      R.pi++; entrarPasso();
+    }
+  }
+}
+function fimSessao(){
+  if(!R||R.fim) return;
+  R.fim=true; cancelAnimationFrame(rafR);
+  const dur=Math.round(R.total);
+  rsp.sessoes.push({d:hojeISO,id:R.id,nivel:R.n,dur,ret:R.ret}); salvarResp();
+  if(des.ativos.respiracao) somar("respiracao",dur);
+  checarConquistas();
+  const mx=R.ret.length?Math.max(...R.ret):0;
+  $("#r-corpo").innerHTML=`<div class="a-fim"><h2>Sessão concluída</h2><p>${R.S.nome} · cerca de ${Math.max(1,Math.round(dur/60))} min${des.ativos.respiracao?" · somado ao desafio Respiração lenta":""}</p>
+    ${R.ret.length?`<p>Retenções: ${R.ret.map(s=>s+" s").join(" · ")}<br>Máxima: <b>${mx} s</b></p>`:""}
+    <p class="small">Fique mais um momento respirando naturalmente antes de se levantar.</p></div>`;
+  $("#r-ctrl").innerHTML=`<button class="btn primary" id="r-painel">Voltar ao treino</button>`;
+  $("#r-painel").onclick=painelResp;
+  R=null;
+}
+function testeBolt(){
+  $("#r-titulo").textContent="Teste BOLT";
+  let ini=0, rodando=false, tid=null;
+  $("#r-corpo").innerHTML=`<div class="r-aviso"><h2>Teste BOLT</h2><ol>
+    <li>Sente-se e respire normalmente pelo nariz por um minuto.</li>
+    <li>Depois de uma expiração normal, tape o nariz e toque em “Iniciar”.</li>
+    <li>Toque em “Parar” na primeira vontade clara de respirar: o primeiro movimento involuntário do diafragma ou da garganta.</li>
+    <li>Volte a respirar calmamente pelo nariz. Se precisar de uma respiração grande, segurou demais.</li></ol>
+    <p class="r-bolt"><b id="r-bt">0 s</b></p></div>`;
+  $("#r-ctrl").innerHTML=`<button class="btn" id="r-voltar">Voltar</button><button class="btn primary" id="r-bgo">Iniciar</button>`;
+  $("#r-voltar").onclick=()=>{clearInterval(tid);painelResp()};
+  $("#r-bgo").onclick=()=>{
+    if(!rodando){ rodando=true; ini=performance.now(); tom("holdout"); $("#r-bgo").textContent="Parar"; tid=setInterval(()=>$("#r-bt").textContent=Math.floor((performance.now()-ini)/1000)+" s",200); return; }
+    clearInterval(tid); const s=Math.round((performance.now()-ini)/1000);
+    rsp.bolt=rsp.bolt.filter(b=>b.d!==hojeISO).concat([{d:hojeISO,s}]); salvarResp(); tom("in");
+    $("#r-bt").textContent=s+" s"; $("#r-bgo").textContent="Salvo ✓"; $("#r-bgo").disabled=true; checarConquistas();
+  };
+}
+$("#r-sair").onclick=()=>$("#resp").close();
+$("#resp").addEventListener("close",()=>{ if(R){R.fim=true;cancelAnimationFrame(rafR);R=null} try{wake&&wake.release()}catch{}; wake=null; });
+$("#abrir-resp").onclick=abrirResp;
+
+/* ---------- desafios, testes e conquistas ----------
+ mn-desafios: {ativos:{id:{inicio}}, dias:{id:{"AAAA-MM-DD":segundos}}, concluidos:{id:[{inicio,fim}]}}
+ mn-testes:   {srt:[{d:"AAAA-MM-DD", nota:0..10}]}
+ mn-cron:     {id, ini:ms} quando um cronômetro de desafio está ligado
+ mn-conq:     [nomes de conquistas já anunciadas] */
+const CAT_DESAFIO = {corpo:"Corpo",mente:"Mente e respiração",dia:"Movimento no dia a dia"};
+/* tipo: "tempo" (segundos somados com cronômetro), "vezes" (repetições contadas) ou "marca" (feito / não feito) */
+const DESAFIOS = {
+  cocoras:{nome:"Cócoras 30/30",cat:"corpo",tipo:"tempo",origem:"IP",meta:1800,dias:30,
+    desc:"Somar 30 minutos por dia em cócoras profunda, em quantas vezes quiser, durante 30 dias. A ideia é recuperar a cócora como posição de descanso.",
+    dica:"Ligue o cronômetro a cada vez que agachar e pare ao levantar, ou some os minutos depois. Calcanhares no chão quando possível; se subirem, apoie-os num livro ou segure num batente. Pare se houver dor no joelho."},
+  pendurar:{nome:"Pendurar todo dia",cat:"corpo",tipo:"tempo",origem:"MN",meta:180,dias:30,eq:"barra|argolas",
+    desc:"Somar 3 minutos por dia pendurado numa barra ou em argolas, em quantas vezes quiser. Fortalece mãos e ombros e alonga a coluna.",
+    dica:"Comece com séries curtas, de 10 a 30 segundos. Alterne o pendurar solto (ombros perto das orelhas) com o ativo (escápulas puxadas para baixo). Com pés apoiados no chão, o desafio vale do mesmo jeito no começo."},
+  equilibrio:{nome:"Uma perna só",cat:"corpo",tipo:"tempo",meta:120,dias:30,
+    desc:"Somar 2 minutos por dia em pé numa perna só, dividindo entre os dois lados, em momentos soltos do dia: escovando os dentes, esperando a água ferver.",
+    dica:"Olhar num ponto fixo. Quando ficar fácil, feche os olhos por alguns segundos ou fique sobre uma almofada. Perto de uma parede, para segurança."},
+  prancha:{nome:"Prancha somada",cat:"corpo",tipo:"tempo",origem:"CA",meta:120,dias:30,
+    desc:"Somar 2 minutos por dia em prancha, em quantas séries quiser. Firma o centro do corpo aos poucos.",
+    dica:"Séries de 20 a 40 segundos com boa forma valem mais do que uma longa com a lombar caindo. Com os joelhos no chão também vale."},
+  flexoes:{nome:"Flexões espalhadas",cat:"corpo",tipo:"vezes",origem:"CA",meta:30,unidade:"flexões",passos:[1,5,10],dias:30,
+    desc:"Fazer 30 flexões por dia, espalhadas em pequenas séries ao longo do dia, sempre longe da falha. Pouco e muitas vezes é um jeito eficiente de ganhar força.",
+    dica:"Use o degrau que permita séries fáceis: na parede, numa mesa ou no chão. Vá subindo de degrau ao longo do mês."},
+  chao:{nome:"Chão sem mãos",cat:"dia",tipo:"vezes",meta:10,unidade:"vezes",passos:[1,5],dias:30,
+    desc:"Sentar no chão e levantar 10 vezes por dia, em momentos diferentes, usando o mínimo de apoio das mãos.",
+    dica:"Varie o caminho: pernas cruzadas, ajoelhado, de lado. É o treino direto para o teste de sentar e levantar."},
+  lanches:{nome:"Lanches de movimento",cat:"dia",tipo:"vezes",meta:3,unidade:"lanches",passos:[1],dias:30,
+    desc:"Três vezes por dia, um minuto de movimento vigoroso no meio da rotina: subir uma escada depressa, 15 agachamentos, polichinelos.",
+    dica:"Ligue cada lanche a um hábito que já existe: depois do café, antes do almoço, ao sair do trabalho. Um minuto basta; o que conta é a constância."},
+  descalco:{nome:"Descalço",cat:"dia",tipo:"tempo",origem:"MN",meta:600,dias:30,
+    desc:"Dez minutos por dia andando descalço, em casa ou ao ar livre, prestando atenção aos pés.",
+    dica:"Comece em chão liso e seguro. Aos poucos, experimente grama, terra ou areia. Pare se houver dor."},
+  caminhada:{nome:"Caminhada ao ar livre",cat:"dia",tipo:"tempo",origem:"MN",meta:1200,dias:30,
+    desc:"Vinte minutos por dia caminhando ao ar livre, de preferência com luz do dia e sem fones.",
+    dica:"Vale dividir em duas caminhadas de 10 minutos. Use o tempo para olhar longe: o horizonte descansa os olhos."},
+  vivernochao:{nome:"Viver no chão",cat:"dia",tipo:"tempo",meta:1800,dias:30,
+    desc:"Somar 30 minutos por dia sentado no chão em vez da cadeira, trocando de posição sempre que quiser: pernas cruzadas, de lado, ajoelhado, cócoras.",
+    dica:"Leia, veja um filme ou faça as refeições no chão. Cada troca de posição é um pequeno exercício de mobilidade."},
+  respiracao:{nome:"Respiração lenta",cat:"mente",tipo:"tempo",meta:300,dias:30,guia:true,
+    desc:"Cinco minutos por dia respirando devagar, cerca de 6 respirações por minuto: inspire em 5 segundos e expire em 5.",
+    dica:"Sentado ou deitado, pelo nariz. Com o cronômetro ligado, o círculo guia o ritmo: cresce na inspiração e diminui na expiração."},
+  meditacao:{nome:"Meditação diária",cat:"mente",tipo:"tempo",origem:"IO",meta:600,dias:30,
+    desc:"Dez minutos por dia sentado em silêncio, com a atenção na respiração. Quando a mente se distrair, volte, sem julgamento.",
+    dica:"Sente-se com a coluna ereta, no chão ou numa cadeira. Ligue o cronômetro e feche os olhos: um sinal sonoro avisa quando os 10 minutos terminarem. Se ajudar, conte as expirações de 1 a 10."},
+  semtela:{nome:"Acordar sem tela",cat:"mente",tipo:"marca",meta:1,dias:30,
+    desc:"Nos primeiros 30 minutos do dia, nada de celular: espreguiçar, respirar, olhar pela janela, beber água. Marque quando cumprir.",
+    dica:"Deixe o celular carregando longe da cama. Uma carta de Ar ou de Despertar é um bom começo de manhã."}
+};
+const LIMITE_CRON = 3600;
+function objOuVazio(v){return v&&typeof v==="object"&&!Array.isArray(v)?v:{}}
+let des = objOuVazio(store.get("mn-desafios",{}));
+des.ativos=objOuVazio(des.ativos); des.dias=objOuVazio(des.dias); des.concluidos=objOuVazio(des.concluidos);
+let testes = objOuVazio(store.get("mn-testes",{})); testes.srt=Array.isArray(testes.srt)?testes.srt:[];
+let cron = store.get("mn-cron",null); if(!cron||!DESAFIOS[cron.id]) cron=null;
+let avisoCron = "";
+const salvarDes = ()=>store.set("mn-desafios",des);
+const decCron = ()=>cron?(Date.now()-cron.ini)/1000:0;
+const segHoje = id=>((des.dias[id]||{})[hojeISO]||0)+(cron&&cron.id===id?Math.min(decCron(),LIMITE_CRON):0);
+const mmss = s=>{s=Math.floor(s);return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")};
+function diasCumpridos(id){
+  const a=des.ativos[id]; if(!a) return 0;
+  return Object.entries(des.dias[id]||{}).filter(([d,s])=>d>=a.inicio&&s>=DESAFIOS[id].meta).length;
+}
+function somar(id,seg){
+  const d=des.dias[id]=des.dias[id]||{};
+  d[hojeISO]=Math.round((d[hojeISO]||0)+seg);
+  if(des.ativos[id]&&diasCumpridos(id)>=DESAFIOS[id].dias){
+    (des.concluidos[id]=des.concluidos[id]||[]).push({inicio:des.ativos[id].inicio,fim:hojeISO});
+    delete des.ativos[id];
+  }
+  salvarDes(); checarConquistas();
+}
+function pararCron(){
+  if(!cron) return;
+  const s=Math.min(decCron(),LIMITE_CRON), id=cron.id;
+  if(decCron()>LIMITE_CRON) avisoCron="O cronômetro ficou ligado por mais de uma hora; contei 60 minutos.";
+  cron=null; store.set("mn-cron",null); somar(id,s);
+}
+function iniciarCron(id){ if(cron) pararCron(); cron={id,ini:Date.now()}; store.set("mn-cron",cron); }
+function tagsDe(o){return o?o.split("·").map(x=>`<span class="tag" style="color:var(${ESC[x].cor})" title="${ESC[x].nome}">${x}</span>`).join(" "):""}
+
+function textoHoje(D,v){
+  if(D.tipo==="tempo") return `<span class="d-tempo" data-tempo="${D.id}">${mmss(v)}</span><span class="small"> de ${D.meta/60} min hoje`;
+  if(D.tipo==="vezes") return `<span class="d-tempo">${v}</span><span class="small"> de ${D.meta} ${D.unidade} hoje`;
+  return `<span class="d-tempo">${v>=1?"Feito":"Ainda não"}</span><span class="small"> hoje`;
+}
+function botoes(D,rodando){
+  if(D.tipo==="tempo") return `<button class="btn primary" data-acao="cron">${rodando?"⏸ Parar":"▶ Iniciar"}</button><button class="btn" data-acao="add" data-n="60">+1 min</button><button class="btn" data-acao="add" data-n="300">+5 min</button>${D.id==="respiracao"?`<button class="btn" data-acao="treino">≋ Treino guiado</button>`:""}`;
+  if(D.tipo==="vezes") return D.passos.map((n,i)=>`<button class="btn${i===0?" primary":""}" data-acao="add" data-n="${n}">+${n}</button>`).join("")+`<button class="btn" data-acao="add" data-n="-1" title="Corrigir">−1</button>`;
+  return `<button class="btn primary" data-acao="marca">${segHoje(D.id)>=1?"Desmarcar":"✓ Feito hoje"}</button>`;
+}
+function renderDesafios(){
+  if(cron&&decCron()>LIMITE_CRON) pararCron();
+  const blocos=[];
+  for(const [cat,nomeCat] of Object.entries(CAT_DESAFIO)){
+    const ids=Object.keys(DESAFIOS).filter(id=>DESAFIOS[id].cat===cat).sort((x,y)=>(des.ativos[y]?1:0)-(des.ativos[x]?1:0));
+    const L=[];
+    for(const id of ids){
+      const D=DESAFIOS[id]; D.id=id;
+      const a=des.ativos[id], conc=(des.concluidos[id]||[]).length;
+      const semEq=D.eq&&!D.eq.split("|").some(e=>eqs.includes(e));
+      const eqTxt=D.eq?`<p class="small d-eq${semEq?" falta":""}">⚙ Precisa de ${D.eq.split("|").map(e=>EQUIP[e].nome.toLowerCase()).join(" ou ")}${semEq?" (fora da sua lista de equipamentos)":""}</p>`:"";
+      const cab=`<div class="d-cab"><h3>${D.nome}</h3>${tagsDe(D.origem)}</div><p class="small">${D.desc}</p>${eqTxt}`;
+      if(!a){
+        L.push(`<article class="desafio" data-id="${id}">${cab}
+          ${conc?`<p class="small d-ok">Concluído ${conc} ${conc>1?"vezes":"vez"} ✓</p>`:""}
+          <button class="btn" data-acao="entrar">${conc?"Recomeçar o desafio":"Começar o desafio"}</button></article>`);
+        continue;
+      }
+      const hoje=segHoje(id), feitos=diasCumpridos(id), rodando=!!(cron&&cron.id===id);
+      const segs=Array.from({length:D.dias},(_,i)=>`<i class="${i<feitos?"cheio":(i===feitos&&hoje<D.meta?"vez":"")}"></i>`).join("");
+      const atraso=rodando?(decCron()%10):0;
+      L.push(`<article class="desafio ativo${rodando?" rodando":""}" data-id="${id}">${cab}
+        <div class="d-hoje">${textoHoje(D,hoje)} <b data-ok="${id}">${hoje>=D.meta?"✓ dia cumprido":""}</b></span></div>
+        <div class="d-barra-hoje"><i data-barra="${id}" style="width:${Math.min(100,hoje/D.meta*100).toFixed(1)}%"></i></div>
+        ${D.guia&&rodando?`<div class="guia"><span class="bolha" style="animation-delay:-${atraso.toFixed(1)}s"></span><span data-guia>${atraso<5?"Inspire":"Expire"}</span></div>`:""}
+        <div class="d-btns">${botoes(D,rodando)}</div>
+        <div class="j-barra d-dias" role="progressbar" aria-valuemin="0" aria-valuemax="${D.dias}" aria-valuenow="${feitos}" aria-label="Dias cumpridos">${segs}</div>
+        <div class="small d-rodape"><span>Dia ${feitos} de ${D.dias} cumprido · começou em ${dataCurta(a.inicio)}</span><button class="link" data-acao="sair">Abandonar</button></div>
+        <p class="small d-dica">${D.dica}</p></article>`);
+    }
+    const nAt=ids.filter(id=>des.ativos[id]).length;
+    blocos.push(`<h3 class="d-cat">${nomeCat}${nAt?` <span class="small">· ${nAt} em andamento</span>`:""}</h3><div class="d-grade">${L.join("")}</div>`);
+  }
+  $("#d-lista").innerHTML=(avisoCron?`<p class="small io-msg erro">${avisoCron}</p>`:"")+blocos.join("");
+  avisoCron="";
+}
+$("#d-lista").addEventListener("click",e=>{
+  const b=e.target.closest("[data-acao]"); if(!b) return;
+  const id=b.closest("[data-id]").dataset.id, ac=b.dataset.acao, D=DESAFIOS[id];
+  if(ac==="treino"){ abrirResp(); return; }
+  const antes=segHoje(id);
+  if(ac==="entrar"){ des.ativos[id]={inicio:hojeISO}; salvarDes(); }
+  else if(ac==="sair"){ if(!confirm(`Abandonar o desafio “${D.nome}”? O que já foi registrado continua guardado.`)) return; if(cron&&cron.id===id) pararCron(); delete des.ativos[id]; salvarDes(); }
+  else if(ac==="cron"){ cron&&cron.id===id?pararCron():iniciarCron(id); }
+  else if(ac==="add"){ const n=+b.dataset.n; if(n<0&&antes<=0) return; somar(id,Math.max(n,-antes)); }
+  else if(ac==="marca"){ somar(id,antes>=1?-antes:1); }
+  if(ac!=="cron"&&antes<D.meta&&segHoje(id)>=D.meta) bip();
+  renderDesafios();
+});
+setInterval(()=>{
+  if(!cron||$("#tab-desafios").hidden) return;
+  const id=cron.id, D=DESAFIOS[id], hoje=segHoje(id);
+  const t=document.querySelector(`[data-tempo="${id}"]`); if(t) t.textContent=mmss(hoje);
+  const br=document.querySelector(`[data-barra="${id}"]`); if(br) br.style.width=Math.min(100,hoje/D.meta*100).toFixed(1)+"%";
+  const ok=document.querySelector(`[data-ok="${id}"]`); if(ok&&hoje>=D.meta&&!ok.textContent){ ok.textContent="✓ dia cumprido"; bip(); }
+  const g=document.querySelector("[data-guia]"); if(g) g.textContent=(decCron()%10)<5?"Inspire":"Expire";
+  if(decCron()>LIMITE_CRON) renderDesafios();
+},1000);
+
+/* teste de sentar e levantar: 5 pontos para sentar + 5 para levantar; perde 1 por apoio e 0,5 por desequilíbrio */
+const notaSRT = (ad,dd,as,ds)=>Math.max(0,5-ad-0.5*dd)+Math.max(0,5-as-0.5*ds);
+const fmtNota = n=>String(n).replace(".",",");
+function renderTeste(){
+  const L=testes.srt.slice().sort((a,b)=>a.d<b.d?-1:1), ult=L[L.length-1];
+  const prox=ult?diasAntes(ult.d,-30):null, devido=!ult||prox<=hojeISO;
+  const ap=(id)=>`<select id="${id}">${[0,1,2,3,4,5].map(n=>`<option value="${n}">${n} ${n===1?"apoio":"apoios"}</option>`).join("")}</select>`;
+  $("#t-srt").innerHTML=`<p class="small">Sem calçados, com roupa confortável: a partir de pé, sente no chão de pernas cruzadas e depois levante, usando o mínimo de apoio. Comece com 10 pontos. Cada apoio (mão, antebraço, joelho, lateral da perna ou mão sobre a coxa) tira 1 ponto; cada desequilíbrio visível tira meio. O teste foi criado pelo médico do esporte Claudio Gil Araújo, e notas mais altas aparecem ligadas a mais longevidade nos estudos do grupo dele.</p>
+    <p class="t-status ${devido?"devido":""}">${devido?(ult?"Hora do teste deste mês.":"Faça o primeiro teste para ter um ponto de partida."):`Próximo teste a partir de ${dataCurta(prox)}.`}</p>
+    <details class="t-form"${devido?" open":""}><summary>Fazer o teste agora</summary>
+      <div class="t-campos">
+        <label class="field">Para sentar ${ap("t-ad")}</label><label class="t-chk"><input type="checkbox" id="t-dd"> desequilíbrio ao sentar</label>
+        <label class="field">Para levantar ${ap("t-as")}</label><label class="t-chk"><input type="checkbox" id="t-ds"> desequilíbrio ao levantar</label>
+      </div>
+      <p class="t-nota">Nota: <b id="t-nota">10</b> de 10</p>
+      <button class="btn primary" id="t-salvar">Salvar o resultado de hoje</button></details>
+    ${L.length?`<div class="t-hist">${L.slice(-12).map(r=>`<div><span>${dataCurta(r.d)}</span><i style="width:${r.nota*10}%"></i><b>${fmtNota(r.nota)}</b></div>`).join("")}</div>`:""}`;
+  const calc=()=>notaSRT(+$("#t-ad").value,+$("#t-dd").checked,+$("#t-as").value,+$("#t-ds").checked);
+  ["#t-ad","#t-dd","#t-as","#t-ds"].forEach(s=>$(s).onchange=()=>$("#t-nota").textContent=fmtNota(calc()));
+  $("#t-salvar").onclick=()=>{
+    testes.srt=testes.srt.filter(r=>r.d!==hojeISO).concat([{d:hojeISO,nota:calc()}]);
+    store.set("mn-testes",testes); renderTeste(); checarConquistas();
+  };
+}
+
+/* conquistas: calculadas a partir do histórico, dos desafios e dos testes */
+function conquistas(){
+  const R=[], dias=Object.keys(hist).filter(praticou).sort();
+  const porCartas=(nome,desc,icone,cor,cartas)=>{
+    const todas=new Set(cartas.map(c=>c.k)), vistos=new Set(); let data=null;
+    for(const d of dias){ for(const k of hist[d]) if(todas.has(k)) vistos.add(k); if(vistos.size===todas.size){data=d;break} }
+    R.push({nome,desc,icone,cor,data,prog:`${vistos.size} de ${todas.size}`});
+  };
+  for(const n of Object.keys(S)){
+    const cs=C.filter(c=>c.n===n);
+    porCartas(`Todas de ${S[n].nome}`,`Fazer as ${cs.length} cartas do naipe ${S[n].nome}.`,svg(n),S[n].cor,cs);
+  }
+  porCartas("O baralho inteiro",`Fazer todas as ${C.length} cartas ao menos uma vez.`,"★","--gold",C);
+  let atual=0,falta=0,maior=0,retorno=null; const marcos={};
+  for(let d=dias[0]; d&&d<=hojeISO; d=diasAntes(d,-1)){
+    if(praticou(d)){
+      if(falta>=2){ if(maior>=3&&!retorno) retorno=d; atual=0; }
+      atual++; falta=0; maior=Math.max(maior,atual);
+      for(const m of [7,21,66,100]) if(atual>=m&&!marcos[m]) marcos[m]=d;
+    } else if(d<hojeISO) falta++;
+  }
+  const J={7:["Uma semana","7 dias de jornada."],21:["Três semanas","21 dias de jornada."],66:["Hábito formado","66 dias de jornada: o tempo médio para um hábito ficar automático."],100:["Cem dias","100 dias de jornada."]};
+  for(const m of [7,21,66,100]) R.push({nome:J[m][0],desc:J[m][1],icone:String(m),cor:"--back1",data:marcos[m]||null,prog:`${Math.min(jornada().n,m)} de ${m}`});
+  R.push({nome:"Recomeço",desc:"Voltar a praticar depois de uma pausa que interrompeu a jornada.",icone:"↺",cor:"--back1",data:retorno});
+  for(const [id,D] of Object.entries(DESAFIOS)){
+    const c=(des.concluidos[id]||[])[0];
+    R.push({nome:D.nome,desc:`Concluir o desafio ${D.nome}.`,icone:"✓",cor:"--gold",data:c?c.fim:null,prog:des.ativos[id]?`${diasCumpridos(id)} de ${D.dias}`:""});
+  }
+  const srt=testes.srt.slice().sort((a,b)=>a.d<b.d?-1:1);
+  R.push({nome:"Ponto de partida",desc:"Fazer o primeiro teste de sentar e levantar.",icone:"⇅",cor:"--s-chao",data:srt[0]?srt[0].d:null});
+  const dez=srt.find(r=>r.nota>=10);
+  R.push({nome:"Nota 10",desc:"Sentar e levantar do chão sem nenhum apoio nem desequilíbrio.",icone:"10",cor:"--s-chao",data:dez?dez.d:null});
+  const rs=rsp.sessoes.slice().sort((a,b)=>a.d<b.d?-1:1);
+  R.push({nome:"Primeiro fôlego",desc:"Fazer o primeiro treino de respiração guiado.",icone:"≋",cor:"--s-ar",data:rs[0]?rs[0].d:null});
+  R.push({nome:"Dez treinos de respiração",desc:"Fazer dez treinos de respiração guiados.",icone:"≋",cor:"--s-ar",data:rs[9]?rs[9].d:null,prog:`${Math.min(rs.length,10)} de 10`});
+  for(const n of [2,3,4,5]){ const f=rs.find(x=>x.nivel===n); R.push({nome:`Respiração nível ${n}`,desc:`Fazer uma sessão do nível ${n} do treino de respiração: ${NIVEIS_RESP[n].nome}.`,icone:String(n),cor:"--s-ar",data:f?f.d:null}); }
+  return R;
+}
+function renderConquistas(){
+  const R=conquistas(), n=R.filter(r=>r.data).length;
+  $("#c-resumo").textContent=`${n} de ${R.length} conquistas`;
+  $("#conquistas").innerHTML=R.map(r=>`<div class="conq${r.data?" ganha":""}" style="--cc:var(${r.cor})" title="${esc(r.desc)}">
+    <span class="c-ico">${r.icone}</span><b>${r.nome}</b><span class="small">${r.data?`em ${dataCurta(r.data)}`:(r.prog||"a conquistar")}</span></div>`).join("");
+}
+let anunciadas = store.get("mn-conq",null);
+function checarConquistas(){
+  const ganhas=conquistas().filter(r=>r.data).map(r=>r.nome);
+  if(!Array.isArray(anunciadas)){ anunciadas=ganhas; store.set("mn-conq",anunciadas); return; }
+  const novas=ganhas.filter(nm=>!anunciadas.includes(nm));
+  if(novas.length){ anunciadas=anunciadas.concat(novas); store.set("mn-conq",anunciadas); mostrarToast(`Nova conquista: ${novas.join(", ")}`); }
+  if(!$("#tab-desafios").hidden) renderConquistas();
+}
+let tToast;
+function mostrarToast(txt){
+  const t=$("#toast"); t.textContent="🏅 "+txt; t.hidden=false;
+  clearTimeout(tToast); tToast=setTimeout(()=>t.hidden=true,5000);
+}
+$("#toast").onclick=()=>$("#toast").hidden=true;
+function renderPainelDesafios(){ renderDesafios(); renderTeste(); renderConquistas(); }
+checarConquistas();
+
 /* ---------- aplicativo: instalação, uso sem internet e dados persistentes ---------- */
 let pedidoInstalar=null, persistPedido=false;
 function pedirPersistencia(){
