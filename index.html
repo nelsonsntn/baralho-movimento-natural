@@ -212,6 +212,21 @@ dialog.aula[open]{display:flex}
 .folha svg{height:90px;width:100%;color:var(--s-bicho)}
 .retomar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;background:var(--paper);border:1px solid var(--gold);border-left:5px solid var(--gold);border-radius:12px;padding:12px 14px;margin-bottom:16px;font-size:15px}
 .retomar-btns{display:flex;gap:8px}
+.jornada{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:16px}
+.jornada.festa{border-color:var(--gold);box-shadow:0 0 0 3px color-mix(in srgb,var(--gold) 25%,transparent)}
+.j-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;font-size:15px;margin-bottom:8px}
+.j-top b{font-family:Fraunces,Georgia,serif;font-size:20px;font-weight:600}
+.j-meta,.j-rec{color:var(--muted);font-size:13px}
+.j-barra{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:3px;height:14px}
+.j-barra.fina{gap:1px;height:12px}
+.j-barra i{border-radius:3px;background:var(--line)}
+.j-barra.fina i{border-radius:1px}
+.j-barra i.cheio{background:var(--back1)}
+.j-barra i.hoje{background:var(--gold)}
+.j-barra i.vez{background:transparent;box-shadow:inset 0 0 0 2px var(--gold);animation:pulsa 1.6s ease-in-out infinite}
+@keyframes pulsa{50%{opacity:.35}}
+.j-msg{font-size:14px;color:var(--muted);margin-top:8px}
+.jornada.festa .j-msg b{color:var(--gold)}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media (max-width:520px){.slot-label span+span{display:none}.spread{grid-template-columns:repeat(2,1fr);gap:12px}.front h3{font-size:15px}.front .meta{font-size:11px}.front .foco{font-size:10px}}
@@ -230,6 +245,8 @@ dialog.aula[open]{display:flex}
       <button role="tab" aria-selected="false" data-tab="baralho">Baralho completo</button>
     </div>
   </header>
+
+  <section class="jornada" id="jornada" aria-label="Jornada diária"></section>
 
   <section id="tab-dia">
     <div class="controls">
@@ -317,7 +334,7 @@ dialog.aula[open]{display:flex}
     <h3>Durante a prática</h3>
     <p>Depois da tiragem, “Começar a prática” abre o modo aula: uma carta por vez, em letra grande, com cronômetro, temporizadores de 30 segundos, 1 minuto ou da dose da carta, e um aviso sonoro ao fim. A tela fica acesa enquanto o modo aula estiver aberto, nos navegadores que permitem. A duração mostrada é uma estimativa feita a partir das doses de cada carta, e o seu ritmo decide o resto. As figuras das cartas são esquemáticas: mostram o momento principal de cada movimento, visto de lado ou de frente. O membro mais claro é o do lado de lá do corpo. Para os detalhes, valem os passos escritos.</p>
     <h3>No celular</h3>
-    <p>O baralho pode ser instalado como um aplicativo: abre em tela cheia, ganha um ícone na tela inicial e funciona sem internet depois da primeira abertura. No Android, com o Chrome, use o botão “Instalar no aparelho” quando ele aparecer, ou o menu ⋮ e depois “Instalar app” (ou “Adicionar à tela inicial”). No iPhone, abra no Safari, toque em Compartilhar e depois em “Adicionar à Tela de Início”. Ao fechar e reabrir, o baralho volta ao ponto em que você parou naquele dia. O histórico fica guardado no próprio aparelho; para fazer uma cópia ou levá-lo a outro aparelho, use Exportar e Importar.</p>
+    <p>O baralho pode ser instalado como um aplicativo: abre em tela cheia, ganha um ícone na tela inicial e funciona sem internet depois da primeira abertura. No Android, com o Chrome, use o botão “Instalar no aparelho” quando ele aparecer, ou o menu ⋮ e depois “Instalar app” (ou “Adicionar à tela inicial”). No iPhone, abra no Safari, toque em Compartilhar e depois em “Adicionar à Tela de Início”. Ao fechar e reabrir, o baralho volta ao ponto em que você parou naquele dia. A barra de jornada, no topo, soma um dia a cada dia em que você marca ao menos uma carta como feita, rumo a metas de 7, 14, 21, 30, 45, 66 e 100 dias. Ela segue a regra “nunca falhe duas vezes”: faltar um dia não a interrompe, mas dois dias seguidos sem prática a recomeçam. O histórico fica guardado no próprio aparelho; para fazer uma cópia ou levá-lo a outro aparelho, use Exportar e Importar.</p>
     <h3>Equipamento, equilíbrio e memória</h3>
     <p>A prática pede só o corpo, mas algumas cartas aproveitam o que estiver à mão: parede, banco, mesa, porta, degrau, peso para carregar, um espaço livre para correr e saltar, barra, paralelas, argolas, corda ou elástico. O baralho sorteia apenas o que você marcou como disponível. Dentro da aula, três regras cuidam do corpo. Antes de uma carta exigente, o Despertar traz o preparo correspondente: punhos antes de apoios nas mãos, coluna antes de extensões fortes e rolamentos, tornozelos e joelhos antes de saltos, ombros antes de barras e argolas. A força alterna empurrar e puxar, e uma extensão forte da coluna tende a ser seguida de uma contrapostura no repouso. O baralho também guarda o que você marca como feito: as cartas recentes ficam mais raras por alguns dias e as que você ainda não fez aparecem com mais frequência. A Força é a exceção: suas cartas voltam depois de dois a quatro dias, porque é a repetição que faz progredir. Cada carta tem um campo de anotação para registrar repetições, degrau ou sensações, e as últimas anotações aparecem na próxima vez. O histórico fica neste navegador. Para levá-lo a outro aparelho ou guardar uma cópia, use Exportar e Importar no painel “Seu percurso”.</p>
     <p class="small">O repertório conversa com tradições que também cultivam o movimento natural: a bioginástica de Orlando Cani, a ginástica natural de Álvaro Romano, a ioga e a calistenia. As pequenas etiquetas nas cartas (<span class="tag" style="color:var(--o-bg)">BG</span> <span class="tag" style="color:var(--o-gn)">GN</span> <span class="tag" style="color:var(--o-io)">IO</span> <span class="tag" style="color:var(--o-ca)">CA</span>) indicam esses parentescos. Cartas sem etiqueta são criações do próprio baralho.</p>
@@ -1045,12 +1062,65 @@ function renderHist(){
   const todas=Object.values(hist).flat().filter(k=>porChave[k]);
   const desc=new Set(todas).size;
   $("#stats").innerHTML=`
-    <div class="stat"><b>${seq}</b><span>${seq===1?"dia seguido":"dias seguidos"}</span></div>
+    <div class="stat"><b>${recordeJornada()}</b><span>recorde da jornada, em dias</span></div>
     <div class="stat"><b>${sem}/7</b><span>dias com prática na semana</span></div>
     <div class="stat"><b>${desc}/${C.length}</b><span>cartas já feitas</span></div>
     <div class="stat"><b>${todas.length}</b><span>cartas feitas no total</span></div>`;
   $("#strip").innerHTML=strip.join("");
+  renderJornada();
 }
+/* ---------- jornada: barra de progressão diária ----------
+ Um dia conta quando ao menos uma carta é marcada como feita. A jornada segue a regra
+ "nunca falhe duas vezes": faltar um dia não a interrompe; dois dias seguidos sem prática, sim. */
+const METAS=[7,14,21,30,45,66,100];
+const metaPara = n=>METAS.find(m=>n<m) || Math.floor(n/50)*50+50;
+const praticou = d=>(hist[d]||[]).length>0;
+function diasAntes(isoDia,k){const d=new Date(isoDia+"T12:00:00");d.setDate(d.getDate()-k);return iso(d)}
+function jornada(){
+  const hoje=praticou(hojeISO);
+  const inicio=Object.keys(hist).filter(praticou).sort()[0];
+  let n=hoje?1:0, falta=0, ontemFalhou=false;
+  for(let k=1; inicio&&diasAntes(hojeISO,k)>=inicio; k++){
+    const d=diasAntes(hojeISO,k);
+    if(praticou(d)){n++;falta=0}
+    else{falta++; if(k===1) ontemFalhou=true; if(falta>=2) break;}
+  }
+  return {n,hoje,ontemFalhou:ontemFalhou&&n>0&&!hoje};
+}
+function recordeJornada(){
+  const dias=Object.keys(hist).filter(praticou).sort();
+  if(!dias.length) return 0;
+  let melhor=0, atual=0, falta=0;
+  for(let d=dias[0]; d<=hojeISO; d=diasAntes(d,-1)){
+    if(praticou(d)){atual++;falta=0;melhor=Math.max(melhor,atual)}
+    else if(d<hojeISO){falta++; if(falta>=2){atual=0}}
+  }
+  return melhor;
+}
+function renderJornada(){
+  const {n,hoje,ontemFalhou}=jornada();
+  const atingiu = hoje&&(METAS.includes(n)||(n>100&&n%50===0));
+  const m = atingiu ? n : metaPara(n);
+  const rec=recordeJornada();
+  const segs=[];
+  for(let i=0;i<m;i++){
+    let cl="";
+    if(i<n) cl=(hoje&&i===n-1)?"cheio hoje":"cheio";
+    else if(i===n&&!hoje) cl="vez";
+    segs.push(`<i class="${cl}"></i>`);
+  }
+  let msg;
+  if(atingiu) msg=`<b>Meta de ${n} dias alcançada!</b> A próxima é ${metaPara(n)} dias.`;
+  else if(hoje) msg=`Hoje já conta. ${m-n===1?"Falta 1 dia":`Faltam ${m-n} dias`} para a meta de ${m}.`;
+  else if(n===0) msg=`Marque uma carta como feita para começar a jornada de hoje.`;
+  else if(ontemFalhou) msg=`Ontem ficou sem prática. Marque uma carta hoje para manter a jornada: ela só recomeça depois de dois dias seguidos sem prática.`;
+  else msg=`Marque uma carta como feita para somar o dia ${n+1}.`;
+  $("#jornada").className="jornada"+(atingiu?" festa":"")+(hoje?" ok":"");
+  $("#jornada").innerHTML=`<div class="j-top"><span><b>${n?`Dia ${n}`:"Dia 0"}</b> da jornada <span class="j-meta">· meta de ${m} dias</span></span>${rec?`<span class="j-rec">recorde: ${rec}</span>`:""}</div>
+    <div class="j-barra${m>30?" fina":""}" role="progressbar" aria-valuemin="0" aria-valuemax="${m}" aria-valuenow="${Math.min(n,m)}" aria-label="Dias da jornada">${segs.join("")}</div>
+    <div class="j-msg">${msg}</div>`;
+}
+
 /* marcar ou desmarcar uma carta como feita hoje */
 function marcar(c,valor){
   pedirPersistencia();
