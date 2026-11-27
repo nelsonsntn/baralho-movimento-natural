@@ -6,4 +6,4 @@ cd "$(dirname "$0")"
 cp ../baralho-bioginastica.html index.html
 v=$(date +%Y%m%d-%H%M%S)
 sed -i "s/^const VERSAO=.*/const VERSAO=\"baralho-$v\";/" sw.js
-echo "Aplicativo atualizado (versão $v). Agora publique a pasta baralho-app de novo."
+echo "Pasta preparada (versão $v)."
