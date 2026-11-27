@@ -1,0 +1,1447 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Baralho do Movimento Natural</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#3d5a4a">
+<link rel="icon" href="icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icone-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Movimento">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f3ede2; --paper:#fbf8f2; --ink:#2b2620; --muted:#6f655a; --line:#d9cfbf;
+  --back1:#3d5a4a; --back2:#2c4436; --gold:#b98a3a;
+  --s-principio:#b98a3a; --s-ar:#4f86a6; --s-despertar:#c8743a; --s-bicho:#5f8a4a;
+  --s-postura:#2f8a80; --s-caminho:#7a7a2a; --s-chao:#a65a3f; --s-forca:#94455f; --s-equilibrio:#7d63a3; --s-repouso:#4a5a86;
+  --o-bg:#3f7fa3; --o-gn:#a65a3f; --o-io:#a07a1e; --o-ca:#94455f;
+  --shadow:0 2px 6px rgba(43,38,32,.12),0 8px 24px rgba(43,38,32,.10);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#1d1a17; --paper:#2a2622; --ink:#efe7da; --muted:#b0a493; --line:#443d35;
+    --back1:#2f4a3c; --back2:#22362b; --shadow:0 2px 6px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);
+    --s-principio:#d0a457; --s-ar:#72a8c8; --s-despertar:#e0915a; --s-bicho:#86b46e;
+    --s-postura:#5bb3a8; --s-caminho:#b5b55c; --s-chao:#cd7d60; --s-forca:#c8738f; --s-equilibrio:#a48cc9; --s-repouso:#8193c4;
+    --o-bg:#72a8c8; --o-gn:#cd7d60; --o-io:#d0a457; --o-ca:#c8738f;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Source Sans 3",system-ui,sans-serif}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;letter-spacing:-.01em}
+.wrap{max-width:1120px;margin:0 auto;padding:24px 16px 64px}
+header{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between;margin-bottom:16px}
+header h1{font-size:clamp(26px,4vw,36px);margin:0;line-height:1.1}
+header p{margin:4px 0 0;color:var(--muted)}
+.tabs{display:flex;gap:4px;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:4px}
+.tabs button{border:0;background:none;color:var(--muted);font:inherit;font-weight:600;padding:6px 14px;border-radius:999px;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--ink);color:var(--paper)}
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px 14px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:16px}
+.controls label,.field{font-size:13px;color:var(--muted);display:flex;flex-direction:column;gap:4px;font-weight:600;letter-spacing:.02em}
+.controls .wide{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+select,.btn{font:inherit;font-size:15px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-weight:400}
+.btn{cursor:pointer;font-weight:600}
+.btn.primary{background:var(--back1);color:#fff;border-color:var(--back1)}
+.btn:focus-visible,select:focus-visible,.card:focus-visible,.chip:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.date{font-family:Fraunces,Georgia,serif;font-size:16px;color:var(--ink)}
+.progress{font-size:14px;color:var(--muted)}
+.escolas{display:flex;flex-wrap:wrap;gap:6px}
+
+/* eixos do dia */
+.eixos{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:18px;min-height:34px}
+.eixos .lbl{font-family:Fraunces,Georgia,serif;font-size:17px;margin-right:4px}
+.eixo{display:flex;gap:6px;align-items:baseline;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:14px}
+.eixo small{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.06em;font-weight:600}
+.eixo b{font-weight:600}
+.eixo i{font-style:normal;color:var(--gold);font-size:12px}
+
+/* mesa */
+.table{position:relative;min-height:340px}
+.deck{position:relative;width:120px;height:180px;margin:0 auto 24px}
+.deck .back{position:absolute;inset:0}
+.deck.shuffling .back:nth-child(odd){animation:riffL .5s ease-in-out 3}
+.deck.shuffling .back:nth-child(even){animation:riffR .5s ease-in-out 3}
+@keyframes riffL{50%{transform:translateX(-70px) rotate(-8deg)}}
+@keyframes riffR{50%{transform:translateX(70px) rotate(8deg)}}
+.deck.gone{opacity:0;height:0;margin:0;transition:opacity .4s, height .4s .3s, margin .4s .3s}
+.spread{display:grid;grid-template-columns:repeat(auto-fill,minmax(176px,1fr));gap:18px}
+.slot{display:flex;flex-direction:column;gap:6px}
+.slot-label{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600;display:flex;justify-content:space-between}
+
+.card{position:relative;aspect-ratio:2/3;perspective:1000px;cursor:pointer;border-radius:14px;transition:transform .6s cubic-bezier(.2,.8,.2,1),opacity .4s}
+.card .inner{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.3,.7,.2,1)}
+.card.flipped .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:14px;box-shadow:var(--shadow);overflow:hidden}
+.back{border-radius:14px;box-shadow:var(--shadow);background:
+  radial-gradient(circle at 50% 50%,transparent 26%,rgba(255,255,255,.08) 27%,rgba(255,255,255,.08) 29%,transparent 30%),
+  repeating-linear-gradient(45deg,var(--back1) 0 10px,var(--back2) 10px 20px);border:6px solid var(--paper)}
+.back::after{content:"";position:absolute;inset:50% auto auto 50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:2px solid rgba(255,255,255,.55);box-shadow:0 0 0 8px rgba(255,255,255,.12)}
+.front{transform:rotateY(180deg);background:var(--paper);border:1px solid var(--line);display:flex;flex-direction:column;padding:12px 12px 10px;--c:var(--s-bicho)}
+.front::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:var(--c)}
+.corner{display:flex;justify-content:space-between;align-items:center;color:var(--c);font-weight:600;font-size:13px}
+.corner svg{width:20px;height:20px}
+.dots{letter-spacing:1px;font-size:10px}
+.emblem{flex:1;display:flex;align-items:center;justify-content:center;color:var(--c)}
+.emblem svg{width:42%;max-width:84px;opacity:.9}
+.front h3{margin:0;font-size:clamp(16px,2vw,19px);line-height:1.15;text-align:center}
+.front .foco{font-size:11px;text-align:center;color:var(--c);font-weight:600;text-transform:uppercase;letter-spacing:.05em;margin-top:4px}
+.front .meta{font-size:12px;text-align:center;color:var(--muted);margin-top:3px}
+.tag{display:inline-block;font-size:10.5px;font-weight:600;letter-spacing:.04em;padding:0 6px;border-radius:999px;border:1px solid currentColor;line-height:1.5}
+.card.done .front{filter:saturate(.35);opacity:.75}
+.card.done .front::after{content:"✓";position:absolute;right:10px;bottom:6px;font-size:22px;color:var(--c);font-weight:700}
+.card.dealing{opacity:0}
+
+/* modal */
+dialog{border:0;border-radius:18px;padding:0;max-width:580px;width:calc(100% - 32px);background:var(--paper);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(20,16,12,.55)}
+.m-head{padding:20px 22px 14px;border-bottom:1px solid var(--line);position:relative}
+.m-head::before{content:"";position:absolute;left:0;top:0;right:0;height:6px;background:var(--c);border-radius:18px 18px 0 0}
+.m-head .kicker{color:var(--c);font-weight:600;font-size:13px;letter-spacing:.06em;text-transform:uppercase;display:flex;gap:8px;align-items:center}
+.m-head .kicker svg{width:18px;height:18px}
+.m-head h2{margin:4px 0 6px;font-size:28px}
+.m-head .info{display:flex;flex-wrap:wrap;gap:6px;color:var(--muted);font-size:14px;align-items:center}
+.m-head .axes{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.pill{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:1px 9px;color:var(--muted)}
+.pill.hit{border-color:var(--c);color:var(--c);font-weight:600}
+.m-body{padding:16px 22px 8px;max-height:58vh;overflow:auto}
+.m-body ol{padding-left:22px;margin:0 0 14px}
+.m-body li{margin-bottom:6px}
+.m-body p{margin:0 0 12px}
+.note{border-left:3px solid var(--c);padding:6px 10px;background:color-mix(in srgb,var(--c) 8%,transparent);border-radius:0 8px 8px 0;margin-bottom:10px;font-size:15px}
+.note b{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--c)}
+.m-foot{display:flex;gap:8px;justify-content:flex-end;padding:12px 22px 18px}
+
+/* baralho completo */
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.chip{font:inherit;font-size:14px;font-weight:600;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:4px 12px;cursor:pointer;display:flex;gap:6px;align-items:center}
+.chip svg{width:14px;height:14px}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.subfilters{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:16px}
+.count{font-size:14px;color:var(--muted);margin-bottom:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+
+.about{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-top:28px;font-size:15px}
+.about h2{font-size:20px;margin:0 0 8px}
+.about h3{font-size:16px;margin:16px 0 4px}
+.about p{margin:0 0 8px}
+.legend{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px 16px;margin:8px 0}
+.legend div{display:flex;gap:8px;align-items:flex-start}
+.legend svg{width:18px;height:18px;flex:none;margin-top:2px}
+.small{font-size:13px;color:var(--muted)}
+details.equip{grid-column:1/-1;border-top:1px solid var(--line);padding-top:10px}
+details.equip summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--muted);letter-spacing:.02em}
+details.equip summary b{color:var(--ink)}
+.equip-body{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:flex-start;margin-top:10px}
+.chip.eqc[aria-pressed="true"]{background:var(--back1);border-color:var(--back1);color:#fff}
+.front .eqline{font-size:11px;text-align:center;color:var(--muted);font-style:italic}
+.hist{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-top:24px}
+.hist h2{font-size:20px;margin:0 0 10px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:14px}
+.stat{border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.stat b{display:block;font-family:Fraunces,Georgia,serif;font-size:26px;line-height:1.15;font-weight:600}
+.stat span{font-size:12px;color:var(--muted)}
+.strip{display:grid;grid-template-columns:repeat(28,1fr);gap:3px;margin-bottom:10px}
+.strip i{aspect-ratio:1;border-radius:3px;background:var(--line)}
+.strip i.l1{background:color-mix(in srgb,var(--back1) 40%,var(--line))}
+.strip i.l2{background:color-mix(in srgb,var(--back1) 70%,var(--line))}
+.strip i.l3{background:var(--back1)}
+.strip i.hoje{outline:2px solid var(--gold);outline-offset:1px}
+.hist-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.hist-foot p{flex:1;min-width:220px}
+.hist-btns{display:flex;flex-wrap:wrap;gap:8px}
+.io-msg{margin:10px 0 0;min-height:1em}
+.io-msg.ok{color:var(--s-bicho)}
+.io-msg.erro{color:var(--s-chao)}
+.start-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:-6px 0 16px;min-height:38px}
+.slot-label .prep{color:var(--gold);text-transform:none;letter-spacing:0}
+.emblem svg{width:30%;max-width:64px}
+.front .meta.dose{color:var(--ink);font-weight:600;font-size:12.5px}
+.front .passo{font-size:11.5px;line-height:1.3;color:var(--muted);text-align:center;margin-top:5px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.reg{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+.reg label{display:block;font-size:13px;font-weight:600;margin-bottom:6px}
+.reg label span{color:var(--muted);font-weight:400}
+.reg input{width:100%;font:inherit;font-size:15px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+.reg input:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
+.reg ul{margin:8px 0 0;padding:0;list-style:none;font-size:14px;color:var(--muted)}
+.reg li b{color:var(--ink);font-weight:600;margin-right:6px}
+dialog.aula{max-width:760px;width:100%;height:100%;max-height:100dvh;margin:auto;border-radius:0;display:none;flex-direction:column;--c:var(--back1)}
+dialog.aula[open]{display:flex}
+@media (min-width:800px){dialog.aula{height:calc(100dvh - 40px);border-radius:18px}}
+.a-top{display:flex;justify-content:space-between;align-items:center;padding:12px 18px;border-bottom:4px solid var(--c);font-size:15px;color:var(--muted)}
+.a-top b{color:var(--ink)}
+.a-card{flex:1;overflow:auto;padding:18px 22px;font-size:18px;line-height:1.5}
+.a-card .kicker{color:var(--c);font-weight:600;font-size:13px;letter-spacing:.06em;text-transform:uppercase;display:flex;gap:8px;align-items:center}
+.a-card .kicker svg{width:18px;height:18px}
+.a-card h2{font-size:clamp(28px,6vw,40px);margin:4px 0 4px;line-height:1.1}
+.a-dose{font-weight:600;color:var(--c);margin-bottom:12px}
+.a-card ol{padding-left:24px}
+.a-card li{margin-bottom:8px}
+.a-card .note{font-size:16px}
+.a-fim{text-align:center;padding:40px 10px}
+.a-timer{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:center;padding:10px 16px;border-top:1px solid var(--line)}
+.a-tempo{font-family:Fraunces,Georgia,serif;font-size:40px;font-variant-numeric:tabular-nums;min-width:110px;text-align:center}
+.a-tempo.regressivo{color:var(--c)}
+.a-tbtns{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.a-nav{display:grid;grid-template-columns:1fr 1fr 2fr;gap:8px;padding:10px 16px 16px}
+.a-nav .btn{padding:12px 10px}
+.a-nav .btn:disabled{opacity:.4;cursor:default}
+.fig{display:block;overflow:visible}
+.fig .corpo line{stroke:currentColor;stroke-width:3.4;stroke-linecap:round}
+.fig .cab{fill:currentColor}
+.fig .solo{stroke:var(--line);stroke-width:1.6}
+.fig .eq{stroke:var(--muted);stroke-width:2.4;fill:none;stroke-linecap:round}
+.fig rect.eq{fill:color-mix(in srgb,var(--muted) 16%,transparent);stroke-width:1.6}
+.fig circle.eq{stroke-width:1.8}
+.fig .eq.cheio{fill:var(--muted)}
+.fig .eq.fino{stroke-width:1.3}
+.fig .tracejado{stroke-dasharray:3 2}
+.emblem{min-height:0;padding:4px 0}
+.emblem svg.fig{width:94%;height:100%;max-width:none;max-height:100%;opacity:1}
+.m-fig{color:var(--c);height:140px;margin:8px 0 2px}
+.m-fig svg{width:100%;height:100%}
+.a-fig{color:var(--c);height:clamp(120px,26vh,210px);margin:8px 0 6px}
+.a-fig svg{width:100%;height:100%}
+.folha{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px}
+.folha div{border:1px solid var(--line);border-radius:8px;padding:4px;font-size:11px;text-align:center;color:var(--ink)}
+.folha svg{height:90px;width:100%;color:var(--s-bicho)}
+.retomar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;background:var(--paper);border:1px solid var(--gold);border-left:5px solid var(--gold);border-radius:12px;padding:12px 14px;margin-bottom:16px;font-size:15px}
+.retomar-btns{display:flex;gap:8px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (max-width:520px){.slot-label span+span{display:none}.spread{grid-template-columns:repeat(2,1fr);gap:12px}.front h3{font-size:15px}.front .meta{font-size:11px}.front .foco{font-size:10px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Baralho do Movimento Natural</h1>
+      <p>Uma prática diária de movimento natural, sorteada em cartas</p>
+    </div>
+    <button class="btn primary" id="instalar" hidden>⬇ Instalar no aparelho</button>
+    <div class="tabs" role="tablist">
+      <button role="tab" aria-selected="true" data-tab="dia">Tiragem do dia</button>
+      <button role="tab" aria-selected="false" data-tab="baralho">Baralho completo</button>
+    </div>
+  </header>
+
+  <section id="tab-dia">
+    <div class="controls">
+      <div class="wide"><span class="date" id="hoje"></span><span class="progress" id="prog"></span></div>
+      <label>Prática
+        <select id="dur">
+          <option value="curta">Curta (6 cartas)</option>
+          <option value="media">Média (9 cartas)</option>
+          <option value="longa">Longa (13 cartas)</option>
+        </select>
+      </label>
+      <label>Eixo temático
+        <select id="tema"></select>
+      </label>
+      <label>Eixo de foco
+        <select id="foco"></select>
+      </label>
+      <label>Eixo de nível
+        <select id="niv">
+          <option value="1">● Suave</option>
+          <option value="2">●● Intermediário</option>
+          <option value="3">●●● Desafiador</option>
+        </select>
+      </label>
+      <div class="wide" style="justify-content:flex-end">
+        <button class="btn" id="redo">Embaralhar de novo</button>
+      </div>
+      <details class="equip">
+        <summary>Equipamentos disponíveis: <b id="eqsum"></b></summary>
+        <div class="equip-body">
+          <label class="field">Conjunto pronto<select id="preset"></select></label>
+          <div class="field">Ajuste o que você tem<div class="escolas" id="eqchips"></div></div>
+        </div>
+        <p class="small" id="eqcount" style="margin:8px 0 0"></p>
+      </details>
+    </div>
+    <div class="retomar" id="retomar" role="status" hidden></div>
+    <div class="eixos" id="eixos"></div>
+    <div class="start-row"><button class="btn primary" id="comecar" hidden>▶ Começar a prática</button><span class="small" id="estimativa"></span></div>
+    <div class="table">
+      <div class="deck" id="deck"></div>
+      <div class="spread" id="spread"></div>
+    </div>
+    <p class="small" style="margin-top:16px">A tiragem é a mesma durante todo o dia: a semente é a data mais os eixos escolhidos. Em “Sortear”, o próprio baralho escolhe o tema ou o foco do dia. As cartas que combinam com os eixos têm mais chance de sair, mas não são as únicas. Toque numa carta para ler as instruções, anotar e marcá-la como feita, ou use “Começar a prática” para seguir uma carta por vez.</p>
+    <section class="hist">
+      <h2>Seu percurso</h2>
+      <div class="stats" id="stats"></div>
+      <div class="strip" id="strip" aria-label="Prática nos últimos 28 dias"></div>
+      <div class="hist-foot">
+        <p class="small" style="margin:0">Últimos 28 dias. Só conta o que você marca como feito: reembaralhar não apaga nem cria registro. Cartas feitas nos últimos dias têm menos chance de voltar, e as que você nunca fez têm mais chance. As de Força voltam depois de 2 a 4 dias, porque a força pede repetição.</p>
+        <div class="hist-btns">
+          <button class="btn" id="exportar" title="Baixa um arquivo .json com o histórico e as preferências">Exportar</button>
+          <button class="btn" id="importar" title="Lê um arquivo exportado antes">Importar</button>
+          <input type="file" id="arquivo" accept=".json,application/json" hidden>
+          <button class="btn" id="apagar">Apagar histórico</button>
+        </div>
+      </div>
+      <p class="small io-msg" id="ioMsg" role="status"></p>
+    </section>
+  </section>
+
+  <section id="tab-baralho" hidden>
+    <div class="filters" id="filters"></div>
+    <div class="subfilters">
+      <label class="field">Origem<select id="f-esc"></select></label>
+      <label class="field">Tema<select id="f-tema"></select></label>
+      <label class="field">Foco<select id="f-foco"></select></label>
+      <label class="field">Nível<select id="f-niv"><option value="">Todos</option><option value="1">● Suave</option><option value="2">●● Intermediário</option><option value="3">●●● Desafiador</option></select></label>
+      <label class="field">Equipamento<select id="f-eq"></select></label>
+      <label class="field">Histórico<select id="f-hist"><option value="">Todas</option><option value="feitas">Já feitas</option><option value="nunca">Nunca feitas</option></select></label>
+    </div>
+    <div class="count" id="count"></div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section class="about">
+    <h2>Sobre o baralho</h2>
+    <p>O Baralho do Movimento Natural é uma prática diária de movimento com o próprio corpo, organizada em cartas. A ideia de fundo é simples: o corpo aprende melhor quando se move por inteiro, guiado pela respiração, e quando cada dia alterna força e entrega, chão e equilíbrio, o gesto livre do bicho e a forma precisa da postura. Em vez de um treino fixo, o baralho propõe a cada dia uma aula diferente, completa e sorteada. As cartas dizem o que fazer e como fazer, nunca o quanto é preciso aguentar.</p>
+    <p>Três ideias sustentam a prática. <b>A respiração conduz</b>: o movimento nasce dela, acompanha o seu ritmo e diminui quando ela se perde. <b>O movimento é contínuo</b>: o que se pratica é a passagem de uma forma a outra, não a pose isolada. <b>A força é progressão</b>: toda habilidade tem degraus, e sobe-se um de cada vez, sem abrir mão da qualidade.</p>
+    <h3>O arco de uma aula</h3>
+    <p>Toda tiragem percorre o mesmo arco. O <b>Princípio</b> dá a atitude do dia, que acompanha todas as outras cartas. O <b>Ar</b> abre a prática pela respiração e o <b>Despertar</b> aquece as articulações e a coluna. O <b>Caminho</b> desloca o corpo pelo espaço: andar, correr, saltar, rastejar, subir e carregar. Vêm depois os <b>Bichos</b>, que imitam o ritmo, o peso e o olhar de um animal, e a <b>Postura</b>, que pede firmeza e conforto na forma. O <b>Chão</b> treina as passagens de deitar, rolar e levantar, a <b>Força</b> trabalha com o peso do corpo e o <b>Equilíbrio</b> pede calma sobre pouca base. O <b>Repouso</b> fecha a aula e integra o que foi feito.</p>
+    <div class="legend" id="legend"></div>
+    <h3>Os três eixos</h3>
+    <p>O <b>eixo temático</b> define a qualidade que a prática cultiva: força, flexibilidade, fluidez, equilíbrio, calma ou energia. O <b>eixo de foco</b> define a região do corpo que recebe mais atenção: coluna, quadril, ombros e braços, centro, pernas e pés, ou o corpo inteiro. O <b>eixo de nível</b> define o alvo de dificuldade: as cartas desse nível ganham peso, as mais fáceis completam a aula e as mais difíceis ficam de fora. No nível desafiador, a aula traz em geral até duas cartas desafiadoras. Cada carta tem um ou dois temas e um ou dois focos, e as que combinam com os eixos do dia têm mais chance de sair. Tema e foco podem ser escolhidos, deixados livres ou sorteados pelo próprio baralho.</p>
+    <h3>Durante a prática</h3>
+    <p>Depois da tiragem, “Começar a prática” abre o modo aula: uma carta por vez, em letra grande, com cronômetro, temporizadores de 30 segundos, 1 minuto ou da dose da carta, e um aviso sonoro ao fim. A tela fica acesa enquanto o modo aula estiver aberto, nos navegadores que permitem. A duração mostrada é uma estimativa feita a partir das doses de cada carta, e o seu ritmo decide o resto. As figuras das cartas são esquemáticas: mostram o momento principal de cada movimento, visto de lado ou de frente. O membro mais claro é o do lado de lá do corpo. Para os detalhes, valem os passos escritos.</p>
+    <h3>No celular</h3>
+    <p>O baralho pode ser instalado como um aplicativo: abre em tela cheia, ganha um ícone na tela inicial e funciona sem internet depois da primeira abertura. No Android, com o Chrome, use o botão “Instalar no aparelho” quando ele aparecer, ou o menu ⋮ e depois “Instalar app” (ou “Adicionar à tela inicial”). No iPhone, abra no Safari, toque em Compartilhar e depois em “Adicionar à Tela de Início”. Ao fechar e reabrir, o baralho volta ao ponto em que você parou naquele dia. O histórico fica guardado no próprio aparelho; para fazer uma cópia ou levá-lo a outro aparelho, use Exportar e Importar.</p>
+    <h3>Equipamento, equilíbrio e memória</h3>
+    <p>A prática pede só o corpo, mas algumas cartas aproveitam o que estiver à mão: parede, banco, mesa, porta, degrau, peso para carregar, um espaço livre para correr e saltar, barra, paralelas, argolas, corda ou elástico. O baralho sorteia apenas o que você marcou como disponível. Dentro da aula, três regras cuidam do corpo. Antes de uma carta exigente, o Despertar traz o preparo correspondente: punhos antes de apoios nas mãos, coluna antes de extensões fortes e rolamentos, tornozelos e joelhos antes de saltos, ombros antes de barras e argolas. A força alterna empurrar e puxar, e uma extensão forte da coluna tende a ser seguida de uma contrapostura no repouso. O baralho também guarda o que você marca como feito: as cartas recentes ficam mais raras por alguns dias e as que você ainda não fez aparecem com mais frequência. A Força é a exceção: suas cartas voltam depois de dois a quatro dias, porque é a repetição que faz progredir. Cada carta tem um campo de anotação para registrar repetições, degrau ou sensações, e as últimas anotações aparecem na próxima vez. O histórico fica neste navegador. Para levá-lo a outro aparelho ou guardar uma cópia, use Exportar e Importar no painel “Seu percurso”.</p>
+    <p class="small">O repertório conversa com tradições que também cultivam o movimento natural: a bioginástica de Orlando Cani, a ginástica natural de Álvaro Romano, a ioga e a calistenia. As pequenas etiquetas nas cartas (<span class="tag" style="color:var(--o-bg)">BG</span> <span class="tag" style="color:var(--o-gn)">GN</span> <span class="tag" style="color:var(--o-io)">IO</span> <span class="tag" style="color:var(--o-ca)">CA</span>) indicam esses parentescos. Cartas sem etiqueta são criações do próprio baralho.</p>
+    <p class="small">Atenção: esta é uma prática livre e não substitui orientação profissional. Respeite dores e limites, pule o que não couber no seu corpo hoje e procure um médico ou professor se tiver lesões, hipertensão, gestação, labirintite ou problemas de coluna.</p>
+  </section>
+</div>
+
+<dialog id="modal">
+  <div class="m-head"><div class="kicker" id="m-kick"></div><div class="m-fig" id="m-fig"></div><h2 id="m-title"></h2><div class="info" id="m-info"></div><div class="axes" id="m-axes"></div></div>
+  <div class="m-body" id="m-body"></div>
+  <div class="m-foot"><button class="btn" id="m-close">Fechar</button><button class="btn primary" id="m-done"></button></div>
+</dialog>
+
+<dialog id="aula" class="aula" aria-label="Modo aula">
+  <div class="a-top"><span id="a-prog"></span><button class="btn" id="a-sair">Sair</button></div>
+  <div class="a-card" id="a-card"></div>
+  <div class="a-timer">
+    <div class="a-tempo" id="a-tempo">0:00</div>
+    <div class="a-tbtns"><button class="btn primary" id="a-play">Iniciar</button><button class="btn" id="a-zerar">Zerar</button><button class="btn" data-t="30">30 s</button><button class="btn" data-t="60">1 min</button><button class="btn" id="a-dose-btn" data-t="0" hidden></button></div>
+  </div>
+  <div class="a-nav"><button class="btn" id="a-ant">← Anterior</button><button class="btn" id="a-pular">Pular →</button><button class="btn primary" id="a-feita">Feita ✓ · próxima</button></div>
+</dialog>
+
+<script>
+/* ---------- naipes ---------- */
+const S = {
+  principio:{nome:"Princípio",cor:"--s-principio",desc:"O tema do dia: uma atitude para levar a todas as cartas.",
+    svg:'<circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></g>'},
+  ar:{nome:"Ar",cor:"--s-ar",desc:"Respiração: abre a prática e conduz o movimento.",
+    svg:'<g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 7c3-3 6 3 9 0s6 3 9 0"/><path d="M3 12c3-3 6 3 9 0s6 3 9 0"/><path d="M3 17c3-3 6 3 9 0s6 3 9 0"/></g>'},
+  despertar:{nome:"Despertar",cor:"--s-despertar",desc:"Aquecimento, mobilidade articular e ondulação da coluna.",
+    svg:'<path d="M12 12m0 0a1.5 1.5 0 0 1 3 0a3.5 3.5 0 0 1-7 0a5.5 5.5 0 0 1 11 0a7.5 7.5 0 0 1-15 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'},
+  bicho:{nome:"Bicho",cor:"--s-bicho",desc:"Movimentos animais: imitar o ritmo, o peso e o olhar do bicho.",
+    svg:'<g fill="currentColor"><ellipse cx="12" cy="16" rx="5" ry="4.2"/><ellipse cx="5.2" cy="10.5" rx="2" ry="2.5"/><ellipse cx="9.3" cy="6.3" rx="2" ry="2.6"/><ellipse cx="14.7" cy="6.3" rx="2" ry="2.6"/><ellipse cx="18.8" cy="10.5" rx="2" ry="2.5"/></g>'},
+  caminho:{nome:"Caminho",cor:"--s-caminho",desc:"Locomoção: andar, correr, saltar, rastejar, subir e carregar.",
+    svg:'<g fill="currentColor"><path d="M7.5 21.5c-2 0-3-1.8-2.6-4.3.4-2.6 1.4-5.2 3.3-5.2s2.6 2.2 2.1 5c-.4 2.6-1 4.5-2.8 4.5z"/><path d="M16.5 12.5c-2 0-3-1.8-2.6-4.3.4-2.6 1.4-5.2 3.3-5.2s2.6 2.2 2.1 5c-.4 2.6-1 4.5-2.8 4.5z"/></g>'},
+  postura:{nome:"Postura",cor:"--s-postura",desc:"Formas sustentadas, com firmeza e conforto.",
+    svg:'<g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M12 4c2.5 3 2.5 9 0 13-2.5-4-2.5-10 0-13z"/><path d="M12 17c-1-4-4-7-8-7 0 4 3 7 8 7z"/><path d="M12 17c1-4 4-7 8-7 0 4-3 7-8 7z"/><path d="M5 20.5h14"/></g>'},
+  chao:{nome:"Chão",cor:"--s-chao",desc:"Transições, rolamentos e passagens pelo chão.",
+    svg:'<g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 19h20"/><path d="M4 19l6-11 4 6 2-3 4 8"/></g>'},
+  forca:{nome:"Força",cor:"--s-forca",desc:"Força com o peso do corpo, em progressões.",
+    svg:'<g fill="currentColor"><rect x="1" y="9" width="3" height="6" rx="1"/><rect x="4.5" y="6.5" width="3" height="11" rx="1"/><rect x="16.5" y="6.5" width="3" height="11" rx="1"/><rect x="20" y="9" width="3" height="6" rx="1"/><rect x="7.5" y="11" width="9" height="2"/></g>'},
+  equilibrio:{nome:"Equilíbrio",cor:"--s-equilibrio",desc:"Sustentar-se sobre pouca base, com calma.",
+    svg:'<g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="5" r="2.5" fill="currentColor" stroke="none"/><path d="M12 8v13M5 12h14"/></g>'},
+  repouso:{nome:"Repouso",cor:"--s-repouso",desc:"Relaxamento, alongamento final e integração.",
+    svg:'<path d="M15.5 3.5A8.5 8.5 0 1 0 20.5 15 7 7 0 0 1 15.5 3.5z" fill="currentColor"/>'}
+};
+const ESC = {BG:{nome:"Bioginástica",cor:"--o-bg"},GN:{nome:"Ginástica Natural",cor:"--o-gn"},IO:{nome:"Ioga",cor:"--o-io"},CA:{nome:"Calistenia",cor:"--o-ca"}};
+const TEMAS = {forca:"Força",flex:"Flexibilidade",fluidez:"Fluidez",equil:"Equilíbrio",calma:"Calma",energia:"Energia"};
+const FOCOS = {coluna:"Coluna",quadril:"Quadril",ombros:"Ombros e braços",centro:"Centro (abdômen)",pernas:"Pernas e pés",inteiro:"Corpo inteiro"};
+const NIVEL = {1:"suave",2:"intermediário",3:"desafiador"};
+const EQUIP = {
+  parede:{nome:"Parede livre",curto:"parede"}, banco:{nome:"Banco ou cadeira firme",curto:"banco"},
+  mesa:{nome:"Mesa resistente",curto:"mesa"}, porta:{nome:"Porta e toalha",curto:"porta"},
+  barra:{nome:"Barra fixa",curto:"barra"}, paralelas:{nome:"Paralelas",curto:"paralelas"},
+  argolas:{nome:"Argolas",curto:"argolas"}, corda:{nome:"Corda de pular",curto:"corda"},
+  elastico:{nome:"Faixa elástica",curto:"elástico"}, degrau:{nome:"Degrau ou escada",curto:"degrau"},
+  peso:{nome:"Peso para carregar (mochila, garrafas)",curto:"peso"}, espaco:{nome:"Espaço livre (5 m ou mais)",curto:"espaço"}
+};
+const PRESETS = {
+  corpo:{nome:"Só o corpo",eq:[]},
+  casa:{nome:"Casa",eq:["parede","banco","mesa","porta","peso"]},
+  kit:{nome:"Casa com acessórios",eq:["parede","banco","mesa","porta","peso","corda","elastico"]},
+  praca:{nome:"Praça ou parque",eq:["parede","banco","barra","paralelas","degrau","espaco"]},
+  tudo:{nome:"Tudo",eq:Object.keys(EQUIP)}
+};
+
+/* ---------- cartas ----------
+ n naipe · t título · o origem · l nível · te temas · fo focos · d dose · p passos · r respiração · c cuidado · v variação */
+const C = [
+// ===== PRINCÍPIOS =====
+{n:"principio",t:"Movimento contínuo",o:"BG",l:1,te:"fluidez",fo:"inteiro",d:"toda a prática",p:["Hoje nada para. Cada posição desemboca na seguinte, sem pausas mortas entre as cartas.","Procure a passagem, não a pose: o caminho entre dois movimentos é o próprio exercício.","Se parar, que seja numa pausa respirada e não por distração."],r:"A respiração é o fio que costura os movimentos. Ela não se interrompe.",v:"Encadeie as cartas do dia numa única sequência e repita-a duas vezes."},
+{n:"principio",t:"A respiração conduz",o:"BG·IO",l:1,te:"calma",fo:"inteiro",d:"toda a prática",p:["O movimento obedece à respiração, nunca o contrário.","Inspire para abrir, subir e estender. Expire para fechar, descer, torcer e fazer força.","Se a respiração acelerar ou travar, diminua o movimento até ela voltar."],r:"Pelo nariz, longa e silenciosa, salvo quando a carta pedir outra coisa.",v:"Conte as respirações de cada carta em vez de contar repetições."},
+{n:"principio",t:"Atenção plena",o:"BG·IO",l:1,te:"calma",fo:"inteiro",d:"toda a prática",p:["Esteja no movimento que está fazendo, não no próximo.","A cada carta, note três coisas: onde está o peso, qual parte trabalha, qual parte pode soltar.","Quando a mente fugir, volte para a sola dos pés ou para a respiração."],r:"Use a expiração como sino: a cada uma, volte ao corpo.",v:"Faça a prática de olhos semicerrados, sem música."},
+{n:"principio",t:"Ser o bicho",o:"BG·GN",l:1,te:"fluidez energia",fo:"inteiro",d:"toda a prática",p:["Imitar não é copiar a forma: é encontrar o ritmo, o peso e o olhar do animal.","Antes de cada movimento, imagine o bicho por um instante. Como ele respira? Para onde olha?","Deixe a expressão do rosto acompanhar o corpo."],r:"Cada bicho tem um ritmo: o gato é lento, o macaco é saltitante, a serpente é contínua.",v:"Escolha um bicho e faça todas as cartas do dia “à maneira dele”."},
+{n:"principio",t:"O chão é mestre",o:"",l:1,te:"fluidez forca",fo:"inteiro",d:"toda a prática",p:["Hoje, desça e suba do chão muitas vezes, sem medo.","Use o chão como apoio e informação: sinta por onde o corpo encosta e rola.","Entre uma carta e outra, deite-se e levante-se de um jeito diferente."],r:"Expire ao descer, inspire ao subir.",v:"Conte quantas vezes você foi ao chão e voltou. Tente dez."},
+{n:"principio",t:"Metade da velocidade",o:"",l:1,te:"calma forca",fo:"inteiro",d:"toda a prática",p:["Faça tudo na metade do ritmo habitual.","A lentidão revela onde o movimento falha, trava ou “pula”.","Lento não é frouxo: mantenha o tônus e a intenção."],r:"Um movimento inteiro dura pelo menos uma respiração completa.",v:"Escolha uma carta e faça-a em câmera lenta: um minuto para uma única repetição."},
+{n:"principio",t:"Coluna viva",o:"",l:1,te:"fluidez",fo:"coluna",d:"toda a prática",p:["A coluna é uma serpente, não um poste. Em cada carta, procure onde ela pode ondular.","Mova vértebra por vértebra, do cóccix à nuca, e de volta.","Termine cada carta com a coluna longa e o topo da cabeça para o céu."],r:"Inspire alongando, expire ondulando.",v:"Antes de cada carta, uma onda da coluna em pé."},
+{n:"principio",t:"Brincar",o:"",l:1,te:"energia",fo:"inteiro",d:"toda a prática",p:["Pratique como criança: com curiosidade e sem julgamento.","Varie as cartas livremente: mude a direção, o ritmo, o lado.","Errar, cair e rir fazem parte. A seriedade fica para a respiração."],r:"Solte sons na expiração: suspiros, rugidos, risadas.",v:"Convide alguém e faça as cartas em espelho."},
+{n:"principio",t:"Só a força necessária",o:"",l:1,te:"forca fluidez",fo:"inteiro",d:"toda a prática",p:["Economia: use a menor quantidade de força que resolva o movimento.","Procure tensões inúteis no rosto, nos ombros, nas mãos e solte-as.","Movimento eficiente é movimento bonito."],r:"Se você prende o ar, está usando força demais.",v:"Repita cada carta procurando fazê-la mais leve na segunda vez."},
+{n:"principio",t:"Os dois lados",o:"",l:1,te:"equil",fo:"inteiro",d:"toda a prática",p:["Tudo o que fizer de um lado, faça do outro.","Comece hoje pelo seu lado menos hábil.","Note as diferenças sem querer corrigi-las à força."],r:"Mesmo número de respirações dos dois lados.",v:"Faça o lado difícil duas vezes."},
+{n:"principio",t:"Firme e confortável",o:"IO",l:1,te:"equil calma",fo:"inteiro",d:"toda a prática",p:["Na ioga, a postura deve ser ao mesmo tempo firme (sthira) e confortável (sukha).","Em cada carta, encontre a base estável primeiro e depois solte o que não precisa trabalhar.","Se a postura ficar só firme, falta conforto. Se ficar só confortável, falta presença."],r:"A respiração calma é o sinal de que encontrou o ponto.",v:"Em cada postura, fique uma respiração a mais quando achar esse ponto."},
+{n:"principio",t:"Não ferir",o:"IO",l:1,te:"calma flex",fo:"inteiro",d:"toda a prática",p:["Ahimsa: a não-violência começa no próprio corpo.","Vá até o limite útil, não até a dor. Sensação de alongamento é bem-vinda; dor aguda é sinal de parar.","Respeite o corpo de hoje, que não é o de ontem nem o de amanhã."],r:"Se a respiração ficar curta ou presa, recue um pouco.",v:"Faça cada carta a 70% do seu máximo."},
+{n:"principio",t:"Ponto do olhar",o:"IO",l:1,te:"equil calma",fo:"inteiro",d:"toda a prática",p:["Drishti: em cada movimento, escolha um ponto fixo para o olhar.","Olhar parado acalma a mente e estabiliza o equilíbrio.","Note como o equilíbrio muda quando o olhar passeia."],r:"Olhar e respiração quietos juntos.",v:"Nas cartas de equilíbrio, feche os olhos depois de firmar."},
+{n:"principio",t:"Progressão",o:"CA",l:1,te:"forca",fo:"inteiro",d:"toda a prática",p:["Toda habilidade tem uma escada: comece no degrau em que faz o movimento bem feito.","Só suba de degrau quando o atual estiver fácil por várias práticas seguidas.","Use as variações das cartas como degraus para baixo e para cima."],r:"Respiração tranquila indica degrau certo; ofegar sem controle indica degrau alto demais.",v:"Anote hoje o degrau de cada carta de força e compare na semana que vem."},
+{n:"principio",t:"Amplitude completa",o:"CA",l:2,te:"forca flex",fo:"inteiro",d:"toda a prática",p:["Qualidade antes de quantidade: poucas repetições, cada uma com o percurso inteiro.","Desça até o fim, suba até o fim, sem meia-repetição.","Prefira 5 movimentos perfeitos a 15 apressados."],r:"Um ciclo de respiração por repetição.",v:"Na última repetição de cada carta, pause dois segundos no ponto mais difícil."},
+{n:"principio",t:"Corpo em bloco",o:"CA",l:2,te:"forca",fo:"centro",d:"toda a prática",p:["Na calistenia, o corpo trabalha como peça única: centro firme, glúteos ativos, ombros encaixados.","Antes de cada exercício de força, “feche” o corpo: umbigo para dentro, costelas para baixo.","Solte essa tensão nos intervalos."],r:"Expire ao firmar o centro; não prenda o ar por muito tempo.",v:"Pratique o Corpo oco antes das outras cartas."},
+{n:"principio",t:"Pouco, todo dia",o:"",l:1,te:"energia",fo:"inteiro",d:"toda a prática",p:["Constância vence intensidade: melhor 15 minutos diários do que 2 horas uma vez por semana.","Se o dia estiver difícil, faça só a primeira e a última carta.","O hábito é o verdadeiro treino."],r:"Comece e termine com três respirações completas.",v:"Escolha a duração curta e não pule nenhum dia desta semana."},
+
+// ===== AR =====
+{n:"ar",t:"Respiração abdominal",o:"GN",l:1,te:"calma",fo:"centro",d:"3 min",p:["Deite de costas, joelhos dobrados, uma mão no abdômen e a outra no peito.","Inspire pelo nariz levando o ar para baixo: só a mão do abdômen sobe.","Expire devagar, deixando o abdômen descer.","O peito fica quase imóvel. Depois de alguns ciclos, repita sentado."],r:"Base da Ginástica Natural: respiração baixa, que acalma e organiza o tronco.",c:"Não force o abdômen para fora; deixe o ar empurrá-lo.",v:"Coloque um livro sobre o abdômen e observe-o subir e descer."},
+{n:"ar",t:"Respiração completa",o:"IO",l:1,te:"calma",fo:"centro coluna",d:"10 ciclos",p:["Sentado com a coluna longa.","Inspire em três andares: primeiro o abdômen, depois as costelas se abrem para os lados, por fim o alto do peito.","Expire na ordem inversa: peito, costelas, abdômen.","Deixe a onda de ar subir e descer como água enchendo um jarro."],r:"Lenta, pelo nariz, sem pausa forçada.",c:"Se sentir tontura, volte à respiração natural.",v:"Coloque as mãos em cada andar para sentir a onda."},
+{n:"ar",t:"Respiração 3 por 4",o:"BG",l:1,te:"calma",fo:"inteiro",d:"5 min",p:["Em pé ou sentado, ombros soltos.","Inspire pelo nariz contando tranquilamente até 3.","Expire pela boca contando até 4, como quem sopra uma vela sem apagá-la.","A expiração sempre mais longa que a inspiração."],r:"Ritmo de calma: poucos minutos já mudam o estado do corpo.",v:"Com prática, passe para 4 por 6."},
+{n:"ar",t:"Sopro do leão",o:"IO",l:1,te:"energia",fo:"inteiro",d:"5 vezes",p:["Ajoelhado e sentado sobre os calcanhares, mãos nos joelhos com os dedos abertos como garras.","Inspire profundamente pelo nariz.","Expire com força pela boca, língua para fora e para baixo, olhos abertos, num “ráaa” rouco.","Solte o rosto e respire normalmente entre as repetições."],r:"Expiração forte e sonora: libera rosto, garganta e tensão.",v:"Faça em pé, com os braços abrindo como patas no momento do rugido."},
+{n:"ar",t:"Asas que respiram",o:"",l:1,te:"fluidez calma",fo:"ombros",d:"8 ciclos",p:["Em pé, pés paralelos na largura do quadril.","Inspire levando os braços pelos lados até acima da cabeça, como asas abrindo.","Expire descendo os braços à frente do corpo, palmas para baixo, como quem aperta o ar.","O movimento dura exatamente o tempo da respiração."],r:"Braços e ar juntos: nenhum chega antes do outro.",v:"Suba na ponta dos pés na inspiração e desça os calcanhares na expiração."},
+{n:"ar",t:"Zumbido da abelha",o:"IO",l:1,te:"calma",fo:"inteiro",d:"6 ciclos",p:["Sentado, olhos fechados, polegares tapando levemente as orelhas.","Inspire pelo nariz.","Expire com a boca fechada produzindo um “mmmm” contínuo e grave.","Sinta a vibração na cabeça e no peito."],r:"Expiração longa e sonora: tranquiliza a mente.",v:"Experimente tons diferentes e note onde cada um vibra."},
+{n:"ar",t:"Fole suave",o:"IO",l:2,te:"energia",fo:"centro",d:"3 séries de 20",p:["Sentado, coluna ereta, mãos sobre os joelhos.","Expire curto e ativo pelo nariz contraindo o abdômen para dentro.","Deixe a inspiração acontecer sozinha, passiva.","Cerca de uma expiração por segundo. Descanse com respiração natural entre as séries."],r:"Ênfase na expiração; a inspiração é reflexa.",c:"Evite se tiver hipertensão, gestação, labirintite ou se sentir tontura.",v:"Nível suave: faça 10 por série, mais devagar."},
+{n:"ar",t:"Caminhada respirada",o:"",l:1,te:"calma equil",fo:"pernas",d:"3 min",p:["Caminhe lentamente pelo espaço.","Inspire durante quatro passos, expire durante quatro passos.","Os pés tocam o chão em silêncio, rolando do calcanhar à ponta.","Ajuste o número de passos ao seu fôlego, sem pressa."],r:"Os passos são o metrônomo da respiração.",v:"Inspire 4 passos e expire 6."},
+{n:"ar",t:"Narinas alternadas",o:"IO",l:1,te:"calma equil",fo:"inteiro",d:"9 ciclos",p:["Sentado, mão direita diante do rosto: polegar na narina direita, anelar na esquerda.","Feche a direita e inspire pela esquerda.","Feche a esquerda, abra a direita e expire por ela. Inspire pela direita.","Troque de novo e expire pela esquerda. Isso é um ciclo."],r:"Nadi shodhana: lenta, igual dos dois lados, sem forçar.",c:"Se o nariz estiver entupido, faça só imaginando o caminho do ar.",v:"Expire em tempo duplo da inspiração (4 e 8)."},
+{n:"ar",t:"Respiração do oceano",o:"IO",l:2,te:"calma fluidez",fo:"inteiro",d:"3 min",p:["Sentado, boca fechada.","Estreite levemente a garganta, como quem embaça um espelho com a boca fechada.","O ar passa pelo nariz com um som suave de mar.","Mantenha esse som durante as posturas seguintes."],r:"Ujjayi: ouvida por você, quase não ouvida pelos outros.",c:"Se causar tensão na garganta, suavize o som.",v:"Use essa respiração ao longo de toda a Saudação ao sol."},
+{n:"ar",t:"Respirar no esforço",o:"CA",l:1,te:"forca",fo:"centro",d:"2 min",p:["Em pé, faça 5 agachamentos lentos só para treinar o ritmo.","Inspire pelo nariz na fase fácil (descendo).","Expire pela boca na fase difícil (subindo), firmando o abdômen.","Leve esse padrão para todas as cartas de força do dia."],r:"Regra da calistenia: expire no esforço, nunca prenda o ar por muitas repetições.",v:"Nos intervalos, recupere com 3 respirações de expiração longa."},
+
+// ===== DESPERTAR =====
+{n:"despertar",t:"Onda da coluna",o:"",l:1,te:"fluidez",fo:"coluna",d:"8 ondas",p:["Em pé, joelhos levemente dobrados.","Empurre o quadril para frente e deixe a onda subir: lombar, peito, pescoço, cabeça.","Depois inverta: a cabeça começa e a onda desce até o quadril.","Deixe os braços soltos acompanharem."],r:"Inspire subindo a onda, expire descendo.",c:"Amplitude pequena se houver desconforto lombar.",v:"Faça a onda de lado, como uma alga na correnteza."},
+{n:"despertar",t:"Rodar as articulações",o:"",l:1,te:"fluidez",fo:"inteiro",d:"5 min",p:["De baixo para cima: tornozelos, joelhos, quadril, coluna, ombros, cotovelos, punhos, pescoço.","Cinco círculos lentos para cada lado em cada articulação.","Círculos redondos e completos, sem pressa e sem estalar à força."],r:"Natural e solta.",c:"No pescoço, faça semicírculos à frente, sem jogar a cabeça para trás.",v:"Faça duas articulações ao mesmo tempo, em sentidos opostos."},
+{n:"despertar",t:"Braços de chicote",o:"",l:1,te:"fluidez energia",fo:"coluna ombros",d:"1 min",p:["Em pé, pés afastados, joelhos macios.","Gire o tronco de um lado para o outro e deixe os braços soltos baterem no corpo como chicotes.","O movimento nasce dos pés e do quadril, não dos ombros.","Diminua aos poucos até parar."],r:"Expire a cada batida, sem prender o ar.",v:"Deixe os calcanhares girarem junto, como um pião."},
+{n:"despertar",t:"Círculos de quadril",o:"",l:1,te:"fluidez",fo:"quadril",d:"10 para cada lado",p:["Em pé, mãos na cintura, joelhos levemente dobrados.","Desenhe círculos amplos com o quadril, cabeça quieta sobre os ombros.","Aumente o círculo aos poucos e diminua de novo."],r:"Meio círculo inspirando, meio círculo expirando.",v:"Desenhe um oito deitado (∞) em vez de círculos."},
+{n:"despertar",t:"Sacudir",o:"",l:1,te:"energia",fo:"inteiro",d:"2 min",p:["Em pé, comece balançando as mãos, depois os braços inteiros.","Espalhe a vibração: ombros, tronco, quadril, pernas, um pé de cada vez.","No fim, o corpo inteiro treme solto, como um cão saindo da água.","Pare de repente e sinta o formigamento."],r:"Solta, com a boca entreaberta e suspiros.",v:"Sacuda com som: “ahhh” vibrando junto."},
+{n:"despertar",t:"Cócoras profunda",o:"IO",l:1,te:"flex",fo:"quadril pernas",d:"1 a 2 min",p:["Pés na largura dos ombros, pontas um pouco para fora.","Desça até sentar entre os calcanhares, mantendo-os no chão se possível.","Cotovelos por dentro dos joelhos e mãos juntas à frente do peito.","Balance de leve de um lado para o outro."],r:"Respire para as costas, deixando a lombar se abrir.",c:"Se o calcanhar subir, coloque algo dobrado embaixo dele.",v:"Da cócora, caminhe para frente sem levantar (veja o Pato)."},
+{n:"despertar",t:"Espreguiçar",o:"",l:1,te:"flex calma",fo:"inteiro",d:"1 min",p:["Comece de olhos fechados, em pé ou deitado.","Espreguice como ao acordar: estique braços, pernas e tronco em direções diferentes.","Siga a vontade do corpo, sem forma certa.","Pode bocejar: o bocejo é bem-vindo."],r:"Inspire esticando, expire soltando com um suspiro.",v:"Espreguice em câmera lenta, por uma respiração inteira."},
+{n:"despertar",t:"Ombros em rodas",o:"",l:1,te:"fluidez",fo:"ombros",d:"10 para cada lado",p:["Braços soltos ao lado do corpo.","Suba os ombros até as orelhas, leve-os para trás, desça e traga à frente.","Depois inverta o sentido.","Termine com braços estendidos girando em círculos grandes, como hélices."],r:"Inspire subindo os ombros, expire descendo.",v:"Um braço gira para frente e o outro para trás."},
+{n:"despertar",t:"Inclinações laterais",o:"IO",l:1,te:"flex",fo:"coluna",d:"5 de cada lado",p:["Em pé, pés juntos, braço direito sobe pela lateral.","Incline o tronco para a esquerda, alongando todo o lado direito, do pé à ponta dos dedos.","Volte ao centro e troque o lado.","O quadril não foge: o tronco se arqueia como bambu."],r:"Inspire subindo o braço, expire inclinando.",v:"Cruze a perna do lado alongado por trás da outra."},
+{n:"despertar",t:"Saudação ao sol",o:"IO",l:2,te:"fluidez energia",fo:"inteiro",d:"3 a 5 voltas",p:["Em pé, mãos no peito. Inspire subindo os braços; expire dobrando o tronco à frente, mãos ao chão.","Inspire olhando à frente; expire levando os pés para trás e descendo em prancha até o chão.","Inspire na Serpente; expire empurrando o quadril para o Cachorro olhando para baixo, 3 respirações.","Inspire trazendo os pés às mãos e olhando à frente; expire dobrando; inspire subindo com os braços; expire mãos ao peito."],r:"Um movimento por respiração. A sequência inteira é uma onda contínua.",c:"Nível suave: desça os joelhos ao chão antes da prancha.",v:"Inclua um avanço com joelho no chão (Lagarto) ao ir e ao voltar."},
+{n:"despertar",t:"Polichinelo",o:"CA",l:1,te:"energia",fo:"inteiro",d:"3 × 20",p:["Em pé, pés juntos, braços ao lado do corpo.","Salte abrindo as pernas e batendo as mãos acima da cabeça.","Salte de volta à posição inicial.","Aterrisse macio, na ponta dos pés."],r:"Ritmada, sem prender. Diminua o ritmo se ofegar demais.",c:"Sem impacto: abra uma perna de cada vez, sem saltar.",v:"Faça cruzando braços e pernas à frente a cada fechamento."},
+{n:"despertar",t:"Punhos prontos",o:"CA",l:1,te:"fluidez",fo:"ombros",d:"2 min",p:["De quatro apoios, mãos com os dedos para frente. Balance o peso para frente e para trás.","Gire as mãos com os dedos para os lados, depois para os joelhos, e repita o balanço.","Apoie o dorso das mãos no chão e balance de leve.","Termine com círculos de punhos no ar."],r:"Suave, expirando ao levar o peso sobre as mãos.",c:"Pouca carga se houver dor; nunca force o dorso das mãos.",v:"Faça os balanços com os joelhos fora do chão."},
+{n:"despertar",t:"Escápulas ativas",o:"CA",l:1,te:"forca",fo:"ombros",d:"2 × 10",p:["Em prancha alta (ou de joelhos), braços retos.","Sem dobrar os cotovelos, deixe o peito afundar entre as escápulas.","Empurre o chão e afaste as escápulas, arredondando levemente o alto das costas.","Movimento pequeno, só das escápulas."],r:"Inspire afundando, expire empurrando.",v:"Faça pendurado numa barra: suba e desça o corpo só com as escápulas."},
+
+// ===== BICHOS =====
+{n:"bicho",t:"Gato que se espreguiça",o:"BG·IO",l:1,te:"fluidez",fo:"coluna",d:"8 ciclos",p:["De quatro apoios: mãos sob os ombros, joelhos sob o quadril.","Arredonde a coluna para cima como gato bravo, queixo no peito.","Depois afunde a coluna, olhando para frente, cóccix para o alto.","Termine empurrando o quadril para trás e esticando os braços, espreguiçando."],r:"Expire arredondando, inspire afundando.",c:"Coloque uma manta sob os joelhos se doer.",v:"Ondule a coluna em círculos, como gato esfregando-se nas pernas de alguém."},
+{n:"bicho",t:"Cachorro alongando",o:"BG·IO",l:1,te:"flex",fo:"pernas ombros",d:"5 respirações",p:["De quatro apoios, encaixe os dedos dos pés no chão.","Suba o quadril para trás e para cima formando um V invertido.","Empurre o chão com as mãos e leve o peito em direção às coxas.","Pedale os pés, dobrando um joelho de cada vez."],r:"Longa e profunda, sentindo as costas alongarem.",c:"Joelhos dobrados são bem-vindos se a parte de trás das pernas puxar muito.",v:"Erga uma perna para trás e para cima, como um cão marcando território."},
+{n:"bicho",t:"Serpente",o:"BG·IO",l:1,te:"flex",fo:"coluna",d:"6 subidas",p:["Deitado de barriga para baixo, mãos sob os ombros, cotovelos junto ao corpo.","Suba o peito devagar, vértebra por vértebra, como uma cobra levantando a cabeça.","Quadril e pernas permanecem no chão. Olhar à frente.","Desça desenrolando, primeiro o umbigo, por último a testa."],r:"Inspire subindo, expire descendo. Pode sibilar um “sss” na descida.",c:"Suba só até onde a lombar não incomoda; cotovelos podem ficar dobrados.",v:"Ao subir, olhe por cima de um ombro e depois do outro, como serpente vigiando."},
+{n:"bicho",t:"Sapo",o:"BG",l:2,te:"energia forca",fo:"pernas",d:"8 saltos",p:["Agache com as mãos no chão entre os joelhos.","Impulsione com as pernas e salte para frente, levando as mãos à frente.","Aterrisse macio: mãos primeiro, depois os pés, voltando à cócora.","Respire entre um salto e outro."],r:"Expire no impulso, inspire na aterrissagem.",c:"Nível suave: em vez de saltar, só suba e desça da cócora com as mãos no chão.",v:"Salte para cima, abrindo os braços, e caia de volta na cócora."},
+{n:"bicho",t:"Borboleta",o:"IO",l:1,te:"flex",fo:"quadril",d:"1 min",p:["Sentado, junte as solas dos pés e segure-as com as mãos.","Puxe os calcanhares para perto do corpo, coluna longa.","Bata os joelhos para cima e para baixo como asas, primeiro rápido e leve, depois lento.","Termine com os joelhos pousados, inclinando o tronco à frente."],r:"Natural no bater de asas, longa no pouso.",v:"Deitado de costas, deixe os joelhos abertos e os braços largados (veja Borboleta deitada)."},
+{n:"bicho",t:"Andar do macaco",o:"GN",l:2,te:"energia fluidez",fo:"inteiro",d:"4 travessias",p:["Agache de lado para o caminho, mãos no chão de um lado.","Apoie as mãos e salte as pernas para o lado delas, aterrissando agachado.","Continue: mãos, pés, mãos, pés, atravessando o espaço de lado.","Volte para o outro lado. Este é o movimento de origem da Ginástica Natural."],r:"Expire ao passar o peso para as mãos.",c:"Nível suave: em vez de saltar, caminhe agachado de lado, com as mãos acompanhando.",v:"Faça mais rápido e leve, sem barulho nas aterrissagens."},
+{n:"bicho",t:"Gorila",o:"",l:2,te:"forca energia",fo:"pernas ombros",d:"4 travessias",p:["Pés afastados, agachado, braços entre as pernas e nós dos dedos ou palmas no chão.","Leve as mãos à frente e traga os pés por fora delas, com um pequeno salto.","Avance assim, peito aberto, olhar à frente.","Volte andando para trás."],r:"Ritmada, em sincronia com os apoios.",c:"Proteja os punhos: apoie as palmas se os nós dos dedos doerem.",v:"Inclua uma batida no peito ao chegar ao fim do caminho."},
+{n:"bicho",t:"Caranguejo",o:"CA",l:2,te:"forca",fo:"ombros quadril",d:"4 travessias",p:["Sentado, mãos no chão atrás do quadril com os dedos para fora, pés à frente.","Suba o quadril do chão.","Caminhe para trás, para frente e para os lados, com o quadril elevado.","Mantenha o pescoço neutro e o peito aberto."],r:"Contínua, sem prender o ar.",c:"Gire os dedos das mãos para os lados se os punhos reclamarem.",v:"Erga uma perna e uma mão opostas e segure por 3 respirações."},
+{n:"bicho",t:"Jacaré",o:"",l:3,te:"forca",fo:"ombros centro",d:"3 travessias curtas",p:["Em prancha baixa, cotovelos dobrados junto ao corpo, peito perto do chão.","Avance a mão direita e o pé esquerdo juntos, levando o joelho em direção ao cotovelo.","Troque o lado, rastejando para frente sem tocar o chão com o corpo.","O corpo fica baixo e longo como um jacaré."],r:"Expire a cada avanço.",c:"Exige muito de ombros e punhos. Nível suave: faça com os joelhos no chão.",v:"Rasteje para trás."},
+{n:"bicho",t:"Pato",o:"",l:2,te:"forca",fo:"pernas",d:"3 travessias",p:["Em cócoras, mãos nos joelhos ou à frente do peito.","Caminhe para frente sem levantar, um pé de cada vez.","Tronco ereto, olhar à frente.","Depois ande para trás."],r:"Curta e regular, seguindo os passos.",c:"Evite se tiver problemas nos joelhos; troque por cócoras parada.",v:"Ande de lado, como o macaco, mas sem usar as mãos."},
+{n:"bicho",t:"Andar do urso",o:"CA",l:2,te:"forca",fo:"centro ombros",d:"4 travessias",p:["De quatro, mãos sob os ombros e joelhos sob o quadril.","Suba os joelhos a um palmo do chão.","Ande para frente movendo mão e pé opostos juntos, joelhos sempre baixos.","Costas planas como uma mesa: um copo d’água não cairia."],r:"Ritmada, um ciclo por passo.",c:"Nível suave: segure a posição de joelhos suspensos por 3 respirações, sem andar.",v:"Ande para trás e para os lados."},
+{n:"bicho",t:"Lagarta mede-palmo",o:"CA",l:2,te:"flex forca",fo:"pernas ombros",d:"6 repetições",p:["Em pé, dobre o tronco e ponha as mãos no chão à frente dos pés.","Caminhe com as mãos para frente até a prancha.","Agora caminhe com os pés em direção às mãos, com passos curtos, pernas o mais retas possível.","Repita, avançando como lagarta."],r:"Expire indo para a prancha, inspire trazendo os pés.",c:"Dobre os joelhos o quanto precisar.",v:"Na prancha, faça uma flexão antes de trazer os pés."},
+
+// ===== POSTURA (ioga) =====
+{n:"postura",t:"Montanha",o:"IO",l:1,te:"equil calma",fo:"inteiro",d:"8 respirações",p:["Em pé, pés juntos ou na largura do quadril, peso distribuído entre calcanhares e dedos.","Joelhos destravados, coxas firmes, cóccix apontando para o chão.","Ombros longe das orelhas, braços ao lado do corpo, topo da cabeça para o céu.","Fique imóvel e observe os pequenos ajustes do corpo."],r:"Tadasana: tranquila, pelo nariz.",v:"Feche os olhos e sinta o balanço natural do corpo."},
+{n:"postura",t:"Cadeira",o:"IO",l:1,te:"forca",fo:"pernas",d:"3 × 5 respirações",p:["Em pé, pés juntos. Dobre os joelhos como para sentar numa cadeira.","Leve os braços para cima, ao lado das orelhas.","Quadril para trás, peso nos calcanhares, joelhos alinhados com os pés.","Suba devagar ao fim de cada série."],r:"Utkatasana: firme e regular, sem prender.",c:"Mãos no peito se os ombros cansarem.",v:"Gire o tronco e encoste o cotovelo do lado de fora do joelho oposto."},
+{n:"postura",t:"Guerreiro I",o:"IO",l:1,te:"forca flex",fo:"pernas quadril",d:"5 respirações de cada lado",p:["Dê um passo largo à frente. Pé de trás girado uns 45°, calcanhar no chão.","Dobre o joelho da frente sobre o tornozelo; perna de trás reta.","Quadril voltado para frente, braços para cima.","Peito aberto, olhar à frente ou para as mãos."],r:"Virabhadrasana I: longa e firme.",c:"Encurte a base se o joelho da frente passar da ponta do pé.",v:"Junte as palmas acima da cabeça e olhe para elas."},
+{n:"postura",t:"Guerreiro II",o:"IO",l:1,te:"forca equil",fo:"pernas ombros",d:"5 respirações de cada lado",p:["Pernas bem afastadas. Pé da frente aponta para frente; pé de trás, paralelo à borda do tapete.","Dobre o joelho da frente sobre o tornozelo.","Braços abertos na altura dos ombros, como uma linha.","Olhar por cima da mão da frente. Tronco centrado entre as pernas."],r:"Virabhadrasana II: estável, expirando para afundar um pouco mais.",v:"Incline o tronco para trás, levando o braço da frente para o alto (Guerreiro reverso)."},
+{n:"postura",t:"Triângulo",o:"IO",l:1,te:"flex",fo:"pernas coluna",d:"5 respirações de cada lado",p:["Pernas afastadas e retas, pé da frente para frente.","Estenda o tronco para o lado da perna da frente, como se fosse alcançar a parede.","Desça a mão para a canela ou um bloco; o outro braço sobe na vertical.","Os dois lados do tronco permanecem longos."],r:"Trikonasana: inspire alongando, expire abrindo o peito.",c:"Não trave o joelho; apoie a mão alto se preciso.",v:"Olhe para a mão de cima."},
+{n:"postura",t:"Lagarto",o:"IO",l:1,te:"flex",fo:"quadril",d:"5 respirações de cada lado",p:["Em avanço, pé direito à frente e joelho esquerdo no chão.","Leve o quadril para frente e para baixo, alongando a frente da coxa de trás.","Braços para o alto ou mãos no joelho da frente.","Troque o lado."],r:"Anjaneyasana: expire afundando o quadril.",c:"Manta sob o joelho de trás.",v:"Dobre o joelho de trás e segure o pé com a mão do mesmo lado."},
+{n:"postura",t:"Pombo",o:"IO",l:2,te:"flex calma",fo:"quadril",d:"8 respirações de cada lado",p:["De quatro, traga o joelho direito para trás do punho direito e o pé em direção ao punho esquerdo.","Estenda a perna esquerda para trás.","Ajuste o quadril para ficar nivelado; incline o tronco à frente sobre a perna dobrada.","Saia devagar e troque o lado."],r:"Respire para o quadril que alonga.",c:"Se o joelho doer, faça deitado de costas, cruzando o tornozelo sobre o joelho oposto.",v:"Fique de tronco ereto, apoiado nas mãos."},
+{n:"postura",t:"Pinça sentada",o:"IO",l:1,te:"flex calma",fo:"pernas coluna",d:"8 respirações",p:["Sentado, pernas estendidas à frente, pés flexionados.","Inspire crescendo a coluna, braços para cima.","Expire dobrando-se à frente a partir do quadril.","Segure canelas ou pés sem puxar; deixe o peso agir."],r:"Paschimottanasana: a cada expiração, desça um pouco.",c:"Joelhos dobrados se a lombar arredondar demais.",v:"Faça com uma perna dobrada, pé na coxa oposta, um lado por vez."},
+{n:"postura",t:"Torção sentada",o:"IO",l:1,te:"flex",fo:"coluna",d:"5 respirações de cada lado",p:["Sentado, dobre o joelho direito e pise com o pé do lado de fora do joelho esquerdo.","Mão direita apoiada atrás do corpo, braço esquerdo abraçando o joelho direito.","Inspire crescendo; expire girando o tronco para a direita.","Volte devagar e troque o lado."],r:"Ardha matsyendrasana: inspire cresce, expire gira.",v:"Leve o cotovelo para fora do joelho para aprofundar a torção."},
+{n:"postura",t:"Gafanhoto",o:"IO",l:2,te:"forca",fo:"coluna",d:"3 × 5 respirações",p:["Deitado de barriga para baixo, braços ao lado do corpo, palmas para baixo.","Erga juntos peito, braços e pernas do chão.","Olhar para o chão um pouco à frente, nuca longa.","Desça devagar e descanse com a bochecha no chão."],r:"Salabhasana: curta e regular, sem prender.",c:"Nível suave: erga só o peito ou só as pernas.",v:"Entrelace os dedos atrás das costas e afaste as mãos do corpo."},
+{n:"postura",t:"Arco",o:"IO",l:2,te:"flex",fo:"coluna ombros",d:"3 × 3 respirações",p:["De barriga para baixo, dobre os joelhos e segure os tornozelos por fora.","Empurre os pés contra as mãos, erguendo peito e coxas.","O corpo forma um arco tenso, apoiado no abdômen.","Solte devagar e descanse."],r:"Dhanurasana: o corpo balança de leve com a respiração.",c:"Evite com dor lombar aguda.",v:"Balance de leve para frente e para trás."},
+{n:"postura",t:"Camelo",o:"IO",l:2,te:"flex",fo:"coluna",d:"3 × 3 respirações",p:["Ajoelhado, joelhos na largura do quadril, mãos na lombar.","Leve o quadril para frente e abra o peito para o alto.","Se estiver confortável, desça uma mão de cada vez aos calcanhares.","Volte guiando pelo peito, com a cabeça por último."],r:"Ustrasana: inspire abrindo, sem prender.",c:"Mantenha o pescoço longo; não jogue a cabeça se houver desconforto.",v:"Dedos dos pés dobrados para os calcanhares ficarem mais altos."},
+{n:"postura",t:"Roda",o:"IO",l:3,te:"flex forca",fo:"coluna ombros",d:"3 tentativas",p:["Deitado de costas, pés perto do quadril, mãos no chão ao lado das orelhas, dedos para os pés.","Empurre e suba primeiro até o topo da cabeça; pause.","Estenda os braços e erga o corpo inteiro num arco.","Desça com controle: cabeça, costas, quadril."],r:"Urdhva dhanurasana: inspire para subir, respire curto no alto.",c:"Exige ombros e coluna preparados. Nível intermediário: fique na Ponte do quadril.",v:"No alto, aproxime os pés das mãos."},
+
+// ===== CHÃO =====
+{n:"chao",t:"Levantada técnica",o:"GN",l:1,te:"fluidez",fo:"inteiro",d:"5 de cada lado",p:["Sentado, mão esquerda apoiada atrás do corpo e perna direita dobrada com o pé no chão.","A mão direita protege o rosto à frente.","Empurre o chão com a mão e o pé de apoio e erga o quadril.","Passe a perna esquerda por baixo, para trás, e fique de pé em guarda.","Volte ao chão pelo caminho inverso, com controle."],r:"Expire ao erguer o quadril.",c:"Gesto clássico do jiu-jitsu: devagar até ficar fluido.",v:"Levante-se de olhos fechados."},
+{n:"chao",t:"Fuga de quadril",o:"GN",l:1,te:"fluidez",fo:"quadril centro",d:"4 travessias",p:["Deitado de costas, joelhos dobrados e pés no chão.","Gire de lado, empurre o chão com o pé de cima e leve o quadril para trás, como camarão.","Volte de costas, gire para o outro lado e repita.","Avance assim pelo espaço, deslizando de costas."],r:"Expire em cada empurrão.",v:"Use as mãos como se empurrasse alguém para longe."},
+{n:"chao",t:"Rolamento de ombro",o:"GN",l:3,te:"fluidez",fo:"coluna",d:"4 de cada lado",p:["Ajoelhe com um joelho no chão. Apoie as mãos e encaixe o queixo no peito.","Olhe por baixo do braço oposto ao rolamento e leve o ombro em direção ao chão.","Role na diagonal das costas, de um ombro até o quadril oposto, nunca sobre o pescoço.","Termine sentado ou agachado."],r:"Expire durante todo o rolamento.",c:"Só com chão macio e preparo de coluna. Evite se tiver problema cervical ou de labirinto. Sem experiência: troque pela Bolinha que balança.",v:"Comece em pé e termine em pé."},
+{n:"chao",t:"Rolamento para trás",o:"GN",l:3,te:"fluidez",fo:"coluna",d:"4 de cada lado",p:["Agachado, queixo no peito e braços à frente.","Sente para trás e role pelas costas arredondadas.","Incline a cabeça para um lado e passe as pernas sobre o ombro oposto.","Volte para a posição de joelhos ou agachado."],r:"Expire ao rolar.",c:"Nunca role sobre o pescoço. Sem experiência: só balance para trás e para frente, como na Bolinha que balança.",v:"Encadeie um rolamento para frente e outro para trás."},
+{n:"chao",t:"Ponte do quadril",o:"GN·IO",l:1,te:"forca",fo:"quadril",d:"10 repetições",p:["Deitado de costas, joelhos dobrados, pés firmes perto do quadril.","Empurre os pés e suba o quadril, vértebra por vértebra.","Segure no alto uma respiração, glúteos firmes.","Desça desenrolando a coluna do alto até a lombar."],r:"Expire subindo, inspire descendo.",v:"No alto, gire o quadril para um lado e olhe para o outro ombro (a “upa” do jiu-jitsu)."},
+{n:"chao",t:"Sentar e levantar",o:"",l:2,te:"forca equil",fo:"pernas",d:"5 repetições",p:["Em pé, cruze as pernas.","Desça até sentar de pernas cruzadas, com o mínimo de apoio das mãos.","Suba da mesma forma.","Busque descer e subir sem mãos e sem joelhos, com controle."],r:"Expire ao descer e ao subir.",c:"Use as mãos sem culpa: o objetivo é a fluidez, não a pontuação.",v:"Desça e suba segurando um copo d’água."},
+{n:"chao",t:"Troca de quadril sentado",o:"GN",l:2,te:"fluidez",fo:"quadril",d:"10 trocas",p:["Sentado, mãos atrás do corpo e joelhos dobrados para um lado, no chão.","Erga o quadril e passe as pernas para o outro lado, como um limpador de para-brisa.","Encadeie de um lado para o outro, fluido.","Acrescente a passagem para quatro apoios e a volta."],r:"Expire em cada passagem.",v:"Ao virar, chute com a perna de cima."},
+{n:"chao",t:"Rolar como tronco",o:"",l:1,te:"fluidez calma",fo:"coluna centro",d:"4 travessias",p:["Deitado de costas, braços estendidos acima da cabeça, pernas juntas.","Role de lado pelo chão, o corpo inteiro como um tronco.","Primeiro role conduzindo pelos braços, depois conduzindo pelas pernas.","Mantenha o corpo longo, sem dobrar."],r:"Expire a cada volta.",v:"Role em câmera lenta, uma volta por respiração."},
+
+// ===== FORÇA (calistenia) =====
+{n:"forca",t:"Agachamento livre",o:"CA",l:1,te:"forca",fo:"pernas",d:"3 × 10",p:["Pés na largura dos ombros, pontas levemente para fora.","Leve o quadril para trás e para baixo, joelhos na direção dos pés.","Desça até as coxas passarem da horizontal, se possível, peito aberto.","Suba empurrando o chão com o pé inteiro."],r:"Inspire descendo, expire subindo.",c:"Nível suave: sente e levante de uma cadeira.",v:"Pause 3 segundos embaixo em cada repetição."},
+{n:"forca",t:"Afundo alternado",o:"CA",l:1,te:"forca equil",fo:"pernas",d:"3 × 8 de cada lado",p:["Em pé, dê um passo largo à frente.","Desça até o joelho de trás quase tocar o chão; os dois joelhos ficam a 90°.","Empurre o pé da frente e volte.","Alterne as pernas."],r:"Inspire descendo, expire voltando.",c:"Apoie uma mão na parede se o equilíbrio falhar.",v:"Dê o passo para trás em vez de para frente."},
+{n:"forca",t:"Flexão inclinada",o:"CA",l:1,te:"forca",fo:"ombros",d:"3 × 10",p:["Mãos apoiadas numa mesa firme, bancada ou parede, um pouco mais largas que os ombros.","Corpo reto da cabeça aos calcanhares.","Desça o peito até a borda, cotovelos a 45° do corpo.","Empurre de volta."],r:"Inspire descendo, expire empurrando.",v:"Quanto mais baixo o apoio, mais difícil. Progrida até o chão."},
+{n:"forca",t:"Flexão respirada",o:"CA",l:2,te:"forca",fo:"ombros",d:"3 × 6 a 10",p:["Em prancha alta, mãos um pouco mais largas que os ombros.","Desça devagar, contando 3, cotovelos a 45° do corpo.","Suba empurrando o chão com firmeza.","O corpo se move inteiro, como uma tábua."],r:"Inspire descendo, expire subindo.",c:"Nível suave: joelhos no chão ou Flexão inclinada.",v:"Ao subir, leve o quadril ao Cachorro alongando."},
+{n:"forca",t:"Flexão pica",o:"CA",l:3,te:"forca",fo:"ombros",d:"3 × 6",p:["Comece no Cachorro alongando, com os pés mais perto das mãos e o quadril alto.","Dobre os cotovelos e leve o topo da cabeça em direção ao chão, entre as mãos.","Empurre de volta até os braços estenderem.","É a progressão para a parada de mão com flexão."],r:"Inspire descendo, expire subindo.",c:"Cotovelos apontam para trás, não para os lados.",v:"Apoie os pés num degrau para aumentar a carga."},
+{n:"forca",t:"Prancha respirada",o:"CA",l:1,te:"forca",fo:"centro",d:"3 × 5 respirações",p:["Apoie os antebraços no chão, cotovelos sob os ombros.","Estenda as pernas e alinhe calcanhar, quadril e cabeça.","Mantenha a posição contando respirações, não segundos.","Descanse de joelhos entre as séries."],r:"Respiração abdominal mesmo na força: o abdômen firme não impede o ar.",c:"Se a lombar afundar, apoie os joelhos.",v:"Erga um pé ou um braço alternadamente."},
+{n:"forca",t:"Barco",o:"IO",l:2,te:"forca equil",fo:"centro",d:"3 × 5 respirações",p:["Sentado, joelhos dobrados e mãos atrás das coxas.","Incline o tronco para trás e tire os pés do chão, equilibrando-se nos ísquios.","Solte as mãos e estenda os braços à frente.","Peito aberto, coluna longa, não arredondada."],r:"Navasana: curta e contínua, sem prender.",c:"Nível suave: mantenha as pontas dos pés no chão.",v:"Estenda as pernas formando um V."},
+{n:"forca",t:"Corpo oco",o:"CA",l:2,te:"forca",fo:"centro",d:"3 × 20 s",p:["Deitado de costas, pressione a lombar contra o chão.","Erga ombros e pernas estendidas alguns centímetros do chão, braços estendidos atrás da cabeça.","O corpo forma uma canoa rasa e firme.","A lombar não pode descolar do chão."],r:"Curta e regular; expire firmando o umbigo.",c:"Nível suave: joelhos dobrados e braços ao lado do corpo.",v:"Balance para frente e para trás como uma cadeira de balanço."},
+{n:"forca",t:"Super-homem",o:"CA",l:1,te:"forca",fo:"coluna",d:"3 × 8",p:["Deitado de barriga para baixo, braços estendidos à frente.","Erga ao mesmo tempo braços, peito e pernas, olhando para o chão.","Segure uma respiração e desça.","Glúteos firmes, nuca longa."],r:"Expire subindo, inspire descendo.",v:"Alterne braço e perna opostos (nadador)."},
+{n:"forca",t:"Elevação de pernas",o:"CA",l:1,te:"forca",fo:"centro",d:"3 × 10",p:["Deitado de costas, mãos sob o quadril, pernas estendidas.","Erga as pernas até a vertical, lombar no chão.","Desça devagar, sem deixar a lombar arquear.","Pare antes de tocar o chão."],r:"Expire subindo, inspire descendo.",c:"Nível suave: joelhos dobrados.",v:"No alto, erga também o quadril do chão."},
+{n:"forca",t:"Mergulho no banco",o:"CA",l:2,te:"forca",fo:"ombros",d:"3 × 8",p:["De costas para um banco ou cadeira firme, mãos na borda, dedos para frente.","Pernas dobradas à frente, quadril fora do banco.","Dobre os cotovelos para trás até cerca de 90° e empurre de volta.","Ombros longe das orelhas."],r:"Inspire descendo, expire subindo.",c:"Não desça mais do que o ombro tolera. Cadeira encostada na parede.",v:"Estenda as pernas para mais carga."},
+{n:"forca",t:"Remada australiana",o:"CA",l:2,te:"forca",fo:"ombros coluna",d:"3 × 8",p:["Deite sob uma barra baixa, argolas na altura da cintura ou a borda de uma mesa resistente, e segure com as mãos.","Corpo reto, calcanhares no chão.","Puxe o peito em direção às mãos, juntando as escápulas.","Desça com controle."],r:"Expire puxando, inspire descendo.",c:"Com mesa, teste antes se ela aguenta o peso e não tomba.",v:"Joelhos dobrados facilitam; pés elevados dificultam."},
+{n:"forca",t:"Barra fixa",o:"CA",l:3,te:"forca",fo:"ombros",d:"3 × o que puder",p:["Pendure-se numa barra com as mãos um pouco mais largas que os ombros.","Ative as escápulas, puxando os ombros para baixo.","Puxe até o queixo passar a barra.","Desça devagar até os braços estenderem."],r:"Expire puxando, inspire descendo.",c:"Progressão: Pendurar na barra, depois descidas lentas (negativas) de 5 s, depois Barra assistida com elástico.",v:"Mãos viradas para você (supinadas) costumam ser mais fáceis."},
+{n:"forca",t:"Agachamento búlgaro",o:"CA",l:2,te:"forca equil",fo:"pernas",d:"3 × 8 de cada lado",p:["De costas para um banco, apoie o peito do pé de trás nele.","Pé da frente a um passo largo à frente.","Desça até a coxa da frente ficar quase horizontal.","Suba empurrando o calcanhar da frente."],r:"Inspire descendo, expire subindo.",c:"Mão na parede para o equilíbrio, se precisar.",v:"Pause 2 segundos embaixo."},
+{n:"forca",t:"Agachamento pistola",o:"CA",l:3,te:"forca equil",fo:"pernas",d:"3 × 3 de cada lado",p:["Em pé numa perna, a outra estendida à frente.","Braços à frente como contrapeso.","Desça o mais fundo que conseguir, calcanhar de apoio no chão.","Suba sem tocar o pé livre no chão."],r:"Inspire descendo, expire subindo.",c:"Progressão: desça até sentar num banco e levante numa perna só.",v:"Segure num batente para ajudar na subida."},
+{n:"forca",t:"Panturrilhas",o:"CA",l:1,te:"forca equil",fo:"pernas",d:"3 × 15",p:["Em pé, pontas dos pés na borda de um degrau, calcanhares para fora.","Suba na ponta dos pés o mais alto possível.","Desça os calcanhares abaixo do degrau, devagar.","Uma mão na parede para apoio."],r:"Expire subindo, inspire descendo.",v:"Faça com uma perna só."},
+{n:"forca",t:"Cadeira na parede",o:"CA",l:1,te:"forca calma",fo:"pernas",d:"3 × 30 s",p:["Costas apoiadas na parede, deslize até as coxas ficarem horizontais.","Joelhos sobre os tornozelos, a 90°.","Braços soltos ou cruzados no peito.","Segure respirando."],r:"Conte respirações; mantenha-as longas mesmo com a queimação.",c:"Nível suave: fique mais alto.",v:"Estenda uma perna à frente."},
+{n:"forca",t:"Escalador",o:"CA",l:2,te:"energia forca",fo:"centro",d:"3 × 30 s",p:["Em prancha alta, mãos sob os ombros.","Traga um joelho em direção ao peito e volte; troque a perna.","Alterne num ritmo contínuo, quadril baixo.","Os ombros permanecem sobre as mãos."],r:"Ritmada; expire a cada dois joelhos.",c:"Nível suave: devagar, um joelho por respiração.",v:"Leve o joelho ao cotovelo oposto."},
+{n:"forca",t:"Burpee",o:"CA",l:3,te:"energia forca",fo:"inteiro",d:"3 × 8",p:["Em pé, agache e ponha as mãos no chão.","Salte os pés para trás até a prancha e faça uma flexão.","Salte os pés de volta às mãos.","Salte para cima batendo as mãos acima da cabeça."],r:"Expire na flexão e no salto.",c:"Sem impacto: caminhe os pés para trás e para frente, sem saltar.",v:"Troque a flexão por uma descida lenta até o chão."},
+{n:"forca",t:"Apoio em L",o:"CA",l:3,te:"forca",fo:"centro ombros",d:"5 × 5 a 10 s",p:["Sentado entre dois apoios firmes (livros, blocos, cadeiras) ou com as mãos no chão ao lado do quadril.","Empurre para baixo e tire o quadril do chão.","Erga as pernas estendidas à frente, formando um L.","Segure o que conseguir."],r:"Curta e regular, sem prender.",c:"Progressão: primeiro um pé no chão, depois joelhos dobrados (tuck).",v:"Alterne uma perna estendida e outra dobrada."},
+{n:"forca",t:"Parada de mão na parede",o:"CA·IO",l:3,te:"forca equil",fo:"ombros",d:"3 × 20 s",p:["De costas para a parede, mãos no chão a um palmo dela.","Suba os pés pela parede, caminhando com as mãos para trás.","Corpo reto, empurrando o chão com os braços estendidos.","Desça caminhando os pés pela parede."],r:"Calma e regular; não prenda.",c:"Evite com hipertensão, glaucoma ou problema cervical. Nível intermediário: fique na Flexão pica.",v:"Toque um ombro com a mão oposta, alternando."},
+
+// ===== EQUILÍBRIO =====
+{n:"equilibrio",t:"Flamingo",o:"BG",l:1,te:"equil",fo:"pernas",d:"1 min de cada lado",p:["Em pé, transfira o peso para uma perna.","Erga a outra e pouse o pé na parte interna do joelho ou deixe-o pendurado.","Braços abertos como asas, olhar fixo num ponto à frente.","Feche os olhos por algumas respirações, se estiver firme."],r:"Calma e baixa; cada inspiração faz crescer.",v:"Dobre devagar a perna de apoio e volte a esticar."},
+{n:"equilibrio",t:"Árvore",o:"IO",l:1,te:"equil calma",fo:"pernas",d:"5 respirações de cada lado",p:["Apoie a sola do pé na parte interna da coxa ou da canela da outra perna, nunca sobre o joelho.","Mãos juntas no peito ou braços abertos acima da cabeça, como galhos.","Raiz firme no pé de apoio, copa leve.","Balance um pouco, como árvore ao vento, e volte ao centro."],r:"Vrksasana: tranquila, observando os pequenos ajustes do pé.",c:"Use uma parede ao lado, se precisar.",v:"Olhe para cima, para a copa."},
+{n:"equilibrio",t:"Avião",o:"IO",l:2,te:"equil forca",fo:"pernas centro",d:"3 de cada lado",p:["Em pé, incline o tronco à frente enquanto estende uma perna para trás.","Busque formar uma linha horizontal da cabeça ao calcanhar.","Braços abertos como asas (ou à frente, como no Guerreiro III da ioga).","Volte devagar, sem apoiar o pé de trás."],r:"Constante; expire ao inclinar, inspire ao voltar.",c:"Joelho de apoio levemente dobrado.",v:"Faça curvas: gire o tronco para um lado e para o outro."},
+{n:"equilibrio",t:"Passo do tai chi",o:"BG",l:1,te:"equil calma",fo:"pernas",d:"2 min",p:["Joelhos dobrados, peso numa perna.","Leve o outro pé à frente tocando primeiro o calcanhar, sem transferir peso.","Só depois passe o peso devagar para a frente, como quem anda sobre gelo fino.","Continue caminhando assim, sem subir e descer a cabeça."],r:"Um passo por respiração.",v:"Ande para trás da mesma maneira."},
+{n:"equilibrio",t:"Cócoras na ponta",o:"",l:2,te:"equil",fo:"pernas",d:"5 respirações",p:["Em cócoras, suba nos dedos dos pés com os calcanhares no alto.","Joelhos abertos, mãos juntas à frente do peito.","Fique estável. Feche os olhos se conseguir.","Desça os calcanhares devagar."],r:"Lenta, ajustando o equilíbrio com o abdômen.",c:"Evite se houver dor nos joelhos.",v:"Gire o tronco de um lado para o outro sem cair."},
+{n:"equilibrio",t:"Meia-lua",o:"IO",l:2,te:"equil flex",fo:"quadril pernas",d:"5 respirações de cada lado",p:["Do Triângulo, dobre o joelho da frente e apoie a mão um palmo à frente do pé.","Estenda a perna da frente e erga a de trás até a horizontal.","Abra o quadril e o peito para o lado; o braço de cima sobe.","Desça com controle e troque o lado."],r:"Ardha chandrasana: calma, olhar no chão no início.",c:"Use um bloco ou livros sob a mão de apoio.",v:"Olhe para a mão de cima."},
+{n:"equilibrio",t:"Águia",o:"IO",l:2,te:"equil flex",fo:"pernas ombros",d:"5 respirações de cada lado",p:["Joelhos levemente dobrados. Cruze a coxa direita sobre a esquerda; se der, enganche o pé atrás da canela.","Cruze o braço esquerdo sobre o direito na frente do peito e junte as palmas.","Erga os cotovelos e sente um pouco mais.","Desfaça e troque os lados."],r:"Garudasana: respire para as costas, entre as escápulas.",c:"Sem enganchar o pé se o joelho reclamar: apoie a ponta no chão.",v:"Incline o tronco à frente, cotovelos em direção aos joelhos."},
+{n:"equilibrio",t:"Corvo",o:"IO·CA",l:3,te:"equil forca",fo:"ombros centro",d:"5 tentativas",p:["Em cócoras, mãos no chão à largura dos ombros, dedos abertos.","Apoie os joelhos na parte de trás dos braços, bem alto.","Incline-se à frente, olhar adiante, até os pés ficarem leves.","Tire um pé e depois o outro. Segure o que puder."],r:"Bakasana: não prenda o ar; respiração curta e regular.",c:"Ponha uma almofada à frente do rosto. Evite se tiver problema nos punhos.",v:"Nível intermediário: só tire um pé por vez."},
+
+// ===== REPOUSO =====
+{n:"repouso",t:"Relaxamento profundo",o:"BG·IO",l:1,te:"calma",fo:"inteiro",d:"5 a 8 min",p:["Deite de costas, braços afastados do corpo com as palmas para cima e pés caindo para os lados.","Percorra o corpo com a atenção, dos pés à cabeça, soltando cada parte.","Deixe o chão sustentar todo o peso.","Para sair, mexa dedos de mãos e pés, espreguice e role de lado antes de sentar."],r:"Savasana: natural, sem controle.",v:"Contraia cada parte por dois segundos antes de soltá-la."},
+{n:"repouso",t:"Postura da criança",o:"IO",l:1,te:"calma flex",fo:"coluna",d:"2 min",p:["Ajoelhado, sente sobre os calcanhares.","Incline o tronco à frente até a testa tocar o chão.","Braços ao lado do corpo ou estendidos à frente.","Sinta as costas se expandirem a cada inspiração."],r:"Balasana: para as costas e para os lados das costelas.",c:"Uma almofada entre os calcanhares e o quadril ajuda.",v:"Afaste os joelhos e deixe o tronco descer entre eles."},
+{n:"repouso",t:"Pernas para o alto",o:"IO",l:1,te:"calma",fo:"pernas",d:"3 a 5 min",p:["Sente de lado colado a uma parede.","Deite e gire, apoiando as pernas estendidas na parede.","Braços abertos, olhos fechados.","Para sair, dobre os joelhos e role de lado."],r:"Lenta, alongando a expiração.",c:"Evite com glaucoma; durante a menstruação, faça se for confortável.",v:"Sem parede: pernas apoiadas numa cadeira."},
+{n:"repouso",t:"Bolinha que balança",o:"",l:1,te:"calma",fo:"coluna",d:"1 min",p:["Deitado de costas, abrace os joelhos junto ao peito.","Balance de leve para os lados, massageando a lombar.","Depois balance para frente e para trás, rolando pela coluna.","Termine parado, joelhos no peito."],r:"Suspiros longos na expiração.",v:"Desenhe círculos com os joelhos."},
+{n:"repouso",t:"Tapotagem",o:"",l:1,te:"energia calma",fo:"inteiro",d:"3 min",p:["Em pé ou sentado, dê tapinhas leves com as mãos em concha pelo corpo todo.","Comece pelos braços, siga para o peito, o abdômen, as costas (onde alcançar) e as pernas.","Termine alisando o corpo com as palmas, de cima para baixo.","Esfregue as mãos e coloque-as quentes sobre os olhos."],r:"Expire com um “ahh” enquanto bate no peito.",v:"Faça em dupla, nas costas um do outro."},
+{n:"repouso",t:"Contar respirações",o:"",l:1,te:"calma",fo:"inteiro",d:"5 min",p:["Sentado confortável, coluna ereta, mãos nos joelhos.","Conte as expirações de 1 a 10 e recomece.","Se perder a conta, volte ao 1 sem crítica.","Ao fim, lembre o princípio do dia e como ele apareceu na prática."],r:"Natural, apenas observada.",v:"Conte só até 4 e recomece."},
+{n:"repouso",t:"Torção deitada",o:"IO",l:1,te:"flex calma",fo:"coluna",d:"1 min de cada lado",p:["Deitado de costas, braços abertos em cruz.","Dobre os joelhos e deixe-os cair juntos para a direita.","Vire a cabeça para a esquerda; ombros no chão.","Volte pelo centro e troque o lado."],r:"Supta matsyendrasana: expirações longas soltam a torção.",v:"Estenda a perna de baixo e cruze só a de cima."},
+{n:"repouso",t:"Borboleta deitada",o:"IO",l:1,te:"calma flex",fo:"quadril",d:"3 min",p:["Deitado de costas, junte as solas dos pés e deixe os joelhos abrirem para os lados.","Apoie almofadas sob os joelhos se o quadril puxar.","Uma mão no peito, outra no abdômen.","Feche os olhos."],r:"Supta baddha konasana: respiração abdominal lenta.",v:"Coloque uma almofada comprida sob a coluna para abrir o peito."},
+{n:"repouso",t:"Desaquecer em pé",o:"CA",l:1,te:"flex calma",fo:"pernas ombros",d:"4 min",p:["Em pé, segure um pé atrás do glúteo: 5 respirações de cada lado (frente da coxa).","Pé à frente no calcanhar, quadril para trás: 5 respirações de cada lado (parte de trás da coxa).","Braço cruzado à frente do peito, puxado pelo outro: 5 respirações de cada lado.","Termine com 3 respirações longas, braços soltos."],r:"Lenta, expirando para soltar.",v:"Inclua panturrilhas contra a parede."}
+];
+
+/* ---------- cartas de equipamento (calistenia clássica) ----------
+ eq: equipamento exigido. "|" separa alternativas; "+" exige os dois. mv: empurrar/puxar. */
+C.push(
+{n:"despertar",t:"Pular corda",o:"CA",l:1,te:"energia",fo:"pernas",eq:"corda",d:"3 × 1 min",p:["Corda na altura das axilas quando pisada no meio.","Cotovelos junto ao corpo; o giro vem dos punhos, não dos braços.","Saltos baixos, na ponta dos pés, joelhos macios.","Descanse 30 s entre as séries."],r:"Ritmada e solta, pelo nariz enquanto der.",c:"Piso firme e não escorregadio. Sem corda, imite o gesto saltando no lugar.",v:"Alterne os pés, como uma corrida no lugar."},
+{n:"forca",t:"Tiros de corda",o:"CA",l:2,te:"energia forca",fo:"pernas",eq:"corda",d:"6 × 30 s",p:["Pule corda o mais rápido que conseguir com boa técnica por 30 segundos.","Descanse 30 segundos caminhando e respirando.","Repita, mantendo a mesma qualidade de saltos.","Pare se a técnica se desfizer."],r:"Recupere com expirações longas no intervalo.",c:"Evite se tiver dor nas canelas ou nos tornozelos.",v:"Inclua giros duplos (a corda passa duas vezes por salto)."},
+{n:"forca",t:"Pendurar na barra",o:"CA",l:1,te:"forca flex",fo:"ombros",eq:"barra|argolas",mv:"puxar",d:"3 × 20 a 40 s",p:["Segure a barra com as mãos na largura dos ombros e deixe o corpo pender.","Primeiro, pendure solto: ombros perto das orelhas, coluna alongando.","Depois, ative as escápulas: puxe os ombros para baixo sem dobrar os cotovelos.","Desça com os pés, sem saltar."],r:"Lenta; sinta as costelas se abrirem.",c:"Use um banco para subir e descer; não salte da barra alta.",v:"Pendure com uma mão por vez, apoiando os pés."},
+{n:"forca",t:"Joelhos ao peito pendurado",o:"CA",l:2,te:"forca",fo:"centro",eq:"barra|argolas",d:"3 × 8",p:["Pendurado, escápulas ativas, corpo quieto.","Suba os joelhos em direção ao peito, arredondando a lombar.","Desça devagar, sem balançar.","Se balançar, pause entre as repetições."],r:"Expire subindo, inspire descendo.",c:"Nível suave: faça deitado (Elevação de pernas).",v:"Pernas estendidas até a horizontal."},
+{n:"forca",t:"Barra assistida com elástico",o:"CA",l:2,te:"forca",fo:"ombros",eq:"barra+elastico",mv:"puxar",d:"3 × 5",p:["Prenda o elástico na barra e apoie um pé ou joelho na alça.","Segure a barra, ative as escápulas.","Puxe até o queixo passar a barra; o elástico ajuda embaixo.","Desça devagar."],r:"Expire puxando, inspire descendo.",c:"Prenda o elástico com firmeza e desça da alça com cuidado.",v:"Troque por um elástico mais fino conforme ficar fácil."},
+{n:"forca",t:"Remada com elástico",o:"CA",l:1,te:"forca",fo:"ombros coluna",eq:"elastico",mv:"puxar",d:"3 × 12",p:["Prenda o elástico num ponto firme na altura do peito (ou pise nele e incline o tronco).","Braços estendidos à frente, segurando as pontas.","Puxe os cotovelos para trás, junto ao corpo, juntando as escápulas.","Volte devagar, resistindo ao elástico."],r:"Expire puxando, inspire voltando.",v:"Puxe para o alto, abrindo os cotovelos para fora (puxada ao rosto)."},
+{n:"forca",t:"Remada na toalha",o:"CA",l:1,te:"forca",fo:"ombros coluna",eq:"porta",mv:"puxar",d:"3 × 10",p:["Passe uma toalha resistente pelas duas maçanetas de uma porta firme e feche-a. Segure as pontas.","Pés perto da porta, corpo inclinado para trás, braços estendidos.","Puxe o peito em direção às mãos.","Volte com controle."],r:"Expire puxando, inspire voltando.",c:"Confira se a porta e a maçaneta aguentam e se a porta abre para o lado oposto ao seu.",v:"Pés mais perto da porta deixam o exercício mais difícil."},
+{n:"forca",t:"Y-T-W deitado",o:"CA",l:1,te:"forca",fo:"ombros coluna",mv:"puxar",d:"2 × 6 de cada letra",p:["Deitado de barriga para baixo, testa apoiada.","Y: braços estendidos acima da cabeça em diagonal; erga-os do chão, polegares para cima.","T: braços abertos em cruz; erga-os juntando as escápulas.","W: cotovelos dobrados junto às costelas; erga e puxe os cotovelos para trás."],r:"Expire erguendo, inspire descendo.",v:"Segure 3 respirações no alto de cada letra."},
+{n:"forca",t:"Mergulho nas paralelas",o:"CA",l:2,te:"forca",fo:"ombros",eq:"paralelas",mv:"empurrar",d:"3 × 6",p:["Apoie-se nas paralelas com os braços estendidos, ombros longe das orelhas.","Incline o tronco levemente à frente e dobre os cotovelos até cerca de 90°.","Empurre de volta até estender.","Pernas quietas, dobradas ou estendidas."],r:"Inspire descendo, expire subindo.",c:"Não desça mais do que os ombros toleram. Progressão: apoio estático e descidas lentas.",v:"Pause 2 segundos embaixo."},
+{n:"forca",t:"Apoio nas argolas",o:"CA",l:2,te:"forca equil",fo:"ombros centro",eq:"argolas",mv:"empurrar",d:"5 × 10 a 20 s",p:["Argolas na altura do quadril. Suba até os braços estenderem ao lado do corpo.","Cotovelos travados, ombros para baixo, argolas junto ao corpo.","Gire levemente as argolas para fora (polegares para fora).","Segure firme, contendo o tremor."],r:"Curta e regular.",c:"Comece com os pés tocando o chão para ajudar.",v:"Erga os joelhos (tuck) durante o apoio."},
+{n:"forca",t:"Flexão nas argolas",o:"CA",l:3,te:"forca equil",fo:"ombros centro",eq:"argolas",mv:"empurrar",d:"3 × 6",p:["Argolas baixas, a um palmo do chão. Prancha alta segurando-as.","Desça o peito entre as argolas, mantendo-as junto ao corpo.","Empurre de volta, girando as argolas para fora no alto.","Corpo em bloco do início ao fim."],r:"Inspire descendo, expire subindo.",c:"Nível intermediário: argolas mais altas, corpo inclinado.",v:"Pés elevados num banco."}
+);
+
+/* ---------- naipe Caminho (locomoção) ---------- */
+C.push(
+{n:"caminho",t:"Andar descalço, atento",o:"",l:1,te:"calma equil",fo:"pernas",d:"3 min",p:["Tire os calçados e caminhe devagar pelo espaço.","Sinta cada pé rolar: calcanhar, borda de fora, base dos dedos, dedão.","Se puder, passe por texturas diferentes: piso, tapete, grama, areia.","Olhar no horizonte, não nos pés."],r:"Natural, no ritmo dos passos.",c:"Cuidado com o chão: nada cortante ou escorregadio.",v:"No lugar: marche lentamente, sentindo cada parte do pé."},
+{n:"caminho",t:"Pontas e calcanhares",o:"",l:1,te:"forca equil",fo:"pernas",d:"4 × 10 passos",p:["Caminhe 10 passos na ponta dos pés, calcanhares bem altos.","Depois 10 passos só nos calcanhares, pontas dos pés para cima.","Alterne as duas formas, corpo alto, sem inclinar.","Braços soltos acompanhando."],r:"Regular, sem prender.",v:"No lugar: alterne subir na ponta e apoiar só os calcanhares."},
+{n:"caminho",t:"Bordas dos pés",o:"",l:1,te:"fluidez flex",fo:"pernas",d:"3 × 10 passos",p:["Caminhe apoiando as bordas de fora dos pés, solas voltadas uma para a outra.","Depois caminhe nas bordas de dentro.","Passos curtos e lentos, joelhos macios.","Termine sacudindo os tornozelos."],r:"Tranquila.",c:"Evite com entorse recente no tornozelo.",v:"Alterne borda de fora e de dentro a cada passo."},
+{n:"caminho",t:"Andar para trás",o:"",l:1,te:"equil",fo:"pernas",d:"4 travessias",p:["Caminhe para trás, tocando primeiro a ponta do pé.","Passos curtos, tronco ereto, olhar à frente.","Use a visão de lado para não bater em nada.","Acelere aos poucos se estiver seguro."],r:"Natural.",c:"Espaço livre atrás de você, sem degraus.",v:"Ande para trás de olhos fechados por alguns passos, com alguém olhando."},
+{n:"caminho",t:"Andar na linha",o:"",l:1,te:"equil calma",fo:"pernas",d:"4 travessias",p:["Escolha uma linha no chão: junta do piso, fita, borda de tapete ou meio-fio baixo.","Caminhe sobre ela, calcanhar encostando na ponta do outro pé.","Braços abertos, olhar adiante na linha.","Volte de costas."],r:"Lenta, um passo por respiração.",v:"Pare no meio, numa perna só, por três respirações."},
+{n:"caminho",t:"Passo cruzado",o:"",l:2,te:"fluidez energia",fo:"quadril",eq:"espaco",d:"4 travessias",p:["Desloque-se de lado.","A perna de trás cruza alternadamente pela frente e por trás da outra.","O quadril gira, os ombros ficam de frente.","Comece devagar e aumente o ritmo."],r:"Ritmada.",v:"Faça mais baixo, com os joelhos bem dobrados."},
+{n:"caminho",t:"Trote leve",o:"",l:1,te:"energia",fo:"inteiro",d:"3 a 5 min",p:["Corra devagar, numa passada curta e leve.","Pise com o meio do pé, sem bater o calcanhar.","Braços dobrados a 90°, balançando para frente e para trás.","Ritmo em que ainda dá para conversar."],r:"Pelo nariz enquanto der; se precisar da boca, diminua.",v:"No lugar: trote sem sair do lugar, mesma postura."},
+{n:"caminho",t:"Joelhos altos",o:"",l:1,te:"energia forca",fo:"quadril centro",d:"4 × 20 s",p:["No lugar ou avançando devagar, eleve os joelhos até a altura do quadril.","Apoio na ponta dos pés, tronco ereto.","Braços opostos às pernas, como na corrida.","Descanse 20 s entre as séries."],r:"Curta e ritmada.",c:"Nível suave: marche elevando os joelhos, sem saltar.",v:"Avance pelo espaço mantendo o ritmo."},
+{n:"caminho",t:"Calcanhar ao glúteo",o:"",l:1,te:"energia flex",fo:"pernas",d:"4 × 20 s",p:["No lugar ou avançando devagar, leve os calcanhares em direção aos glúteos.","Joelhos apontando para o chão.","Ritmo leve e rápido, na ponta dos pés.","Braços acompanhando."],r:"Ritmada.",c:"Nível suave: um calcanhar de cada vez, caminhando.",v:"Alterne 10 s de joelhos altos e 10 s de calcanhar ao glúteo."},
+{n:"caminho",t:"Saltitos",o:"",l:1,te:"energia fluidez",fo:"pernas",eq:"espaco",d:"4 travessias",p:["Avance em saltitos alternados: passo e pulinho na mesma perna, depois na outra.","O braço oposto sobe junto com o joelho.","Saltos leves e elásticos, como uma criança brincando.","Volte caminhando."],r:"Solta.",v:"Saltite para trás ou de lado."},
+{n:"caminho",t:"Salto em distância",o:"",l:2,te:"forca energia",fo:"pernas",eq:"espaco",d:"3 × 5 saltos",p:["Pés na largura do quadril. Balance os braços para trás dobrando os joelhos.","Lance os braços à frente e salte o mais longe que puder com os dois pés.","Aterrisse macio, joelhos dobrados, sem barulho.","Pare firme por um segundo antes do próximo salto."],r:"Inspire ao carregar, expire no salto.",c:"Piso firme e sem obstáculos. Nível suave: saltos curtos, priorizando a aterrissagem.",v:"Aterrisse numa perna só."},
+{n:"caminho",t:"Saltos de patinador",o:"CA",l:2,te:"energia equil",fo:"pernas quadril",d:"3 × 10 de cada lado",p:["Salte de lado de uma perna para a outra, como um patinador.","Aterrisse numa perna só, joelho dobrado, a outra perna cruzando atrás.","Braços balançam para o lado do salto.","Pare um instante em cada aterrissagem."],r:"Expire em cada aterrissagem.",c:"Nível suave: dê um passo largo em vez de saltar.",v:"Aumente a distância dos saltos."},
+{n:"caminho",t:"Amarelinha",o:"",l:2,te:"equil energia",fo:"pernas",d:"4 percursos",p:["Desenhe ou imagine um percurso de casas no chão.","Avance saltando numa perna só nas casas simples e com os dois pés nas duplas.","Na volta, troque a perna de apoio.","Aterrissagens leves e precisas."],r:"Natural.",v:"Percorra de olhos fixos num ponto à frente, sem olhar as casas."},
+{n:"caminho",t:"Rastejo",o:"",l:2,te:"forca fluidez",fo:"ombros centro",d:"4 travessias curtas",p:["Deitado de barriga para baixo, apoiado nos antebraços.","Avance puxando com um antebraço e empurrando com o joelho do lado oposto.","O corpo fica rente ao chão, quadril baixo.","Alterne os lados num ritmo contínuo."],r:"Expire a cada puxada.",c:"Use roupa que proteja cotovelos e joelhos, ou um piso macio.",v:"Rasteje de costas, empurrando com os pés."},
+{n:"caminho",t:"Subir no degrau",o:"CA",l:1,te:"forca equil",fo:"pernas",eq:"degrau|banco",d:"3 × 10 de cada lado",p:["De frente para um degrau ou banco baixo e firme.","Apoie o pé inteiro em cima e suba empurrando com essa perna, sem impulso da de baixo.","Fique em pé no alto e desça devagar com a mesma perna.","Troque o lado."],r:"Expire subindo, inspire descendo.",c:"Banco firme, que não deslize nem tombe.",v:"No alto, erga o joelho livre até a altura do quadril."},
+{n:"caminho",t:"Subir escada",o:"",l:2,te:"energia forca",fo:"pernas",eq:"degrau",d:"5 subidas",p:["Suba uma escada num ritmo firme, pisando o degrau inteiro.","Ou suba de dois em dois degraus, empurrando com a perna da frente.","Desça devagar, com a mão perto do corrimão.","Recupere a respiração lá embaixo."],r:"Expire em cada passada forte.",c:"Sempre com corrimão ao alcance.",v:"Suba de lado, cruzando as pernas."},
+{n:"caminho",t:"Carregar peso",o:"",l:1,te:"forca",fo:"centro ombros",eq:"peso",d:"4 travessias",p:["Segure um peso em cada mão: garrafas cheias, sacolas ou uma mochila carregada pelas alças.","Fique alto, ombros para trás e para baixo.","Caminhe em passos normais, sem deixar o corpo pender.","Apoie no chão com os joelhos dobrados."],r:"Contínua, sem prender.",c:"Pegue e solte o peso dobrando os joelhos, com as costas longas.",v:"Carregue só de um lado: o centro trabalha para não inclinar."},
+{n:"caminho",t:"Braquiação",o:"CA",l:3,te:"forca fluidez",fo:"ombros",eq:"barra",d:"3 percursos",p:["Numa barra horizontal ou trepa-trepa, pendure-se com as duas mãos.","Balance o corpo e leve uma mão à frente, depois a outra.","Avance como um macaco, usando o balanço e não só a força dos braços.","Desça com os pés, sem saltar de alto."],r:"Natural; expire a cada pegada.",c:"Precisa de uma escada horizontal ou trepa-trepa. Progressão: Pendurar na barra.",v:"Avance de lado, uma mão ao lado da outra."}
+);
+
+/* equipamento, sentido do esforço (empurrar/puxar) e contraposturas das cartas originais */
+const EXTRA = {
+  "Flexão inclinada":{mv:"empurrar"}, "Flexão respirada":{mv:"empurrar"}, "Flexão pica":{mv:"empurrar"},
+  "Mergulho no banco":{eq:"banco",mv:"empurrar"}, "Parada de mão na parede":{eq:"parede",mv:"empurrar"},
+  "Remada australiana":{eq:"barra|argolas|mesa",mv:"puxar"}, "Barra fixa":{eq:"barra",mv:"puxar"},
+  "Cadeira na parede":{eq:"parede"}, "Agachamento búlgaro":{eq:"banco"}, "Pernas para o alto":{eq:"parede|banco"},
+  "Camelo":{cp:"tras"}, "Arco":{cp:"tras"}, "Roda":{cp:"tras"},
+  "Postura da criança":{cp:"neutro"}, "Torção deitada":{cp:"neutro"}, "Bolinha que balança":{cp:"neutro"}
+};
+
+/* ---------- estrutura das tiragens (um slot pode aceitar mais de um naipe) ---------- */
+const ESTRUT = {
+  curta:["principio","ar","despertar",["bicho","caminho","postura"],["chao","forca"],"repouso"],
+  media:["principio","ar","despertar",["bicho","caminho"],"postura","chao","forca","equilibrio","repouso"],
+  longa:["principio","ar","despertar","caminho","despertar","bicho","postura","postura","chao","forca","forca","equilibrio","repouso"]
+};
+
+/* ---------- preparo: o que as cartas exigentes pedem (req) e o que o Despertar prepara (prep) ---------- */
+const PREPARO = {
+  req:{"Corvo":"punhos","Parada de mão na parede":"punhos ombros","Flexão pica":"punhos ombros","Jacaré":"punhos","Apoio em L":"punhos",
+       "Flexão nas argolas":"punhos ombros","Gorila":"punhos","Roda":"coluna punhos ombros",
+       "Camelo":"coluna","Arco":"coluna","Gafanhoto":"coluna","Rolamento de ombro":"coluna","Rolamento para trás":"coluna",
+       "Agachamento pistola":"pernas","Salto em distância":"pernas","Saltos de patinador":"pernas","Amarelinha":"pernas",
+       "Cócoras na ponta":"pernas","Pato":"pernas","Sapo":"pernas","Tiros de corda":"pernas",
+       "Barra fixa":"ombros","Barra assistida com elástico":"ombros","Mergulho nas paralelas":"ombros","Mergulho no banco":"ombros",
+       "Apoio nas argolas":"ombros","Braquiação":"ombros"},
+  prep:{"Punhos prontos":"punhos","Escápulas ativas":"ombros punhos","Saudação ao sol":"punhos coluna ombros","Onda da coluna":"coluna",
+        "Cócoras profunda":"pernas","Rodar as articulações":"pernas ombros","Polichinelo":"pernas","Pular corda":"pernas","Ombros em rodas":"ombros"}
+};
+const NOMES_PREP = {punhos:"punhos",coluna:"coluna",pernas:"tornozelos e joelhos",ombros:"ombros"};
+/* cartas renomeadas: o histórico acompanha o novo nome */
+const RENOMEADAS = {"forca:Remada sob a mesa":"forca:Remada australiana"};
+
+/* ---------- estimativa de tempo de cada carta, a partir da dose ---------- */
+function estimar(c){
+  if(c.n==="principio") return 0;
+  const d=c.d, lados=/de cada (lado|letra)/.test(d)?2:1;
+  let m;
+  if(m=d.match(/(\d+)\s*a\s*(\d+)\s*min/)) return (+m[1]+ +m[2])/2*lados;
+  if(m=d.match(/(\d+)\s*a\s*(\d+)\s*voltas/)) return (+m[1]+ +m[2])/2;
+  if(m=d.match(/^(\d+)\s*×\s*(\d+)(?:\s*a\s*\d+)?\s*s\b/)) return +m[1]*(+m[2]+40)/60*lados;
+  if(m=d.match(/^(\d+)\s*×\s*(\d+)\s*min/)) return +m[1]*+m[2]+(+m[1]-1)*0.5;
+  if(m=d.match(/(\d+)\s*min/)) return +m[1]*lados;
+  if(m=d.match(/^(\d+)\s*(×|séries)/)) return +m[1]*1.2*lados;
+  if(m=d.match(/(\d+)\s*respira/)) return Math.max(1,+m[1]*0.15*lados);
+  if(m=d.match(/(\d+)\s*(ciclos|ondas|voltas)/)) return Math.max(1,+m[1]*0.25);
+  if(m=d.match(/(\d+)\s*(para cada lado|de cada lado)/)) return Math.max(1,+m[1]*0.24);
+  if(m=d.match(/(\d+)\s*(travessias|percursos)/)) return +m[1]*0.6;
+  if(m=d.match(/(\d+)/)) return Math.max(1,+m[1]*0.25*lados);
+  return 2;
+}
+
+
+/* ---------- figuras ----------
+ Cada pose: "T h ua1 fa1 ua2 fa2 th1 sh1 th2 sh2 ; marcas".
+ Ângulos em graus (0 = frente/direita, 90 = cima, -90 = baixo, 180 = trás). T: tronco (quadril→ombro);
+ h: cabeça, relativa ao tronco; ua/fa: braço e antebraço; th/sh: coxa e canela. Membro 1 = lado de cá; 2 = lado de lá.
+ Marcas: f (vista de frente), ar (no ar), esp (espelhada), nochao (sem chão), barra@h, paralelas@h, argolas@h, mesa@h1,
+ banco@h1, banco@p2, degrau@p1, escada@p1, parede@esq, parede@dir, porta@dir, elastico@h, elastico@joelho, corda, peso@h. */
+const FIG = {
+// Ar
+"Respiração abdominal":"180 0 20 -20 45 -50 50 -50 48 -52",
+"Respiração completa":"90 0 -60 150 -70 -10 -5 175 5 -178",
+"Respiração 3 por 4":"90 0 -95 -92 -85 -88 -87 -90 -93 -90",
+"Sopro do leão":"80 -15 -55 -20 -60 -15 0 180 -2 178",
+"Asas que respiram":"90 0 55 70 125 110 -86 -90 -94 -90 ; f",
+"Zumbido da abelha":"90 0 60 165 70 170 -5 175 5 -178",
+"Fole suave":"92 0 -50 -30 -55 -25 -5 175 5 -178",
+"Caminhada respirada":"88 0 -70 -60 -110 -100 -70 -100 -110 -95",
+"Narinas alternadas":"90 0 -30 100 -70 -10 -5 175 5 -178",
+"Respiração do oceano":"90 0 -65 -15 -70 -10 -5 175 5 -178",
+"Respirar no esforço":"75 10 0 0 5 5 -30 -110 -35 -105",
+// Despertar
+"Onda da coluna":"100 15 -110 -100 -100 -95 -80 -95 -85 -95",
+"Rodar as articulações":"90 0 150 140 -85 -88 -87 -90 -93 -90",
+"Braços de chicote":"90 0 10 0 180 190 -80 -90 -100 -90 ; f",
+"Círculos de quadril":"90 0 -50 -160 -130 -20 -75 -90 -105 -90 ; f",
+"Sacudir":"90 0 -70 -80 -110 -100 -80 -90 -100 -90 ; f",
+"Cócoras profunda":"75 0 -50 70 -45 75 15 -100 10 -105",
+"Espreguiçar":"95 10 100 100 85 85 -87 -90 -93 -90",
+"Ombros em rodas":"90 0 5 5 175 175 -85 -90 -95 -90 ; f",
+"Inclinações laterais":"105 0 130 165 -80 -80 -88 -90 -92 -90 ; f",
+"Saudação ao sol":"98 8 120 125 112 118 -88 -90 -92 -90",
+"Polichinelo":"90 0 50 75 130 105 -70 -70 -110 -110 ; f",
+"Punhos prontos":"20 -20 -92 -90 -88 -90 -90 180 -90 180",
+"Escápulas ativas":"25 -25 -90 -90 -90 -90 205 205 206 206",
+"Pular corda":"90 0 -60 -40 -120 -140 -85 -95 -95 -95 ; f ar corda",
+// Bichos
+"Gato que se espreguiça":"20 -70 -92 -90 -88 -90 -90 180 -90 180",
+"Cachorro alongando":"-40 -50 -40 -40 -40 -40 -105 -105 -103 -103",
+"Serpente":"35 -15 -100 -5 -95 0 180 180 179 179",
+"Sapo":"40 15 -95 -90 -90 -90 20 -100 15 -105",
+"Borboleta":"90 0 -60 -70 -65 -70 25 -150 20 -145",
+"Andar do macaco":"30 25 -70 -80 -75 -85 25 -95 10 -100",
+"Gorila":"25 40 -95 -90 -100 -95 0 -95 -10 -100",
+"Caranguejo":"170 -15 -90 -90 -92 -92 -15 -90 -12 -92",
+"Jacaré":"8 -8 -125 -40 -120 -35 -25 -170 192 192",
+"Pato":"85 0 -40 -80 -45 -85 15 -100 -5 -95",
+"Andar do urso":"2 -5 -90 -90 -88 -88 -60 -118 -65 -112",
+"Lagarta mede-palmo":"-50 -40 -50 -50 -48 -48 -100 -100 -98 -98",
+// Postura
+"Montanha":"90 0 -92 -90 -88 -90 -89 -90 -91 -90",
+"Cadeira":"70 10 105 105 100 100 -30 -105 -32 -103",
+"Guerreiro I":"90 0 92 92 88 88 -20 -90 -138 -138",
+"Guerreiro II":"90 0 0 0 180 180 -20 -90 -138 -138",
+"Triângulo":"10 0 -90 -90 90 90 -58 -58 -122 -122 ; f",
+"Lagarto":"90 0 90 90 88 88 0 -70 -110 180",
+"Pombo":"90 5 -75 -30 -100 -30 -10 185 183 183",
+"Pinça sentada":"25 -10 0 -5 2 -3 0 0 2 2",
+"Torção sentada":"90 30 -20 20 -115 -100 50 -95 0 0",
+"Gafanhoto":"15 -5 190 188 192 190 190 190 188 188",
+"Arco":"30 -10 185 178 186 176 195 60 193 62",
+"Camelo":"118 40 -100 -95 -98 -93 -90 180 -88 178",
+"Roda":"195 55 -95 -95 -92 -92 -60 -95 -62 -93",
+// Chão
+"Levantada técnica":"125 -25 30 80 -115 -95 50 -80 -20 -20",
+"Fuga de quadril":"175 0 10 30 30 60 40 -80 20 -60",
+"Rolamento de ombro":"160 10 60 0 70 10 120 30 125 35",
+"Rolamento para trás":"200 0 -80 -30 -90 -40 150 90 155 95",
+"Ponte do quadril":"213 -33 -5 0 -3 0 5 -75 8 -72",
+"Sentar e levantar":"80 10 -5 0 0 5 10 -120 0 -115",
+"Troca de quadril sentado":"120 -30 -130 -100 -120 -95 30 -60 15 -60",
+"Rolar como tronco":"180 0 180 180 182 182 0 0 2 2",
+// Força
+"Agachamento livre":"65 25 5 5 8 8 -5 -105 -8 -102",
+"Afundo alternado":"90 0 -95 -90 -85 -88 0 -100 -105 185",
+"Flexão inclinada":"35 -35 -90 -90 -88 -88 215 215 216 216 ; mesa@h1",
+"Flexão respirada":"15 -15 -140 -55 -138 -53 195 195 196 196",
+"Flexão pica":"-50 -30 -20 -100 -18 -98 -105 -105 -103 -103",
+"Prancha respirada":"13 -13 -90 0 -90 2 193 193 194 194",
+"Barco":"125 -35 15 15 12 12 45 45 42 42",
+"Corpo oco":"168 -10 172 172 170 170 12 12 10 10",
+"Super-homem":"12 -5 15 15 13 13 190 190 188 188",
+"Elevação de pernas":"180 0 0 0 2 2 85 85 88 88",
+"Mergulho no banco":"95 -5 -140 -90 -138 -88 -5 -95 -8 -93 ; banco@h1",
+"Remada australiana":"150 -20 75 80 78 82 -30 -30 -28 -28 ; barra@h",
+"Barra fixa":"90 0 -100 85 -80 95 -95 -95 -90 -90 ; barra@h nochao",
+"Agachamento búlgaro":"85 0 -95 -92 -85 -88 -10 -95 -120 165 ; banco@p2",
+"Agachamento pistola":"55 30 5 5 8 8 15 -100 8 6",
+"Panturrilhas":"90 0 -92 -90 -88 -90 -89 -90 -91 -90 ; degrau@p1",
+"Cadeira na parede":"92 0 -90 -80 -95 -85 0 -90 2 -88 ; parede@esq",
+"Escalador":"25 -25 -90 -90 -90 -90 -35 -160 205 205",
+"Burpee":"90 0 55 70 125 110 -80 -95 -100 -85 ; f ar",
+"Apoio em L":"90 0 -92 -90 -88 -90 0 0 2 2",
+"Parada de mão na parede":"-90 0 -90 -90 -92 -92 90 90 88 88 ; parede@dir",
+"Tiros de corda":"88 0 -60 -40 -120 -140 -80 -100 -100 -110 ; ar corda",
+"Pendurar na barra":"90 0 90 90 88 88 -92 -92 -90 -90 ; barra@h nochao",
+"Joelhos ao peito pendurado":"90 0 90 90 88 88 10 -90 12 -88 ; barra@h nochao",
+"Barra assistida com elástico":"90 0 -100 85 -80 95 -60 -100 -90 -90 ; barra@h elastico@joelho nochao",
+"Remada com elástico":"90 0 -125 0 -120 5 -87 -90 -93 -90 ; elastico@h",
+"Remada na toalha":"105 -15 5 5 8 8 -70 -70 -72 -72 ; porta@dir",
+"Y-T-W deitado":"10 -5 25 25 15 15 185 185 183 183",
+"Mergulho nas paralelas":"80 0 195 -75 190 -80 -95 -150 -90 -145 ; paralelas@h nochao",
+"Apoio nas argolas":"90 0 -90 -90 -90 -90 -92 -92 -88 -88 ; argolas@h nochao",
+"Flexão nas argolas":"15 -15 -140 -55 -138 -53 195 195 196 196 ; argolas@h",
+// Equilíbrio
+"Flamingo":"90 0 10 0 170 180 -90 -90 -20 -110",
+"Árvore":"90 0 95 90 85 90 -90 -90 -20 195 ; f",
+"Avião":"0 0 5 5 2 2 -90 -90 180 180",
+"Passo do tai chi":"90 0 -30 30 -50 20 -60 -95 -110 -90",
+"Cócoras na ponta":"85 0 -50 75 -45 80 10 -95 5 -98",
+"Meia-lua":"0 0 -90 -90 90 90 -90 -90 180 180 ; f",
+"Águia":"85 0 -20 80 -25 75 -70 -100 -60 -115",
+"Corvo":"15 -30 -95 -85 -92 -88 10 170 12 168",
+// Repouso
+"Relaxamento profundo":"180 0 -3 -3 -5 -5 0 0 -2 -2",
+"Postura da criança":"15 -40 -12 -5 -10 -3 0 180 2 182",
+"Pernas para o alto":"180 0 0 0 2 2 90 90 88 88 ; parede@dir",
+"Bolinha que balança":"165 10 40 -30 45 -25 115 -15 118 -12",
+"Tapotagem":"90 0 -60 110 -90 -90 -88 -90 -92 -90",
+"Contar respirações":"90 0 -65 -15 -70 -10 -5 175 5 -178",
+"Torção deitada":"180 0 0 0 175 178 60 -30 55 -35",
+"Borboleta deitada":"180 0 20 -20 30 -30 40 -140 35 -135",
+"Desaquecer em pé":"90 0 0 0 -95 -100 -90 -90 -95 100",
+// Caminho
+"Andar descalço, atento":"88 0 -70 -60 -110 -100 -70 -100 -110 -95",
+"Pontas e calcanhares":"90 0 -92 -90 -88 -90 -88 -88 -92 -92",
+"Bordas dos pés":"90 0 -80 -90 -100 -90 -75 -100 -105 -80 ; f",
+"Andar para trás":"88 0 -70 -60 -110 -100 -70 -100 -110 -95 ; esp",
+"Andar na linha":"90 0 10 0 170 180 -85 -95 -95 -88",
+"Passo cruzado":"90 0 -70 -60 -110 -120 -110 -80 -70 -100 ; f",
+"Trote leve":"80 5 -60 30 -120 -40 -40 -110 -110 -150",
+"Joelhos altos":"90 0 -60 40 -120 -50 0 -90 -90 -90",
+"Calcanhar ao glúteo":"88 0 -60 40 -120 -50 -85 -95 -100 95",
+"Saltitos":"85 0 60 90 -120 -60 -10 -100 -100 -110 ; ar",
+"Salto em distância":"70 10 20 20 25 25 10 -70 5 -75 ; ar",
+"Saltos de patinador":"80 0 -30 -40 -150 -160 -70 -95 -120 -130",
+"Amarelinha":"88 0 -60 30 -120 -40 -85 -95 -30 -150 ; ar",
+"Rastejo":"8 -8 -100 5 -95 10 200 165 182 182",
+"Subir no degrau":"88 0 -70 -60 -110 -100 -30 -95 -92 -92 ; degrau@p1",
+"Subir escada":"88 0 -70 -60 -110 -100 -30 -95 -92 -92 ; escada@p1",
+"Carregar peso":"90 0 -90 -90 -90 -90 -80 -95 -100 -90 ; peso@h",
+"Braquiação":"95 0 95 95 60 60 -100 -100 -85 -85 ; barra@h nochao"
+};
+const LEN = {tronco:26, pescoco:3, cabeca:5.5, braco:13, antebraco:12, coxa:16, canela:16};
+const rad = g=>g*Math.PI/180;
+const vai = (p,ang,l)=>({x:p.x+Math.cos(rad(ang))*l, y:p.y+Math.sin(rad(ang))*l});
+function pose(c){
+  const s=FIG[c.t]; if(!s) return null;
+  const [num,marcas=""]=s.split(";");
+  const [T,h,ua1,fa1,ua2,fa2,th1,sh1,th2,sh2]=num.trim().split(/\s+/).map(Number);
+  const m=new Set(marcas.trim().split(/\s+/).filter(Boolean));
+  const q={x:0,y:0};
+  const o=vai(q,T,LEN.tronco), pe=vai(o,T+h,LEN.pescoco), cab=vai(pe,T+h,LEN.cabeca);
+  const c1=vai(o,ua1,LEN.braco), m1=vai(c1,fa1,LEN.antebraco), c2=vai(o,ua2,LEN.braco), m2=vai(c2,fa2,LEN.antebraco);
+  const j1=vai(q,th1,LEN.coxa), p1=vai(j1,sh1,LEN.canela), j2=vai(q,th2,LEN.coxa), p2=vai(j2,sh2,LEN.canela);
+  return {q,o,pe,cab,c1,m1,c2,m2,j1,p1,j2,p2,m};
+}
+function figura(c,cls="fig"){
+  const P=pose(c); if(!P) return "";
+  const m=P.m, chao=!m.has("nochao");
+  const nomes=["q","o","pe","cab","c1","m1","c2","m2","j1","p1","j2","p2"];
+  /* apoia no chão: o ponto mais baixo encosta em y=0 (ou flutua, se estiver no ar) */
+  const baixo=Math.min(...nomes.map(k=>P[k].y-(k==="cab"?LEN.cabeca:0)));
+  const dy=-baixo+(m.has("ar")?7:0);
+  const A={}; for(const k of nomes) A[k]={x:P[k].x,y:P[k].y+dy};
+  const pontos=nomes.map(k=>A[k]);
+  const minX=Math.min(...pontos.map(p=>p.x))-LEN.cabeca, maxX=Math.max(...pontos.map(p=>p.x))+LEN.cabeca;
+  const f=n=>n.toFixed(1), sy=y=>-y;  /* SVG cresce para baixo */
+  const linha=(a,b,op="")=>`<line x1="${f(a.x)}" y1="${f(sy(a.y))}" x2="${f(b.x)}" y2="${f(sy(b.y))}"${op}/>`;
+  const extra=[];
+  const altoM=Math.max(A.m1.y,A.m2.y);
+  if(m.has("barra@h")){const y=altoM+1.5;extra.push(`<line class="eq" x1="${f(Math.min(A.m1.x,A.m2.x)-14)}" y1="${f(sy(y))}" x2="${f(Math.max(A.m1.x,A.m2.x)+14)}" y2="${f(sy(y))}"/>`)}
+  if(m.has("paralelas@h")){const y=altoM-1;extra.push(`<line class="eq" x1="${f(A.m1.x-12)}" y1="${f(sy(y))}" x2="${f(A.m1.x+12)}" y2="${f(sy(y))}"/>`)}
+  if(m.has("argolas@h")) for(const h of [A.m1,A.m2]) extra.push(`<circle class="eq" cx="${f(h.x)}" cy="${f(sy(h.y))}" r="2.6" fill="none"/><line class="eq fino" x1="${f(h.x)}" y1="${f(sy(h.y+2.6))}" x2="${f(h.x)}" y2="${f(sy(h.y+22))}"/>`);
+  const caixa=(p,l)=>{const top=Math.max(p.y,3);extra.push(`<rect class="eq" x="${f(p.x-l/2)}" y="${f(sy(top))}" width="${l}" height="${f(top)}" rx="1.5"/>`)};
+  if(m.has("mesa@h1")||m.has("banco@h1")) caixa(A.m1,16);
+  if(m.has("banco@p2")) caixa(A.p2,16);
+  if(m.has("degrau@p1")) caixa(A.p1,18);
+  if(m.has("escada@p1")){caixa(A.p1,16);caixa({x:A.p1.x+16,y:A.p1.y+7},16)}
+  if(m.has("parede@esq")) extra.push(`<line class="eq" x1="${f(minX-1)}" y1="0" x2="${f(minX-1)}" y2="-66"/>`);
+  if(m.has("parede@dir")) extra.push(`<line class="eq" x1="${f(maxX+1)}" y1="0" x2="${f(maxX+1)}" y2="-66"/>`);
+  if(m.has("porta@dir")){const x=maxX+10;extra.push(`<line class="eq" x1="${f(x)}" y1="0" x2="${f(x)}" y2="-66"/>`,`<line class="eq fino" x1="${f(A.m1.x)}" y1="${f(sy(A.m1.y))}" x2="${f(x)}" y2="${f(sy(A.m1.y))}"/>`)}
+  if(m.has("elastico@h")){const x=A.m1.x+26;extra.push(`<line class="eq fino tracejado" x1="${f(A.m1.x)}" y1="${f(sy(A.m1.y))}" x2="${f(x)}" y2="${f(sy(A.m1.y))}"/><circle class="eq" cx="${f(x)}" cy="${f(sy(A.m1.y))}" r="1.8"/>`)}
+  if(m.has("elastico@joelho")) extra.push(`<line class="eq fino tracejado" x1="${f(A.m1.x)}" y1="${f(sy(A.m1.y))}" x2="${f(A.j1.x)}" y2="${f(sy(A.j1.y-2))}"/>`);
+  if(m.has("corda")){const a=A.m1,b=A.m2;extra.push(`<path class="eq fino" fill="none" d="M${f(a.x)} ${f(sy(a.y))} Q${f((a.x+b.x)/2)} ${f(sy(-14))} ${f(b.x)} ${f(sy(b.y))}"/>`)}
+  if(m.has("peso@h")) for(const h of [A.m1,A.m2]) extra.push(`<rect class="eq cheio" x="${f(h.x-3)}" y="${f(sy(h.y-1))}" width="6" height="7" rx="1.5"/>`);
+  const fr=m.has("f")?"":` opacity=".42"`;
+  const corpo=[
+    linha(A.o,A.c2,fr),linha(A.c2,A.m2,fr),linha(A.q,A.j2,fr),linha(A.j2,A.p2,fr),
+    linha(A.q,A.o),linha(A.o,A.pe),
+    linha(A.q,A.j1),linha(A.j1,A.p1),linha(A.o,A.c1),linha(A.c1,A.m1),
+    `<circle cx="${f(A.cab.x)}" cy="${f(sy(A.cab.y))}" r="${LEN.cabeca}" class="cab"/>`
+  ];
+  const todosY=pontos.map(p=>p.y).concat([A.cab.y+LEN.cabeca]);
+  const topo=Math.max(...todosY,m.has("barra@h")?altoM+3:0,m.has("argolas@h")?altoM+22:0,[...m].some(k=>/parede|porta/.test(k))?66:0);
+  let x0=minX-4, x1=maxX+4;
+  if(m.has("porta@dir")) x1=maxX+14;
+  if(m.has("elastico@h")) x1=Math.max(x1,A.m1.x+30);
+  if(m.has("escada@p1")) x1=Math.max(x1,A.p1.x+28);
+  for(const k of ["barra@h","paralelas@h"]) if(m.has(k)){x0=Math.min(x0,Math.min(A.m1.x,A.m2.x)-16);x1=Math.max(x1,Math.max(A.m1.x,A.m2.x)+16)}
+  const base=chao?-4:Math.min(...todosY)-4;
+  const w=x1-x0, hgt=topo+4-base;
+  const W=Math.max(w,64), H=Math.max(hgt,64);
+  const vx=x0-(W-w)/2, vy=-(topo+4)-(H-hgt)/2;
+  const solo=chao?`<line class="solo" x1="${f(vx+2)}" y1="0" x2="${f(vx+W-2)}" y2="0"/>`:"";
+  const cx=(x0+x1)/2;
+  const esp=m.has("esp")?` transform="translate(${f(2*cx)},0) scale(-1,1)"`:"";
+  return `<svg class="${cls}" viewBox="${f(vx)} ${f(vy)} ${f(W)} ${f(H)}" role="img" aria-label="Figura: ${c.t}"><g${esp}>${solo}${extra.join("")}<g class="corpo">${corpo.join("")}</g></g></svg>`;
+}
+
+/* ---------- utilidades ---------- */
+const $ = s=>document.querySelector(s);
+const store = {
+  get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch{return d}},
+  set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}
+};
+function hash(str){let h=2166136261;for(const ch of str){h^=ch.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0}
+function rng(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const iso = d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const hojeISO = iso(new Date());
+const diasEntre = (a,b)=>Math.round((Date.parse(b+"T12:00:00")-Date.parse(a+"T12:00:00"))/864e5);
+const dataCurta = d=>new Date(d+"T12:00:00").toLocaleDateString("pt-BR",{day:"numeric",month:"short"});
+const cont = {};
+C.forEach((c,i)=>{Object.assign(c,EXTRA[c.t]||{});c.id=i;c.k=c.n+":"+c.t;cont[c.n]=(cont[c.n]||0)+1;c.num=cont[c.n];
+  c.te=c.te.split(" ");c.fo=c.fo.split(" ");c.os=c.o?c.o.split("·"):[];c.eq=c.eq?c.eq.split("|").map(a=>a.split("+")):null;
+  c.req=(PREPARO.req[c.t]||"").split(" ").filter(Boolean);c.prep=(PREPARO.prep[c.t]||"").split(" ").filter(Boolean);c.min=estimar(c)});
+const porChave = Object.fromEntries(C.map(c=>[c.k,c]));
+const eqTexto = (c,campo="curto")=>c.eq.map(a=>a.map(e=>EQUIP[e][campo]).join(" + ")).join(" ou ");
+const svg = n=>`<svg viewBox="0 0 24 24" aria-hidden="true">${S[n].svg}</svg>`;
+const origTags = c=>c.os.map(x=>`<span class="tag" style="color:var(${ESC[x].cor})" title="${ESC[x].nome}">${x}</span>`).join(" ");
+const dots = l=>"●".repeat(l)+"○".repeat(3-l);
+const opts = (obj,extra=[])=>extra.map(([v,t])=>`<option value="${v}">${t}</option>`).join("")+Object.entries(obj).map(([v,t])=>`<option value="${v}">${t}</option>`).join("");
+const esc = s=>String(s).replace(/[&<>"]/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch]));
+
+/* ---------- estado ---------- */
+$("#tema").innerHTML = opts(TEMAS,[["sortear","✦ Sortear"],["livre","Livre (sem eixo)"]]);
+$("#foco").innerHTML = opts(FOCOS,[["sortear","✦ Sortear"],["livre","Livre (sem eixo)"]]);
+let dur = store.get("mn-dur","media"), niv = store.get("mn-niv","2");
+let tema = store.get("mn-tema","sortear"), foco = store.get("mn-foco","sortear");
+let eqs = store.get("mn-eq",PRESETS.casa.eq);
+if(!Array.isArray(eqs)) eqs = PRESETS.casa.eq.slice();
+eqs = Object.keys(EQUIP).filter(e=>eqs.includes(e));
+if(store.get("mn-eqver",1)<2){
+  const antigos={casa:"parede,banco,mesa,porta",kit:"parede,banco,mesa,porta,corda,elastico",praca:"parede,banco,barra,paralelas"};
+  const p=Object.keys(antigos).find(k=>antigos[k]===eqs.join(","));
+  if(p) eqs=PRESETS[p].eq.slice();
+  else if(eqs.length===9) eqs=PRESETS.tudo.eq.slice();
+  store.set("mn-eq",eqs); store.set("mn-eqver",2);
+}
+let reroll = store.get("mn-reroll-"+hojeISO,0);
+/* histórico: {"AAAA-MM-DD": ["naipe:Título", ...]} — só o que foi marcado como feito */
+let hist = store.get("mn-hist",{});
+if(!hist||typeof hist!=="object"||Array.isArray(hist)) hist={};
+/* anotações: {"naipe:Título": {"AAAA-MM-DD": "texto"}} */
+let reg = store.get("mn-reg",{});
+if(!reg||typeof reg!=="object"||Array.isArray(reg)) reg={};
+function migrarNomes(){
+  let mud=false;
+  for(const d of Object.keys(hist)) if(hist[d].some(k=>RENOMEADAS[k])){hist[d]=[...new Set(hist[d].map(k=>RENOMEADAS[k]||k))];mud=true}
+  for(const k of Object.keys(reg)) if(RENOMEADAS[k]){reg[RENOMEADAS[k]]={...reg[k],...(reg[RENOMEADAS[k]]||{})};delete reg[k];mud=true}
+  if(mud){store.set("mn-hist",hist);store.set("mn-reg",reg)}
+}
+migrarNomes();
+let done = new Set(hist[hojeISO]||[]);
+let ultimaAntes = {};
+function recalcHist(){
+  ultimaAntes = {};
+  for(const [d,ks] of Object.entries(hist)) if(d<hojeISO) for(const k of ks) if(!ultimaAntes[k]||d>ultimaAntes[k]) ultimaAntes[k]=d;
+}
+recalcHist();
+$("#dur").value=dur; $("#niv").value=niv; $("#tema").value=tema; $("#foco").value=foco;
+$("#hoje").textContent = new Date().toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long"});
+
+function eixos(){
+  const r = rng(hash(hojeISO+"|eixos|"+reroll));
+  const tk=Object.keys(TEMAS), fk=Object.keys(FOCOS);
+  const ts=tk[Math.floor(r()*tk.length)], fs=fk[Math.floor(r()*fk.length)];
+  return {
+    tema: tema==="sortear"?ts:tema==="livre"?null:tema, temaSort: tema==="sortear",
+    foco: foco==="sortear"?fs:foco==="livre"?null:foco, focoSort: foco==="sortear"
+  };
+}
+function peso(c,E){
+  let w=1;
+  if(E.tema&&c.te.includes(E.tema)) w+=7;
+  if(E.foco&&E.foco!=="inteiro"){ if(c.fo.includes(E.foco)) w+=5; else if(c.fo.includes("inteiro")) w+=1; }
+  else if(E.foco==="inteiro"&&c.fo.includes("inteiro")) w+=3;
+  return w;
+}
+/* nível como alvo: o nível escolhido pesa mais; os anteriores completam a aula; os acima ficam de fora */
+function pesoNivel(c){
+  const n=+niv;
+  if(n===1) return 1;
+  if(c.l===n) return n===3?6:3;
+  if(c.l===n-1) return n===3?2:1;
+  return 1;
+}
+const temEq = c=>!c.eq||c.eq.some(a=>a.every(e=>eqs.includes(e)));
+/* memória: cartas feitas nos dias anteriores perdem peso e as nunca feitas ganham.
+   Na Força é diferente: a repetição depois de 2 a 4 dias é o que faz progredir. */
+function recencia(c){
+  const u=ultimaAntes[c.k];
+  if(c.n==="forca"){
+    if(!u) return 1.2;
+    const d=diasEntre(u,hojeISO);
+    return d<=1?0.5:d<=4?1.8:d<=7?1.2:1;
+  }
+  if(!u) return 1.4;
+  const d=diasEntre(u,hojeISO);
+  return d<=1?0.12:d<=2?0.25:d<=3?0.4:d<=7?0.7:1;
+}
+function necessidades(picks){
+  const req=new Set(picks.flatMap(p=>p.req));
+  for(const p of picks) for(const x of p.prep) req.delete(x);
+  return [...req];
+}
+let prepInfo = {};
+function sortear(cand,w,rand){
+  let x=rand()*w.reduce((a,b)=>a+b,0), j=0;
+  while(j<cand.length-1&&(x-=w[j])>0) j++;
+  return cand[j];
+}
+function tiragem(){
+  const E = eixos();
+  const rand = rng(hash([hojeISO,dur,niv,tema,foco,eqs.join(""),reroll].join("|")));
+  const slots = ESTRUT[dur].map(s=>[].concat(s));
+  /* 1º o Despertar: ele define o que a aula pode exigir (punhos, coluna, ombros, tornozelos e joelhos) */
+  const ordem = slots.map((s,i)=>i).sort((a,b)=>(slots[b].includes("despertar")?1:0)-(slots[a].includes("despertar")?1:0)||a-b);
+  const usadas = new Set(), res = new Array(slots.length), picks = [], pronto = new Set();
+  prepInfo = {};
+  for(const i of ordem){
+    const ns=slots[i], ehDesp=ns.includes("despertar");
+    let cand=C.filter(c=>ns.includes(c.n)&&c.l<=+niv&&!usadas.has(c.id)&&temEq(c));
+    if(!ehDesp){
+      /* só entram cartas exigentes cujo preparo já está na aula */
+      const seguras=cand.filter(c=>c.req.every(r=>pronto.has(r)));
+      if(seguras.length) cand=seguras;
+    }
+    const prevF=[...picks].reverse().find(p=>p.mv);
+    const tras=picks.some(p=>p.cp==="tras");
+    const nl3=picks.filter(p=>p.l===3).length;
+    const w=cand.map(c=>{
+      let x=peso(c,E)*recencia(c)*pesoNivel(c);
+      if(ehDesp&&+niv>=2&&c.prep.some(p=>!pronto.has(p))) x*=+niv===3?12:4;   /* nos níveis mais altos, o Despertar tende a preparar algo */
+      if(prevF&&c.mv&&c.mv!==prevF.mv) x*=6;          /* equilibra empurrar e puxar */
+      if(tras&&c.cp==="neutro") x*=12;                 /* contrapostura depois de extensão forte */
+      if(c.l===3&&nl3>=2) x*=0.1;                      /* no máximo duas cartas desafiadoras, em geral */
+      return x;
+    });
+    const c=sortear(cand,w,rand);
+    usadas.add(c.id); res[i]=c; picks.push(c);
+    if(ehDesp) c.prep.forEach(p=>pronto.add(p));
+  }
+  /* registra o que cada carta do Despertar prepara de fato nesta aula */
+  const exig=new Set(picks.flatMap(p=>p.req));
+  for(const c of res) if(c.n==="despertar"){const cobre=c.prep.filter(p=>exig.has(p)); if(cobre.length) prepInfo[c.id]=cobre;}
+  return res;
+}
+const minutos = cartas=>Math.max(5,Math.round((cartas.reduce((a,c)=>a+c.min,0)+cartas.length*0.5)/5)*5);
+
+function primeiroPasso(c){
+  const t=c.p[0]||"";
+  return t.length>110?t.slice(0,107).replace(/\s+\S*$/,"")+"…":t;
+}
+function cardHTML(c){
+  return `<div class="inner"><div class="face back"></div>
+  <div class="face front" style="--c:var(${S[c.n].cor})">
+    <div class="corner">${svg(c.n)}<span>${S[c.n].nome} ${c.num}</span></div>
+    <div class="emblem">${FIG[c.t]?figura(c):svg(c.n)}</div>
+    <h3>${c.t}</h3>
+    <div class="foco">${c.te.map(t=>TEMAS[t]).join(" · ")}</div>
+    <div class="meta dose">${c.d}</div>${c.eq?`<div class="eqline">⚙ ${eqTexto(c)}</div>`:""}
+    <div class="passo">${primeiroPasso(c)}</div>
+    <div class="meta">${origTags(c)} <span class="dots" title="nível ${NIVEL[c.l]}">${dots(c.l)}</span></div>
+  </div></div>`;
+}
+function makeCard(c,flipped){
+  const el=document.createElement("div");
+  el.className="card"+(flipped?" flipped":"")+(done.has(c.k)?" done":"");
+  el.tabIndex=0;el.setAttribute("role","button");
+  el.setAttribute("aria-label",`${S[c.n].nome}: ${c.t}`);
+  el.innerHTML=cardHTML(c);el.dataset.id=c.id;
+  const open=()=>{if(el.closest("#spread")&&!el.classList.contains("flipped"))return;abrir(c)};
+  el.addEventListener("click",open);
+  el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();open()}});
+  return el;
+}
+
+/* ---------- eixos do dia ---------- */
+function mostrarEixos(){
+  const E=eixos();
+  $("#eixos").innerHTML=`<span class="lbl">Eixos do dia</span>
+    <span class="eixo"><small>Tema</small><b>${E.tema?TEMAS[E.tema]:"livre"}</b>${E.temaSort?"<i>✦ sorteado</i>":""}</span>
+    <span class="eixo"><small>Foco</small><b>${E.foco?FOCOS[E.foco]:"livre"}</b>${E.focoSort?"<i>✦ sorteado</i>":""}</span>
+    <span class="eixo"><small>Nível</small><b>${NIVEL[niv]}</b></span>
+    <span class="eixo"><small>Equipamento</small><b>${eqs.length?presetNome().toLowerCase():"só o corpo"}</b></span>`;
+}
+
+/* ---------- equipamentos ---------- */
+function presetAtual(){
+  const s=eqs.join(",");
+  return Object.keys(PRESETS).find(p=>Object.keys(EQUIP).filter(e=>PRESETS[p].eq.includes(e)).join(",")===s)||"personalizado";
+}
+const presetNome = ()=>{const p=presetAtual();return p==="personalizado"?`personalizado (${eqs.length})`:PRESETS[p].nome};
+$("#preset").innerHTML=Object.entries(PRESETS).map(([k,p])=>`<option value="${k}">${p.nome}</option>`).join("")+`<option value="personalizado">Personalizado</option>`;
+$("#eqchips").innerHTML=Object.entries(EQUIP).map(([k,e])=>`<button class="chip eqc" data-q="${k}">${e.nome}</button>`).join("");
+function syncEq(){
+  $("#preset").value=presetAtual();
+  $("#eqsum").textContent=presetNome();
+  document.querySelectorAll("#eqchips .chip").forEach(b=>b.setAttribute("aria-pressed",eqs.includes(b.dataset.q)));
+  $("#eqcount").textContent=`${C.filter(temEq).length} de ${C.length} cartas disponíveis com este equipamento`;
+}
+let tEq;
+function mudouEq(){store.set("mn-eq",eqs);syncEq();clearTimeout(tEq);tEq=setTimeout(distribuir,600)}
+$("#preset").onchange=e=>{const p=PRESETS[e.target.value];if(!p){syncEq();return}eqs=p.eq.slice();mudouEq()};
+document.querySelectorAll("#eqchips .chip").forEach(b=>b.onclick=()=>{
+  const q=b.dataset.q;
+  eqs=Object.keys(EQUIP).filter(e=>e===q?!eqs.includes(q):eqs.includes(e));
+  mudouEq();
+});
+syncEq();
+
+/* ---------- histórico ---------- */
+function renderHist(){
+  const tem=d=>(hist[iso(d)]||[]).length;
+  let seq=0; const d=new Date(); if(!tem(d)) d.setDate(d.getDate()-1);
+  while(tem(d)){seq++;d.setDate(d.getDate()-1)}
+  let sem=0; const strip=[];
+  for(let i=27;i>=0;i--){
+    const x=new Date(); x.setDate(x.getDate()-i);
+    const n=tem(x); if(i<7&&n) sem++;
+    const lv=n===0?"":n<4?"l1":n<8?"l2":"l3";
+    strip.push(`<i class="${lv}${i===0?" hoje":""}" title="${x.toLocaleDateString("pt-BR",{day:"numeric",month:"short"})}: ${n} ${n===1?"carta":"cartas"}"></i>`);
+  }
+  const todas=Object.values(hist).flat().filter(k=>porChave[k]);
+  const desc=new Set(todas).size;
+  $("#stats").innerHTML=`
+    <div class="stat"><b>${seq}</b><span>${seq===1?"dia seguido":"dias seguidos"}</span></div>
+    <div class="stat"><b>${sem}/7</b><span>dias com prática na semana</span></div>
+    <div class="stat"><b>${desc}/${C.length}</b><span>cartas já feitas</span></div>
+    <div class="stat"><b>${todas.length}</b><span>cartas feitas no total</span></div>`;
+  $("#strip").innerHTML=strip.join("");
+}
+/* marcar ou desmarcar uma carta como feita hoje */
+function marcar(c,valor){
+  pedirPersistencia();
+  if(valor) done.add(c.k); else done.delete(c.k);
+  if(done.size) hist[hojeISO]=[...done]; else delete hist[hojeISO];
+  store.set("mn-hist",hist);
+  document.querySelectorAll(`.card[data-id="${c.id}"]`).forEach(e=>e.classList.toggle("done",done.has(c.k)));
+  progresso();renderHist();
+}
+/* anotações por carta e por dia */
+function salvarReg(k,v){
+  v=String(v).trim().slice(0,200);
+  if(v){ reg[k]={...(reg[k]||{}),[hojeISO]:v}; }
+  else if(reg[k]){ delete reg[k][hojeISO]; if(!Object.keys(reg[k]).length) delete reg[k]; }
+  store.set("mn-reg",reg);
+}
+function regHTML(c,id){
+  if(c.n==="principio") return "";
+  const ant=Object.entries(reg[c.k]||{}).filter(([d])=>d<hojeISO).sort((a,b)=>a[0]<b[0]?1:-1).slice(0,3);
+  const ph=c.n==="forca"?"Ex.: 3 × 8, ainda com joelhos no chão":c.n==="caminho"?"Ex.: 4 travessias, sem cansar":"Ex.: lado direito mais preso";
+  return `<div class="reg"><label for="${id}">Anotação de hoje <span>(repetições, degrau, sensações)</span></label>
+    <input id="${id}" data-id="${c.id}" maxlength="200" placeholder="${ph}" value="${esc((reg[c.k]||{})[hojeISO]||"")}">
+    ${ant.length?`<ul>${ant.map(([d,t])=>`<li><b>${dataCurta(d)}</b> ${esc(t)}</li>`).join("")}</ul>`:""}</div>`;
+}
+document.addEventListener("input",e=>{if(e.target.matches(".reg input"))salvarReg(C[+e.target.dataset.id].k,e.target.value)});
+
+/* ---------- exportar / importar ---------- */
+function aviso(txt,tipo){const m=$("#ioMsg");m.textContent=txt;m.className="small io-msg "+(tipo||"")}
+$("#exportar").onclick=()=>{
+  const dados={app:"baralho-movimento-natural",versao:2,exportadoEm:new Date().toISOString(),
+    preferencias:{dur,niv,tema,foco,equipamentos:eqs},historico:hist,anotacoes:reg};
+  const blob=new Blob([JSON.stringify(dados,null,2)],{type:"application/json"});
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);a.download=`baralho-movimento-${hojeISO}.json`;
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+  const dias=Object.keys(hist).length, nn=Object.values(reg).reduce((a,o)=>a+Object.keys(o).length,0);
+  aviso(`Arquivo exportado: ${dias} ${dias===1?"dia":"dias"} de histórico, ${nn} ${nn===1?"anotação":"anotações"} e as preferências atuais.`,"ok");
+};
+$("#importar").onclick=()=>$("#arquivo").click();
+function validarHist(h){
+  if(!h||typeof h!=="object"||Array.isArray(h)) return null;
+  const out={};
+  for(const [d,ks] of Object.entries(h)){
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(d)||!Array.isArray(ks)) continue;
+    const v=[...new Set(ks.filter(k=>typeof k==="string"&&k.length<200))];
+    if(v.length) out[d]=v;
+  }
+  return out;
+}
+function validarReg(r){
+  const out={};
+  if(!r||typeof r!=="object"||Array.isArray(r)) return out;
+  for(const [k,o] of Object.entries(r)){
+    if(typeof k!=="string"||k.length>200||!o||typeof o!=="object") continue;
+    for(const [d,t] of Object.entries(o)) if(/^\d{4}-\d{2}-\d{2}$/.test(d)&&typeof t==="string"&&t.trim()) (out[k]=out[k]||{})[d]=t.trim().slice(0,200);
+  }
+  return out;
+}
+function aplicarPrefs(p){
+  if(!p||typeof p!=="object") return false;
+  if(ESTRUT[p.dur]) dur=p.dur;
+  if(["1","2","3"].includes(String(p.niv))) niv=String(p.niv);
+  if(p.tema==="sortear"||p.tema==="livre"||TEMAS[p.tema]) tema=p.tema;
+  if(p.foco==="sortear"||p.foco==="livre"||FOCOS[p.foco]) foco=p.foco;
+  if(Array.isArray(p.equipamentos)) eqs=Object.keys(EQUIP).filter(e=>p.equipamentos.includes(e));
+  store.set("mn-dur",dur);store.set("mn-niv",niv);store.set("mn-tema",tema);store.set("mn-foco",foco);store.set("mn-eq",eqs);
+  $("#dur").value=dur;$("#niv").value=niv;$("#tema").value=tema;$("#foco").value=foco;syncEq();
+  return true;
+}
+$("#arquivo").onchange=async e=>{
+  const f=e.target.files[0]; e.target.value="";
+  if(!f) return;
+  let dados;
+  try{ dados=JSON.parse(await f.text()); }catch{ aviso("Não consegui ler o arquivo: ele não é um JSON válido.","erro"); return; }
+  const novo = dados&&dados.app==="baralho-movimento-natural" ? validarHist(dados.historico) : null;
+  if(!novo){ aviso("Este arquivo não parece ter sido exportado por este baralho.","erro"); return; }
+  const novoReg = validarReg(dados.anotacoes);
+  const diasNovo=Object.keys(novo).length, cartasNovo=Object.values(novo).flat().length;
+  const temAtual=Object.keys(hist).length>0||Object.keys(reg).length>0;
+  let modo="mesclar";
+  if(temAtual){
+    const ok=confirm(`O arquivo tem ${diasNovo} dias e ${cartasNovo} cartas feitas.\n\nOK: juntar com o histórico deste navegador (nada se perde).\nCancelar: escolher se quer substituir.`);
+    if(!ok){
+      if(!confirm("Substituir todo o histórico e as anotações deste navegador pelos do arquivo? O que está aqui será perdido.")){ aviso("Importação cancelada."); return; }
+      modo="substituir";
+    }
+  }
+  if(modo==="substituir"){ hist=novo; reg=novoReg; }
+  else{
+    for(const [d,ks] of Object.entries(novo)) hist[d]=[...new Set([...(hist[d]||[]),...ks])];
+    for(const [k,o] of Object.entries(novoReg)) reg[k]={...o,...(reg[k]||{})};
+  }
+  store.set("mn-hist",hist);store.set("mn-reg",reg);
+  migrarNomes();
+  done=new Set(hist[hojeISO]||[]);
+  recalcHist();
+  let prefs=false;
+  if(dados.preferencias&&confirm("Aplicar também as preferências do arquivo (duração, eixos, nível e equipamentos)?")) prefs=aplicarPrefs(dados.preferencias);
+  renderHist();distribuir();
+  aviso(`Importado: ${diasNovo} ${diasNovo===1?"dia":"dias"}, ${cartasNovo} ${cartasNovo===1?"carta feita":"cartas feitas"} (${modo==="substituir"?"histórico substituído":"histórico juntado"})${prefs?", preferências aplicadas":""}.`,"ok");
+};
+
+$("#apagar").onclick=()=>{
+  if(!confirm("Apagar todo o histórico de cartas feitas e as anotações? Isso não pode ser desfeito.")) return;
+  hist={};reg={};done=new Set();store.set("mn-hist",hist);store.set("mn-reg",reg);recalcHist();renderHist();distribuir();
+};
+renderHist();
+
+/* ---------- distribuição animada ---------- */
+const reduz = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let rapido = false;
+const espera = ms=>new Promise(r=>setTimeout(r,(reduz||rapido)?0:ms));
+let rodada = 0, cartasDia = [];
+async function distribuir(semAnimacao=false){
+  rapido = semAnimacao;
+  const minha = ++rodada;
+  const deck=$("#deck"), spread=$("#spread");
+  mostrarEixos();
+  spread.innerHTML=""; $("#prog").textContent=""; $("#comecar").hidden=true; $("#estimativa").textContent="";
+  deck.className="deck";deck.innerHTML="";
+  for(let i=0;i<7;i++){const b=document.createElement("div");b.className="back";b.style.transform=`translate(${i*-1.5}px,${i*-1.5}px)`;deck.appendChild(b)}
+  await espera(150); if(minha!==rodada)return;
+  deck.classList.add("shuffling");
+  await espera(1550); if(minha!==rodada)return;
+  deck.classList.remove("shuffling");
+  const cartas = tiragem(); cartasDia = cartas;
+  const dr = deck.getBoundingClientRect();
+  const els = cartas.map((c,i)=>{
+    const slot=document.createElement("div");slot.className="slot";
+    const dir = prepInfo[c.id] ? `<span class="prep">prepara ${prepInfo[c.id].map(p=>NOMES_PREP[p]).join(" e ")}</span>` : `<span>${FOCOS[c.fo[0]]}</span>`;
+    slot.innerHTML=`<div class="slot-label"><span>${i+1}. ${S[c.n].nome}</span>${dir}</div>`;
+    const el=makeCard(c,false);el.classList.add("dealing");
+    slot.appendChild(el);spread.appendChild(slot);return el;
+  });
+  els.forEach(el=>{const r=el.getBoundingClientRect();
+    el.style.transition="none";
+    el.style.transform=`translate(${dr.left+dr.width/2-(r.left+r.width/2)}px,${dr.top+dr.height/2-(r.top+r.height/2)}px) scale(.6) rotate(${(Math.random()*16-8).toFixed(1)}deg)`});
+  void spread.offsetWidth;
+  for(const el of els){
+    if(minha!==rodada)return;
+    el.style.transition="";el.classList.remove("dealing");el.style.transform="";
+    if(deck.children.length>1)deck.lastChild.remove();
+    await espera(150);
+  }
+  deck.classList.add("gone");
+  await espera(500);
+  for(const el of els){if(minha!==rodada)return;el.classList.add("flipped");await espera(160)}
+  $("#comecar").hidden=false;
+  $("#estimativa").textContent=`Duração estimada: cerca de ${minutos(cartas)} min`;
+  progresso();
+}
+function progresso(){
+  const ids=[...document.querySelectorAll("#spread .card")].map(e=>C[+e.dataset.id].k);
+  const n=ids.filter(k=>done.has(k)).length;
+  $("#prog").textContent = ids.length? (n===ids.length?"Prática completa ✓":`${n} de ${ids.length} cartas feitas`):"";
+}
+
+/* ---------- ficha da carta ---------- */
+let atual=null;
+function corpoCarta(c){
+  const passos = c.n==="principio"? c.p.map(x=>`<p>${x}</p>`).join("") : `<ol>${c.p.map(x=>`<li>${x}</li>`).join("")}</ol>`;
+  return (c.eq?`<div class="note"><b>Equipamento</b>${eqTexto(c,"nome")}${temEq(c)?"":" (fora da sua lista atual)"}</div>`:"")
+    + (prepInfo[c.id]&&cartasDia.includes(c)?`<div class="note"><b>Preparo</b>Hoje esta carta prepara ${prepInfo[c.id].map(p=>NOMES_PREP[p]).join(" e ")} para o que vem depois na aula.</div>`:"")
+    + passos
+    + (c.r?`<div class="note"><b>Respiração</b>${c.r}</div>`:"")
+    + (c.c?`<div class="note"><b>Cuidado</b>${c.c}</div>`:"")
+    + (c.v?`<div class="note"><b>Variação</b>${c.v}</div>`:"");
+}
+function abrir(c){
+  atual=c;const m=$("#modal");m.style.setProperty("--c",`var(${S[c.n].cor})`);
+  const E=eixos();
+  $("#m-kick").innerHTML=`${svg(c.n)} ${S[c.n].nome} ${c.num}`;
+  $("#m-title").textContent=c.t;
+  $("#m-fig").innerHTML=figura(c); $("#m-fig").hidden=!FIG[c.t];
+  $("#m-info").innerHTML=`<span>${c.d}</span>·<span>${dots(c.l)} ${NIVEL[c.l]}</span>${c.os.length?`·<span>${origTags(c)} ${c.os.map(o=>ESC[o].nome).join(" · ")}</span>`:""}`;
+  $("#m-axes").innerHTML = c.te.map(t=>`<span class="pill${t===E.tema?" hit":""}">Tema: ${TEMAS[t]}</span>`).join("")
+    + c.fo.map(f=>`<span class="pill${f===E.foco?" hit":""}">Foco: ${FOCOS[f]}</span>`).join("")
+    + `<span class="pill">${histCarta(c.k)}</span>`;
+  $("#m-body").innerHTML = corpoCarta(c) + regHTML(c,"m-reg");
+  $("#m-done").textContent = done.has(c.k)?"Desmarcar de hoje":"Marcar como feita hoje";
+  m.showModal();
+}
+function histCarta(k){
+  let n=0,u=null;
+  for(const [d,ks] of Object.entries(hist)) if(ks.includes(k)){n++; if(d<hojeISO&&(!u||d>u)) u=d;}
+  if(!n) return "Ainda não feita";
+  let s=`Feita ${n} ${n>1?"vezes":"vez"}`;
+  if(done.has(k)) s+=" · hoje";
+  else if(u){const d=diasEntre(u,hojeISO); s+=` · última há ${d} ${d>1?"dias":"dia"}`;}
+  return s;
+}
+$("#m-close").onclick=()=>$("#modal").close();
+$("#modal").addEventListener("click",e=>{if(e.target.id==="modal")e.target.close()});
+$("#m-done").onclick=()=>{marcar(atual,!done.has(atual.k));$("#modal").close()};
+
+/* ---------- modo aula ---------- */
+let ai=0, wake=null, tm={rodando:false,ini:0,acum:0,alvo:null,int:null};
+async function manterAcesa(){try{if("wakeLock" in navigator&&$("#aula").open) wake=await navigator.wakeLock.request("screen")}catch{}}
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")manterAcesa()});
+function bip(){
+  try{const ac=new (window.AudioContext||window.webkitAudioContext)();
+    [0,0.35].forEach(t=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=880;o.connect(g);g.connect(ac.destination);
+      g.gain.setValueAtTime(0.25,ac.currentTime+t);g.gain.exponentialRampToValueAtTime(0.001,ac.currentTime+t+0.3);o.start(ac.currentTime+t);o.stop(ac.currentTime+t+0.3)});
+  }catch{}
+  try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch{}
+}
+const fmt = s=>{s=Math.max(0,Math.round(s));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")};
+function decorrido(){return tm.acum+(tm.rodando?(Date.now()-tm.ini)/1000:0)}
+function pintarTempo(){
+  const e=decorrido();
+  if(tm.alvo!=null){
+    const r=tm.alvo-e;
+    $("#a-tempo").textContent=fmt(r);
+    if(r<=0&&tm.rodando){pausar();tm.acum=tm.alvo;$("#a-play").textContent="Iniciar";$("#a-tempo").textContent="0:00";bip();}
+  } else $("#a-tempo").textContent=fmt(e);
+  $("#a-tempo").classList.toggle("regressivo",tm.alvo!=null);
+}
+function iniciar(){if(tm.rodando)return;tm.rodando=true;tm.ini=Date.now();tm.int=setInterval(pintarTempo,250);$("#a-play").textContent="Pausar"}
+function pausar(){if(!tm.rodando)return;tm.acum+=(Date.now()-tm.ini)/1000;tm.rodando=false;clearInterval(tm.int);$("#a-play").textContent="Continuar"}
+function zerar(alvo=null){pausar();tm.acum=0;tm.alvo=alvo;$("#a-play").textContent="Iniciar";pintarTempo()}
+function doseTempo(c){
+  let m;
+  if(m=c.d.match(/^(\d+)\s*×\s*(\d+)(?:\s*a\s*\d+)?\s*s\b/)) return {seg:+m[2],rot:`${m[2]} s`};
+  if(!/×/.test(c.d)&&(m=c.d.match(/(\d+)(?:\s*a\s*\d+)?\s*min/))) return {seg:+m[1]*60,rot:`${m[1]} min`};
+  return null;
+}
+function pintarAula(){
+  const cartas=cartasDia, n=cartas.length;
+  if(ai>=n){
+    const f=cartas.filter(c=>done.has(c.k)).length;
+    $("#aula").style.setProperty("--c","var(--back1)");
+    $("#a-prog").textContent=`${n} de ${n}`;
+    $("#a-card").innerHTML=`<div class="a-fim"><h2>Prática encerrada</h2><p>${f} de ${n} cartas marcadas como feitas hoje.</p><p class="small">Antes de sair, volte por um instante ao princípio do dia: ${cartas[0].t}.</p><button class="btn primary" id="a-fechar">Fechar</button></div>`;
+    $("#a-fechar").onclick=()=>$("#aula").close();
+    $(".a-timer").hidden=true;$(".a-nav").hidden=true;
+    pausar();
+    return;
+  }
+  $(".a-timer").hidden=false;$(".a-nav").hidden=false;
+  const c=cartas[ai];
+  $("#aula").style.setProperty("--c",`var(${S[c.n].cor})`);
+  $("#a-prog").innerHTML=`<b>${ai+1}</b> de ${n} · ${S[c.n].nome}`;
+  $("#a-card").innerHTML=`<div class="kicker">${svg(c.n)} ${S[c.n].nome} ${c.num}${done.has(c.k)?" · feita hoje ✓":""}</div>
+    ${FIG[c.t]?`<div class="a-fig">${figura(c)}</div>`:""}<h2>${c.t}</h2><div class="a-dose">${c.d}${c.eq?` · ⚙ ${eqTexto(c)}`:""}</div>${corpoCarta(c)}${regHTML(c,"a-reg")}`;
+  const dt=doseTempo(c);
+  $("#a-dose-btn").hidden=!dt;
+  if(dt){$("#a-dose-btn").textContent=`⏱ ${dt.rot}`;$("#a-dose-btn").dataset.t=dt.seg;}
+  $("#a-ant").disabled=ai===0;
+  $("#a-feita").textContent=ai===n-1?"Feita ✓ · encerrar":"Feita ✓ · próxima";
+  zerar(null);
+  $("#a-card").scrollTop=0;
+  salvarSessao();
+}
+$("#comecar").onclick=()=>{
+  if(!cartasDia.length) return;
+  ai=cartasDia.findIndex(c=>!done.has(c.k)); if(ai<0) ai=0;
+  $("#aula").showModal(); manterAcesa(); pintarAula();
+};
+$("#a-sair").onclick=()=>$("#aula").close();
+$("#aula").addEventListener("close",()=>{pausar();try{wake&&wake.release()}catch{};wake=null;salvarSessao()});
+$("#a-ant").onclick=()=>{if(ai>0){ai--;pintarAula()}};
+$("#a-pular").onclick=()=>{ai++;pintarAula()};
+$("#a-feita").onclick=()=>{marcar(cartasDia[ai],true);ai++;pintarAula()};
+$("#a-play").onclick=()=>tm.rodando?pausar():iniciar();
+$("#a-zerar").onclick=()=>zerar(null);
+document.querySelectorAll("#aula [data-t]").forEach(b=>b.addEventListener("click",()=>{zerar(+b.dataset.t);iniciar()}));
+$("#aula").addEventListener("keydown",e=>{
+  if(e.target.matches("input"))return;
+  if(e.key==="ArrowRight"){e.preventDefault();$("#a-pular").click()}
+  else if(e.key==="ArrowLeft"){e.preventDefault();$("#a-ant").click()}
+  else if(e.key===" "){e.preventDefault();$("#a-play").click()}
+});
+
+/* ---------- controles ---------- */
+$("#dur").onchange=e=>{dur=e.target.value;store.set("mn-dur",dur);distribuir()};
+$("#niv").onchange=e=>{niv=e.target.value;store.set("mn-niv",niv);distribuir()};
+$("#tema").onchange=e=>{tema=e.target.value;store.set("mn-tema",tema);distribuir()};
+$("#foco").onchange=e=>{foco=e.target.value;store.set("mn-foco",foco);distribuir()};
+$("#redo").onclick=()=>{reroll++;store.set("mn-reroll-"+hojeISO,reroll);distribuir()};
+
+/* ---------- abas e baralho completo ---------- */
+let fNaipe="todos";
+document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll(".tabs button").forEach(x=>x.setAttribute("aria-selected",x===b));
+  $("#tab-dia").hidden=b.dataset.tab!=="dia";$("#tab-baralho").hidden=b.dataset.tab!=="baralho";
+  if(b.dataset.tab==="baralho")filtrar();
+  salvarSessao();
+});
+$("#f-esc").innerHTML=`<option value="">Todas</option>`+Object.entries(ESC).map(([k,e])=>`<option value="${k}">${e.nome}</option>`).join("")+`<option value="nenhuma">Sem etiqueta</option>`;
+$("#f-tema").innerHTML=opts(TEMAS,[["","Todos"]]);
+$("#f-foco").innerHTML=opts(FOCOS,[["","Todos"]]);
+$("#f-eq").innerHTML=`<option value="">Todos</option><option value="disp">Só com o que tenho</option><option value="nenhum">Sem equipamento</option>`+Object.entries(EQUIP).map(([k,e])=>`<option value="${k}">${e.nome}</option>`).join("");
+["#f-esc","#f-tema","#f-foco","#f-niv","#f-eq","#f-hist"].forEach(s=>$(s).onchange=filtrar);
+function filtrar(){
+  document.querySelectorAll("#filters .chip").forEach(x=>x.setAttribute("aria-pressed",x.dataset.n===fNaipe));
+  const fe=$("#f-esc").value, ft=$("#f-tema").value, ff=$("#f-foco").value, fl=$("#f-niv").value, fq=$("#f-eq").value, fh=$("#f-hist").value;
+  const feitas=new Set(Object.values(hist).flat());
+  const lista=C.filter(c=>(fNaipe==="todos"||c.n===fNaipe)&&(!fe||(fe==="nenhuma"?!c.os.length:c.os.includes(fe)))&&(!ft||c.te.includes(ft))&&(!ff||c.fo.includes(ff))&&(!fl||c.l===+fl)
+    &&(!fq||(fq==="disp"?temEq(c):fq==="nenhum"?!c.eq:!!c.eq&&c.eq.some(a=>a.includes(fq))))
+    &&(!fh||(fh==="feitas"?feitas.has(c.k):!feitas.has(c.k))));
+  const g=$("#grid");g.innerHTML="";
+  lista.forEach(c=>g.appendChild(makeCard(c,true)));
+  $("#count").textContent=`${lista.length} de ${C.length} cartas`;
+  salvarSessao();
+}
+$("#filters").innerHTML=`<button class="chip" data-n="todos" aria-pressed="true">Todas · ${C.length}</button>`+
+  Object.keys(S).map(n=>`<button class="chip" data-n="${n}"><span style="color:var(${S[n].cor})">${svg(n)}</span>${S[n].nome} · ${cont[n]}</button>`).join("");
+document.querySelectorAll("#filters .chip").forEach(b=>b.onclick=()=>{fNaipe=b.dataset.n;filtrar()});
+$("#legend").innerHTML=Object.keys(S).map(n=>`<div><span style="color:var(${S[n].cor})">${svg(n)}</span><span><b>${S[n].nome}</b> (${cont[n]}): ${S[n].desc}</span></div>`).join("");
+
+/* ---------- sessão em andamento: retomar de onde parou ----------
+ mn-sessao: {dia, salvoEm, cartas:[chaves da tiragem], aula, ai, tm:{acum,alvo}, aba, filtros:{...}, scroll, ficha} */
+let restaurando = true;
+function salvarSessao(){
+  if(restaurando||!cartasDia.length) return;
+  store.set("mn-sessao",{
+    dia:hojeISO, salvoEm:Date.now(), cartas:cartasDia.map(c=>c.k),
+    aula:$("#aula").open, ai, tm:{acum:Math.round(decorrido()),alvo:tm.alvo},
+    aba:$("#tab-baralho").hidden?"dia":"baralho",
+    filtros:{naipe:fNaipe,esc:$("#f-esc").value,tema:$("#f-tema").value,foco:$("#f-foco").value,niv:$("#f-niv").value,eq:$("#f-eq").value,hist:$("#f-hist").value},
+    scroll:Math.round(scrollY), ficha:$("#modal").open&&atual?atual.k:null
+  });
+}
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")salvarSessao()});
+window.addEventListener("pagehide",salvarSessao);
+let tSalvar=null;
+window.addEventListener("scroll",()=>{clearTimeout(tSalvar);tSalvar=setTimeout(salvarSessao,400)},{passive:true});
+setInterval(()=>{if($("#aula").open&&tm.rodando)salvarSessao()},5000);
+$("#modal").addEventListener("close",()=>setTimeout(salvarSessao,0));
+
+function abrirAulaEm(i,t){
+  $("#aula").showModal(); manterAcesa();
+  ai=Math.min(Math.max(0,i),cartasDia.length); pintarAula();
+  if(t&&ai<cartasDia.length){ tm.alvo=t.alvo??null; tm.acum=Math.min(t.acum||0,tm.alvo??Infinity); pintarTempo(); if(tm.acum>0) $("#a-play").textContent="Continuar"; }
+}
+function lerSessao(){
+  const x=store.get("mn-sessao",null);
+  if(!x||typeof x!=="object"||x.dia!==hojeISO) return null;
+  return x;
+}
+async function inicio(){
+  const sess=lerSessao();
+  if(sess&&sess.aba==="baralho"){
+    const f=sess.filtros||{};
+    fNaipe=f.naipe||"todos";
+    for(const [id,v] of [["#f-esc",f.esc],["#f-tema",f.tema],["#f-foco",f.foco],["#f-niv",f.niv],["#f-eq",f.eq],["#f-hist",f.hist]]) if(v!=null) $(id).value=v;
+    document.querySelector('.tabs [data-tab="baralho"]').click();
+  }
+  await distribuir(!!(sess&&sess.aula));
+  restaurando=false;
+  if(!sess){ salvarSessao(); return; }
+  const mesma = Array.isArray(sess.cartas)&&sess.cartas.join("|")===cartasDia.map(c=>c.k).join("|");
+  if(sess.aula&&mesma){
+    const pausa=(Date.now()-(sess.salvoEm||0))/60000;
+    if(pausa<120) abrirAulaEm(sess.ai,sess.tm);
+    else mostrarRetomar(sess);
+  } else {
+    if(sess.ficha&&porChave[sess.ficha]) abrir(porChave[sess.ficha]);
+    requestAnimationFrame(()=>scrollTo(0,sess.scroll||0));
+  }
+  salvarSessao();
+}
+function mostrarRetomar(sess){
+  const c=cartasDia[Math.min(sess.ai,cartasDia.length-1)];
+  const b=$("#retomar");
+  b.innerHTML=`<span>Você parou o modo aula na carta <b>${Math.min(sess.ai+1,cartasDia.length)} de ${cartasDia.length}</b>${c?` (${S[c.n].nome}: ${c.t})`:""}.</span>
+    <span class="retomar-btns"><button class="btn primary" id="ret-sim">Continuar</button><button class="btn" id="ret-nao">Agora não</button></span>`;
+  b.hidden=false;
+  $("#ret-sim").onclick=()=>{b.hidden=true;abrirAulaEm(sess.ai,sess.tm)};
+  $("#ret-nao").onclick=()=>{b.hidden=true;salvarSessao()};
+}
+/* ---------- aplicativo: instalação, uso sem internet e dados persistentes ---------- */
+let pedidoInstalar=null, persistPedido=false;
+function pedirPersistencia(){
+  if(persistPedido||!navigator.storage||!navigator.storage.persist) return;
+  persistPedido=true;
+  navigator.storage.persisted().then(p=>{if(!p) return navigator.storage.persist()}).catch(()=>{});
+}
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();pedidoInstalar=e;$("#instalar").hidden=false});
+window.addEventListener("appinstalled",()=>{pedidoInstalar=null;$("#instalar").hidden=true;pedirPersistencia()});
+$("#instalar").onclick=async()=>{
+  if(!pedidoInstalar) return;
+  pedidoInstalar.prompt();
+  try{await pedidoInstalar.userChoice}catch{}
+  pedidoInstalar=null; $("#instalar").hidden=true;
+};
+if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol)) navigator.serviceWorker.register("sw.js").catch(()=>{});
+if(matchMedia("(display-mode: standalone)").matches||navigator.standalone) pedirPersistencia();
+
+inicio();
+</script>
+</body>
+</html>
