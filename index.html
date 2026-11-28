@@ -10,7 +10,7 @@
 <link rel="apple-touch-icon" href="icone-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Movimento">
+<meta name="apple-mobile-web-app-title" content="Clareira">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
@@ -22,6 +22,9 @@
   --s-postura:#2f8a80; --s-caminho:#7a7a2a; --s-chao:#a65a3f; --s-forca:#94455f; --s-equilibrio:#7d63a3; --s-repouso:#4a5a86;
   --o-bg:#3f7fa3; --o-gn:#a65a3f; --o-io:#a07a1e; --o-ca:#94455f; --o-mn:#6e5a2e; --o-ip:#4f5f8f;
   --shadow:0 2px 6px rgba(43,38,32,.12),0 8px 24px rgba(43,38,32,.10);
+  /* nomes comuns da família de apps (Clareira, Mirante, Coxia, Oficina) */
+  --acento:var(--back1); --verso1:var(--back1); --verso2:var(--back2);
+  --serif:Fraunces,Georgia,serif; --sans:"Source Sans 3",system-ui,sans-serif;
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
@@ -45,8 +48,15 @@ header p{margin:4px 0 0;color:var(--muted)}
 .tabs .tab-resp{color:var(--s-ar);background:color-mix(in srgb,var(--s-ar) 14%,transparent);display:inline-flex;align-items:center;gap:6px}
 .tabs .tab-resp:hover{background:color-mix(in srgb,var(--s-ar) 24%,transparent)}
 .tabs .tab-resp i{width:10px;height:10px;border-radius:50%;background:var(--s-ar);animation:respira 10s ease-in-out infinite}
-@media (max-width:560px){.tabs{display:grid;grid-template-columns:1fr 1fr;border-radius:18px;width:100%}.tabs button{padding:8px 10px;justify-content:center}.tabs .lg{display:none}.tabs [data-tab="desafios"]{grid-column:1/-1}}
-.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px 14px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:16px}
+@media (max-width:560px){.tabs{display:grid;grid-auto-flow:column;grid-auto-columns:auto;width:100%}.tabs button{padding:8px 8px;justify-content:center;font-size:14.5px;white-space:nowrap}.tabs .lg{display:none}}
+.dia-lin{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;justify-content:space-between;margin:4px 2px 10px}
+.dia-lin .date{font-size:20px;font-weight:600}
+@media (max-width:560px){.eixos .lbl{display:none}.eixos{gap:6px}.eixo{padding:3px 10px}}
+.ajustar{background:var(--paper);border:1px solid var(--line);border-radius:14px;margin-bottom:16px}
+.ajustar>summary{cursor:pointer;padding:10px 14px;font-weight:600;list-style-position:inside}
+.ajustar>summary .small{font-weight:400;margin-left:6px}
+.ajustar[open]>summary{border-bottom:1px solid var(--line)}
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px 14px;padding:14px}
 .controls label,.field{font-size:13px;color:var(--muted);display:flex;flex-direction:column;gap:4px;font-weight:600;letter-spacing:.02em}
 .controls .wide{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
 select,.btn{font:inherit;font-size:15px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-weight:400}
@@ -58,7 +68,7 @@ select,.btn{font:inherit;font-size:15px;color:var(--ink);background:var(--bg);bo
 .escolas{display:flex;flex-wrap:wrap;gap:6px}
 
 /* eixos do dia */
-.eixos{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:18px;min-height:34px}
+.eixos{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px;min-height:34px;cursor:pointer}
 .eixos .lbl{font-family:Fraunces,Georgia,serif;font-size:17px;margin-right:4px}
 .eixo{display:flex;gap:6px;align-items:baseline;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:14px}
 .eixo small{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.06em;font-weight:600}
@@ -173,7 +183,7 @@ dialog.cfg-baralho .grid{grid-template-columns:repeat(auto-fill,minmax(128px,1fr
 .io-msg{margin:10px 0 0;min-height:1em}
 .io-msg.ok{color:var(--s-bicho)}
 .io-msg.erro{color:var(--s-chao)}
-.start-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:-6px 0 16px;min-height:38px}
+.start-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:0 0 16px;min-height:38px}
 .slot-label .prep{color:var(--gold);text-transform:none;letter-spacing:0}
 .emblem svg{width:30%;max-width:64px}
 .front .meta.dose{color:var(--ink);font-weight:600;font-size:12.5px}
@@ -352,8 +362,11 @@ dialog.resp{--c:var(--s-ar)}
   <section class="jornada" id="jornada" aria-label="Jornada diária"></section>
 
   <section id="tab-dia">
+    <div class="dia-lin"><span class="date" id="hoje"></span><span class="progress" id="prog"></span></div>
+    <div class="eixos" id="eixos"></div>
+    <details class="ajustar" id="ajustar">
+    <summary>Ajustar a tiragem <span class="small">prática, eixos e equipamentos</span></summary>
     <div class="controls">
-      <div class="wide"><span class="date" id="hoje"></span><span class="progress" id="prog"></span></div>
       <label>Prática
         <select id="dur">
           <option value="curta">Curta (6 cartas)</option>
@@ -386,14 +399,13 @@ dialog.resp{--c:var(--s-ar)}
         <p class="small" id="eqcount" style="margin:8px 0 0"></p>
       </details>
     </div>
+    </details>
     <div class="retomar" id="retomar" role="status" hidden></div>
-    <div class="eixos" id="eixos"></div>
     <div class="start-row"><button class="btn primary" id="comecar" hidden>▶ Começar a prática</button><span class="small" id="estimativa"></span></div>
     <div class="table">
       <div class="deck" id="deck"></div>
       <div class="spread" id="spread"></div>
     </div>
-    <p class="small" style="margin-top:16px">A tiragem é a mesma durante todo o dia: a semente é a data mais os eixos escolhidos. Em “Sortear”, o próprio baralho escolhe o tema ou o foco do dia. As cartas que combinam com os eixos têm mais chance de sair, mas não são as únicas. Toque numa carta para ler as instruções, anotar e marcá-la como feita, ou use “Começar a prática” para seguir uma carta por vez.</p>
   </section>
 
 
@@ -476,7 +488,7 @@ dialog.resp{--c:var(--s-ar)}
     <p>Toda tiragem percorre o mesmo arco. O <b>Princípio</b> dá a atitude do dia, que acompanha todas as outras cartas. O <b>Ar</b> abre a prática pela respiração e o <b>Despertar</b> aquece as articulações e a coluna. O <b>Caminho</b> desloca o corpo pelo espaço: andar, correr, saltar, rastejar, subir e carregar. Vêm depois os <b>Bichos</b>, que imitam o ritmo, o peso e o olhar de um animal, e a <b>Postura</b>, que pede firmeza e conforto na forma. O <b>Chão</b> treina as passagens de deitar, rolar e levantar, a <b>Força</b> trabalha com o peso do corpo e o <b>Equilíbrio</b> pede calma sobre pouca base. O <b>Repouso</b> fecha a aula e integra o que foi feito.</p>
     <div class="legend" id="legend"></div>
     <h3>Os três eixos</h3>
-    <p>O <b>eixo temático</b> define a qualidade que a prática cultiva: força, flexibilidade, fluidez, equilíbrio, calma ou energia. O <b>eixo de foco</b> define a região do corpo que recebe mais atenção: coluna, quadril, ombros e braços, centro, pernas e pés, ou o corpo inteiro. O <b>eixo de nível</b> define o alvo de dificuldade: as cartas desse nível ganham peso, as mais fáceis completam a aula e as mais difíceis ficam de fora. No nível desafiador, a aula traz em geral até duas cartas desafiadoras. Cada carta tem um ou dois temas e um ou dois focos, e as que combinam com os eixos do dia têm mais chance de sair. Tema e foco podem ser escolhidos, deixados livres ou sorteados pelo próprio baralho.</p>
+    <p>O <b>eixo temático</b> define a qualidade que a prática cultiva: força, flexibilidade, fluidez, equilíbrio, calma ou energia. O <b>eixo de foco</b> define a região do corpo que recebe mais atenção: coluna, quadril, ombros e braços, centro, pernas e pés, ou o corpo inteiro. O <b>eixo de nível</b> define o alvo de dificuldade: as cartas desse nível ganham peso, as mais fáceis completam a aula e as mais difíceis ficam de fora. No nível desafiador, a aula traz em geral até duas cartas desafiadoras. Cada carta tem um ou dois temas e um ou dois focos, e as que combinam com os eixos do dia têm mais chance de sair. Tema e foco podem ser escolhidos, deixados livres ou sorteados pelo próprio baralho. Para mudá-los, toque em “Ajustar a tiragem”, logo abaixo da data. A tiragem é a mesma durante todo o dia: ela nasce da data e dos eixos escolhidos, e “Embaralhar de novo” tira outra. Toque numa carta para ler as instruções, anotar e marcá-la como feita, ou use “Começar a prática” para seguir uma carta por vez.</p>
     <h3>Durante a prática</h3>
     <p>Depois da tiragem, “Começar a prática” abre o modo aula: uma carta por vez, em letra grande, com cronômetro, temporizadores de 30 segundos, 1 minuto ou da dose da carta, e um aviso sonoro ao fim. A tela fica acesa enquanto o modo aula estiver aberto, nos navegadores que permitem. A duração mostrada é uma estimativa feita a partir das doses de cada carta, e o seu ritmo decide o resto. As figuras das cartas são esquemáticas: mostram o momento principal de cada movimento, visto de lado ou de frente. O membro mais claro é o do lado de lá do corpo. Para os detalhes, valem os passos escritos.</p>
     <h3>Desafios e conquistas</h3>
@@ -1195,7 +1207,9 @@ function makeCard(c,flipped){
 /* ---------- eixos do dia ---------- */
 function mostrarEixos(){
   const E=eixos();
+  const pr=$("#dur").selectedOptions[0];
   $("#eixos").innerHTML=`<span class="lbl">Eixos do dia</span>
+    <span class="eixo"><small>Prática</small><b>${pr?pr.text.split(" (")[0].toLowerCase():""}</b></span>
     <span class="eixo"><small>Tema</small><b>${E.tema?TEMAS[E.tema]:"livre"}</b>${E.temaSort?"<i>✦ sorteado</i>":""}</span>
     <span class="eixo"><small>Foco</small><b>${E.foco?FOCOS[E.foco]:"livre"}</b>${E.focoSort?"<i>✦ sorteado</i>":""}</span>
     <span class="eixo"><small>Nível</small><b>${NIVEL[niv]}</b></span>
@@ -2239,6 +2253,10 @@ $("#instalar").onclick=async()=>{
 };
 if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol)) navigator.serviceWorker.register("sw.js").catch(()=>{});
 if(matchMedia("(display-mode: standalone)").matches||navigator.standalone) pedirPersistencia();
+
+/* ---------- ajustar a tiragem: aberto em telas largas, fechado no celular ---------- */
+if(matchMedia("(min-width:760px)").matches) $("#ajustar").open=true;
+$("#eixos").addEventListener("click",()=>{ const d=$("#ajustar"); d.open=true; d.scrollIntoView({block:"nearest",behavior:"smooth"}); });
 
 /* ---------- configurações e Como usar ---------- */
 $("#abrir-config").onclick=()=>{ $("#cfg-instalar").hidden=!pedidoInstalar; $("#config").showModal(); };
