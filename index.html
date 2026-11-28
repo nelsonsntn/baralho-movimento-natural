@@ -2199,6 +2199,17 @@ $("#instalar").onclick=async()=>{
 if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol)) navigator.serviceWorker.register("sw.js").catch(()=>{});
 if(matchMedia("(display-mode: standalone)").matches||navigator.standalone) pedirPersistencia();
 
+/* ---------- gesto de voltar do celular: faz o mesmo que os botões de voltar/fechar ---------- */
+function guardaVoltar(){ if(!(history.state&&history.state.mnGuarda)) history.pushState({mnGuarda:1},""); }
+window.addEventListener("popstate",()=>{
+  const d=[...document.querySelectorAll("dialog[open]")].pop();
+  if(d) d.close();
+  else { const aba=document.querySelector('.tabs [aria-selected="true"]'); if(aba&&aba.dataset.tab!=="dia") document.querySelector('.tabs [data-tab="dia"]').click(); }
+  guardaVoltar();
+});
+guardaVoltar();
+document.addEventListener("pointerdown",guardaVoltar,{capture:true,once:true});
+
 inicio();
 </script>
 </body>
