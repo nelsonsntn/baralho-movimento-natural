@@ -45,7 +45,7 @@ header p{margin:4px 0 0;color:var(--muted)}
 .tabs .tab-resp{color:var(--s-ar);background:color-mix(in srgb,var(--s-ar) 14%,transparent);display:inline-flex;align-items:center;gap:6px}
 .tabs .tab-resp:hover{background:color-mix(in srgb,var(--s-ar) 24%,transparent)}
 .tabs .tab-resp i{width:10px;height:10px;border-radius:50%;background:var(--s-ar);animation:respira 10s ease-in-out infinite}
-@media (max-width:560px){.tabs{display:grid;grid-template-columns:1fr 1fr;border-radius:18px;width:100%}.tabs button{padding:8px 10px;justify-content:center}.tabs .lg{display:none}}
+@media (max-width:560px){.tabs{display:grid;grid-template-columns:1fr 1fr;border-radius:18px;width:100%}.tabs button{padding:8px 10px;justify-content:center}.tabs .lg{display:none}.tabs [data-tab="desafios"]{grid-column:1/-1}}
 .controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px 14px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:16px}
 .controls label,.field{font-size:13px;color:var(--muted);display:flex;flex-direction:column;gap:4px;font-weight:600;letter-spacing:.02em}
 .controls .wide{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
@@ -152,8 +152,11 @@ details.equip summary b{color:var(--ink)}
 .equip-body{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:flex-start;margin-top:10px}
 .chip.eqc[aria-pressed="true"]{background:var(--back1);border-color:var(--back1);color:#fff}
 .front .eqline{font-size:11px;text-align:center;color:var(--muted);font-style:italic}
-.hist{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-top:24px}
-.hist h2{font-size:20px;margin:0 0 10px}
+dialog.cfg-percurso{max-width:640px}
+dialog.cfg-baralho{max-width:1000px}
+dialog.cfg-baralho .m-body{max-height:72vh}
+dialog.cfg-baralho .subfilters{grid-template-columns:repeat(auto-fit,minmax(135px,1fr))}
+dialog.cfg-baralho .grid{grid-template-columns:repeat(auto-fill,minmax(128px,1fr))}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:14px}
 .stat{border:1px solid var(--line);border-radius:10px;padding:8px 12px}
 .stat b{display:block;font-family:Fraunces,Georgia,serif;font-size:26px;line-height:1.15;font-weight:600}
@@ -342,7 +345,6 @@ dialog.resp{--c:var(--s-ar)}
     <div class="tabs" role="tablist">
       <button role="tab" aria-selected="true" data-tab="dia">Tiragem do dia</button>
       <button class="tab-resp" id="tab-resp" aria-haspopup="dialog"><i aria-hidden="true"></i>Respiração</button>
-      <button role="tab" aria-selected="false" data-tab="baralho">Baralho<span class="lg"> completo</span></button>
       <button role="tab" aria-selected="false" data-tab="desafios">Desafios</button>
     </div>
   </header>
@@ -392,36 +394,8 @@ dialog.resp{--c:var(--s-ar)}
       <div class="spread" id="spread"></div>
     </div>
     <p class="small" style="margin-top:16px">A tiragem é a mesma durante todo o dia: a semente é a data mais os eixos escolhidos. Em “Sortear”, o próprio baralho escolhe o tema ou o foco do dia. As cartas que combinam com os eixos têm mais chance de sair, mas não são as únicas. Toque numa carta para ler as instruções, anotar e marcá-la como feita, ou use “Começar a prática” para seguir uma carta por vez.</p>
-    <section class="hist">
-      <h2>Seu percurso</h2>
-      <div class="stats" id="stats"></div>
-      <div class="strip" id="strip" aria-label="Prática nos últimos 28 dias"></div>
-      <div class="hist-foot">
-        <p class="small" style="margin:0">Últimos 28 dias. Só conta o que você marca como feito: reembaralhar não apaga nem cria registro. Cartas feitas nos últimos dias têm menos chance de voltar, e as que você nunca fez têm mais chance. As de Força voltam depois de 2 a 4 dias, porque a força pede repetição.</p>
-        <div class="hist-btns">
-          <button class="btn" id="exportar" title="Baixa um arquivo .json com o histórico e as preferências">Exportar</button>
-          <button class="btn" id="importar" title="Lê um arquivo exportado antes">Importar</button>
-          <input type="file" id="arquivo" accept=".json,application/json" hidden>
-          <button class="btn" id="apagar">Apagar histórico</button>
-        </div>
-      </div>
-      <p class="small io-msg" id="ioMsg" role="status"></p>
-    </section>
   </section>
 
-  <section id="tab-baralho" hidden>
-    <div class="filters" id="filters"></div>
-    <div class="subfilters">
-      <label class="field">Origem<select id="f-esc"></select></label>
-      <label class="field">Tema<select id="f-tema"></select></label>
-      <label class="field">Foco<select id="f-foco"></select></label>
-      <label class="field">Nível<select id="f-niv"><option value="">Todos</option><option value="1">● Suave</option><option value="2">●● Intermediário</option><option value="3">●●● Desafiador</option></select></label>
-      <label class="field">Equipamento<select id="f-eq"></select></label>
-      <label class="field">Histórico<select id="f-hist"><option value="">Todas</option><option value="feitas">Já feitas</option><option value="nunca">Nunca feitas</option></select></label>
-    </div>
-    <div class="count" id="count"></div>
-    <div class="grid" id="grid"></div>
-  </section>
 
   <section id="tab-desafios" hidden>
     <div class="d-grupo">
@@ -448,7 +422,46 @@ dialog.resp{--c:var(--s-ar)}
   <div class="m-body">
     <button class="cfg-item" id="cfg-guia"><span><b>Como usar</b><small>Para que serve o baralho, o arco da aula, os eixos, a respiração, os desafios e o uso no celular</small></span><span aria-hidden="true">›</span></button>
     <button class="cfg-item" id="cfg-instalar" hidden><span><b>Instalar no aparelho</b><small>Ícone na tela inicial e uso sem internet</small></span><span aria-hidden="true">›</span></button>
-    <p class="small" style="margin:12px 2px 4px">Exportar, importar e apagar o histórico ficam no painel “Seu percurso”, na Tiragem do dia. Os equipamentos disponíveis ficam logo acima das cartas.</p>
+    <button class="cfg-item" id="cfg-percurso"><span><b>Seu percurso</b><small>Dias praticados, últimos 28 dias, exportar, importar e apagar o histórico</small></span><span aria-hidden="true">›</span></button>
+    <button class="cfg-item" id="cfg-baralho"><span><b>Baralho completo</b><small>Todas as cartas, com filtros por naipe, origem, tema, foco, nível e equipamento</small></span><span aria-hidden="true">›</span></button>
+    <p class="small" style="margin:12px 2px 4px">Os equipamentos disponíveis ficam na Tiragem do dia, logo acima das cartas.</p>
+  </div>
+  <div class="m-foot"><button class="btn" data-fechar>Fechar</button></div>
+</dialog>
+
+<dialog id="dlg-percurso" class="cfg cfg-percurso" aria-label="Seu percurso">
+  <div class="m-head"><div class="kicker">Configurações</div><h2>Seu percurso</h2></div>
+  <div class="m-body hist">
+      <div class="stats" id="stats"></div>
+      <div class="strip" id="strip" aria-label="Prática nos últimos 28 dias"></div>
+      <div class="hist-foot">
+        <p class="small" style="margin:0">Últimos 28 dias. Só conta o que você marca como feito: reembaralhar não apaga nem cria registro. Cartas feitas nos últimos dias têm menos chance de voltar, e as que você nunca fez têm mais chance. As de Força voltam depois de 2 a 4 dias, porque a força pede repetição.</p>
+        <div class="hist-btns">
+          <button class="btn" id="exportar" title="Baixa um arquivo .json com o histórico e as preferências">Exportar</button>
+          <button class="btn" id="importar" title="Lê um arquivo exportado antes">Importar</button>
+          <input type="file" id="arquivo" accept=".json,application/json" hidden>
+          <button class="btn" id="apagar">Apagar histórico</button>
+        </div>
+      </div>
+      <p class="small io-msg" id="ioMsg" role="status"></p>
+  </div>
+  <div class="m-foot"><button class="btn" data-fechar>Fechar</button></div>
+</dialog>
+
+<dialog id="dlg-baralho" class="cfg cfg-baralho" aria-label="Baralho completo">
+  <div class="m-head"><div class="kicker">Configurações</div><h2>Baralho completo</h2></div>
+  <div class="m-body">
+    <div class="filters" id="filters"></div>
+    <div class="subfilters">
+      <label class="field">Origem<select id="f-esc"></select></label>
+      <label class="field">Tema<select id="f-tema"></select></label>
+      <label class="field">Foco<select id="f-foco"></select></label>
+      <label class="field">Nível<select id="f-niv"><option value="">Todos</option><option value="1">● Suave</option><option value="2">●● Intermediário</option><option value="3">●●● Desafiador</option></select></label>
+      <label class="field">Equipamento<select id="f-eq"></select></label>
+      <label class="field">Histórico<select id="f-hist"><option value="">Todas</option><option value="feitas">Já feitas</option><option value="nunca">Nunca feitas</option></select></label>
+    </div>
+    <div class="count" id="count"></div>
+    <div class="grid" id="grid"></div>
   </div>
   <div class="m-foot"><button class="btn" data-fechar>Fechar</button></div>
 </dialog>
@@ -471,9 +484,9 @@ dialog.resp{--c:var(--s-ar)}
     <h3>Treino de respiração</h3>
     <p>O menu “Respiração”, ao lado da Tiragem do dia, abre sessões guiadas: um círculo cresce na inspiração, para nas retenções e diminui na expiração, com som e vibração a cada troca de fase. Movimentos simples, como o gato, as asas e as torções, entram onde ajudam a abrir as costelas e a coluna. São cinco níveis: fundamentos; ritmo e proporções; retenções (kumbhaka); tolerância ao CO2 (respiração reduzida, tabelas e caminhadas sem ar); e práticas intensas (respiração cíclica com retenção, bhastrika e tabelas de O2). Cada nível se abre com oito sessões do anterior e, a partir do terceiro, com o teste BOLT; quem já tem experiência pode liberar todos. As retenções medidas ficam registradas, sem metas a bater. Nas práticas dos níveis 4 e 5: sempre sentado ou deitado, nunca na água ou dirigindo, e não com gestação, epilepsia, doença cardiovascular, hipertensão não controlada, transtorno de pânico, glaucoma ou descolamento de retina.</p>
     <h3>No celular</h3>
-    <p>O baralho pode ser instalado como um aplicativo: abre em tela cheia, ganha um ícone na tela inicial e funciona sem internet depois da primeira abertura. No Android, com o Chrome, use o botão “Instalar no aparelho” quando ele aparecer, ou o menu ⋮ e depois “Instalar app” (ou “Adicionar à tela inicial”). No iPhone, abra no Safari, toque em Compartilhar e depois em “Adicionar à Tela de Início”. Ao fechar e reabrir, o baralho volta ao ponto em que você parou naquele dia. A barra de jornada, no topo, soma um dia a cada dia em que você marca ao menos uma carta como feita, rumo a metas de 7, 14, 21, 30, 45, 66 e 100 dias. Ela segue a regra “nunca falhe duas vezes”: faltar um dia não a interrompe, mas dois dias seguidos sem prática a recomeçam. O histórico fica guardado no próprio aparelho; para fazer uma cópia ou levá-lo a outro aparelho, use Exportar e Importar.</p>
+    <p>O baralho pode ser instalado como um aplicativo: abre em tela cheia, ganha um ícone na tela inicial e funciona sem internet depois da primeira abertura. No Android, com o Chrome, use o botão “Instalar no aparelho” quando ele aparecer, ou o menu ⋮ e depois “Instalar app” (ou “Adicionar à tela inicial”). No iPhone, abra no Safari, toque em Compartilhar e depois em “Adicionar à Tela de Início”. Ao fechar e reabrir, o baralho volta ao ponto em que você parou naquele dia. A barra de jornada, no topo, soma um dia a cada dia em que você marca ao menos uma carta como feita, rumo a metas de 7, 14, 21, 30, 45, 66 e 100 dias. Ela segue a regra “nunca falhe duas vezes”: faltar um dia não a interrompe, mas dois dias seguidos sem prática a recomeçam. O histórico fica guardado no próprio aparelho; para fazer uma cópia ou levá-lo a outro aparelho, use Exportar e Importar em ⚙ Configurações → Seu percurso.</p>
     <h3>Equipamento, equilíbrio e memória</h3>
-    <p>A prática pede só o corpo, mas algumas cartas aproveitam o que estiver à mão: parede, banco, mesa, porta, degrau, peso para carregar, um espaço livre para correr e saltar, barra, paralelas, argolas, corda ou elástico. O baralho sorteia apenas o que você marcou como disponível. Dentro da aula, três regras cuidam do corpo. Antes de uma carta exigente, o Despertar traz o preparo correspondente: punhos antes de apoios nas mãos, coluna antes de extensões fortes e rolamentos, tornozelos e joelhos antes de saltos, ombros antes de barras e argolas. A força alterna empurrar e puxar, e uma extensão forte da coluna tende a ser seguida de uma contrapostura no repouso. O baralho também guarda o que você marca como feito: as cartas recentes ficam mais raras por alguns dias e as que você ainda não fez aparecem com mais frequência. A Força é a exceção: suas cartas voltam depois de dois a quatro dias, porque é a repetição que faz progredir. Cada carta tem um campo de anotação para registrar repetições, degrau ou sensações, e as últimas anotações aparecem na próxima vez. O histórico fica neste navegador. Para levá-lo a outro aparelho ou guardar uma cópia, use Exportar e Importar no painel “Seu percurso”.</p>
+    <p>A prática pede só o corpo, mas algumas cartas aproveitam o que estiver à mão: parede, banco, mesa, porta, degrau, peso para carregar, um espaço livre para correr e saltar, barra, paralelas, argolas, corda ou elástico. O baralho sorteia apenas o que você marcou como disponível. Dentro da aula, três regras cuidam do corpo. Antes de uma carta exigente, o Despertar traz o preparo correspondente: punhos antes de apoios nas mãos, coluna antes de extensões fortes e rolamentos, tornozelos e joelhos antes de saltos, ombros antes de barras e argolas. A força alterna empurrar e puxar, e uma extensão forte da coluna tende a ser seguida de uma contrapostura no repouso. O baralho também guarda o que você marca como feito: as cartas recentes ficam mais raras por alguns dias e as que você ainda não fez aparecem com mais frequência. A Força é a exceção: suas cartas voltam depois de dois a quatro dias, porque é a repetição que faz progredir. Cada carta tem um campo de anotação para registrar repetições, degrau ou sensações, e as últimas anotações aparecem na próxima vez. O histórico fica neste navegador. Para levá-lo a outro aparelho ou guardar uma cópia, use Exportar e Importar em ⚙ Configurações → Seu percurso.</p>
     <p class="small">O repertório conversa com tradições que também cultivam o movimento natural: a bioginástica de Orlando Cani, a ginástica natural de Álvaro Romano, a ioga, a calistenia, o método natural de Georges Hébert e o MovNat de Erwan Le Corre, e a cultura de movimento de Ido Portal. As pequenas etiquetas nas cartas (<span class="tag" style="color:var(--o-bg)">BG</span> <span class="tag" style="color:var(--o-gn)">GN</span> <span class="tag" style="color:var(--o-io)">IO</span> <span class="tag" style="color:var(--o-ca)">CA</span> <span class="tag" style="color:var(--o-mn)">MN</span> <span class="tag" style="color:var(--o-ip)">IP</span>) indicam esses parentescos. Cartas sem etiqueta são criações do próprio baralho.</p>
     <p class="small">Atenção: esta é uma prática livre e não substitui orientação profissional. Respeite dores e limites, pule o que não couber no seu corpo hoje e procure um médico ou professor se tiver lesões, hipertensão, gestação, labirintite ou problemas de coluna.</p>
   </div>
@@ -1594,8 +1607,7 @@ $("#redo").onclick=()=>{reroll++;store.set("mn-reroll-"+hojeISO,reroll);distribu
 let fNaipe="todos";
 document.querySelectorAll('.tabs [role="tab"]').forEach(b=>b.onclick=()=>{
   document.querySelectorAll('.tabs [role="tab"]').forEach(x=>x.setAttribute("aria-selected",x===b));
-  for(const t of ["dia","baralho","desafios"]) $("#tab-"+t).hidden=b.dataset.tab!==t;
-  if(b.dataset.tab==="baralho")filtrar();
+  for(const t of ["dia","desafios"]) $("#tab-"+t).hidden=b.dataset.tab!==t;
   if(b.dataset.tab==="desafios")renderPainelDesafios();
   salvarSessao();
 });
@@ -1629,7 +1641,7 @@ function salvarSessao(){
   store.set("mn-sessao",{
     dia:hojeISO, salvoEm:Date.now(), cartas:cartasDia.map(c=>c.k),
     aula:$("#aula").open, ai, tm:{acum:Math.round(decorrido()),alvo:tm.alvo},
-    aba:["dia","baralho","desafios"].find(t=>!$("#tab-"+t).hidden)||"dia",
+    aba:$("#dlg-baralho").open?"baralho":["dia","desafios"].find(t=>!$("#tab-"+t).hidden)||"dia",
     filtros:{naipe:fNaipe,esc:$("#f-esc").value,tema:$("#f-tema").value,foco:$("#f-foco").value,niv:$("#f-niv").value,eq:$("#f-eq").value,hist:$("#f-hist").value},
     scroll:Math.round(scrollY), ficha:$("#modal").open&&atual?atual.k:null
   });
@@ -1657,7 +1669,7 @@ async function inicio(){
     const f=sess.filtros||{};
     fNaipe=f.naipe||"todos";
     for(const [id,v] of [["#f-esc",f.esc],["#f-tema",f.tema],["#f-foco",f.foco],["#f-niv",f.niv],["#f-eq",f.eq],["#f-hist",f.hist]]) if(v!=null) $(id).value=v;
-    document.querySelector('.tabs [data-tab="baralho"]').click();
+    abrirBaralho();
   } else if(sess&&sess.aba==="desafios") document.querySelector('.tabs [data-tab="desafios"]').click();
   await distribuir(!!(sess&&sess.aula));
   restaurando=false;
@@ -2231,6 +2243,10 @@ if(matchMedia("(display-mode: standalone)").matches||navigator.standalone) pedir
 /* ---------- configurações e Como usar ---------- */
 $("#abrir-config").onclick=()=>{ $("#cfg-instalar").hidden=!pedidoInstalar; $("#config").showModal(); };
 $("#cfg-guia").onclick=()=>{ $("#guia").showModal(); $("#guia .m-body").scrollTop=0; };
+function abrirBaralho(){ if(!$("#config").open) $("#config").showModal(); filtrar(); $("#dlg-baralho").showModal(); }
+$("#cfg-percurso").onclick=()=>{ renderHist(); $("#dlg-percurso").showModal(); $("#dlg-percurso .m-body").scrollTop=0; };
+$("#cfg-baralho").onclick=abrirBaralho;
+$("#dlg-baralho").addEventListener("close",salvarSessao);
 $("#cfg-instalar").onclick=()=>{ $("#config").close(); $("#instalar").click(); };
 document.querySelectorAll("dialog.cfg [data-fechar]").forEach(b=>b.onclick=()=>b.closest("dialog").close());
 document.querySelectorAll("dialog.cfg").forEach(d=>d.addEventListener("click",e=>{ if(e.target===d) d.close(); }));
