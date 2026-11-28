@@ -377,7 +377,7 @@ dialog.resp{--c:var(--s-ar)}
     </div>
     <div class="retomar" id="retomar" role="status" hidden></div>
     <div class="eixos" id="eixos"></div>
-    <div class="start-row"><button class="btn primary" id="comecar" hidden>▶ Começar a prática</button><button class="btn" id="abrir-resp">≋ Treino de respiração</button><span class="small" id="estimativa"></span></div>
+    <div class="start-row"><button class="btn primary" id="comecar" hidden>▶ Começar a prática</button><span class="small" id="estimativa"></span></div>
     <div class="table">
       <div class="deck" id="deck"></div>
       <div class="spread" id="spread"></div>
@@ -1948,7 +1948,6 @@ function testeBolt(){
 }
 $("#r-sair").onclick=()=>$("#resp").close();
 $("#resp").addEventListener("close",()=>{ if(R){R.fim=true;cancelAnimationFrame(rafR);R=null} try{wake&&wake.release()}catch{}; wake=null; });
-$("#abrir-resp").onclick=abrirResp;
 $("#tab-resp").onclick=abrirResp;
 
 /* ---------- desafios, testes e conquistas ----------
