@@ -1,7 +1,7 @@
 # Baralho do Movimento Natural — aplicativo
 
-**Endereço:** https://nelsonsntn.github.io/baralho-movimento-natural/
-**Repositório:** https://github.com/nelsonsntn/baralho-movimento-natural
+**Endereço:** https://nelsonsntn.github.io/clareira/
+**Repositório:** https://github.com/nelsonsntn/clareira
 
 Os dados de cada pessoa (histórico, anotações, preferências) ficam só no aparelho dela. O GitHub guarda apenas os arquivos do aplicativo.
 
