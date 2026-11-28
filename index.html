@@ -464,7 +464,8 @@ dialog.resp{--c:var(--s-ar)}
     <div class="voz-campos">
       <label class="t-chk" style="display:flex"><input type="checkbox" id="v-aula"> Ler as cartas no modo aula</label>
       <label class="t-chk" style="display:flex"><input type="checkbox" id="v-resp"> Voz guia no treino de respiração</label>
-      <label class="t-chk" style="display:flex"><input type="checkbox" id="v-var"> Ler também a variação e a nota com criança</label>
+      <label>O que ler de cada carta <select id="v-modo"><option value="tudo">A carta inteira: título, dose, passos e notas</option><option value="titulo">Só o título</option></select></label>
+      <label class="t-chk" style="display:flex" id="v-var-lbl"><input type="checkbox" id="v-var"> Ler também a variação e a nota com criança</label>
       <label>Voz <select id="v-voz"></select></label>
       <label>Velocidade <span class="small" id="v-vel-txt"></span><input type="range" id="v-vel" min="0.7" max="1.3" step="0.05"></label>
       <p class="small voz-aviso" id="v-aviso" hidden></p>
@@ -541,7 +542,7 @@ dialog.resp{--c:var(--s-ar)}
     <h3>Durante a prática</h3>
     <p>Depois da tiragem, “Começar a prática” abre o modo aula: uma carta por vez, em letra grande, com cronômetro, temporizadores de 30 segundos, 1 minuto ou da dose da carta, e um aviso sonoro ao fim. A tela fica acesa enquanto o modo aula estiver aberto, nos navegadores que permitem. A duração mostrada é uma estimativa feita a partir das doses de cada carta, e o seu ritmo decide o resto. As figuras das cartas são esquemáticas: mostram o momento principal de cada movimento, visto de lado ou de frente. O membro mais claro é o do lado de lá do corpo. Para os detalhes, valem os passos escritos.</p>
     <h3>Voz</h3>
-    <p>O botão 🔊 no alto do modo aula lê a carta em voz alta: título, dose, passos, respiração e cuidados, e avisa quando o temporizador termina. No treino de respiração, a voz anuncia o nome de cada bloco e as fases: inspire, segure, expire. Em ⚙ Configurações → Voz dá para escolher a voz do aparelho, a velocidade e se a variação também é lida.</p>
+    <p>O botão 🔊 no alto do modo aula lê a carta em voz alta: título, dose, passos, respiração e cuidados (ou só o título, se preferir), e avisa quando o temporizador termina. No treino de respiração, a voz anuncia o nome de cada bloco e as fases: inspire, segure, expire. Em ⚙ Configurações → Voz dá para escolher a voz do aparelho, a velocidade, se cada carta é lida inteira ou só pelo título e se a variação também é lida.</p>
     <h3>A dois</h3>
     <p>Em “Ajustar a tiragem”, o campo <b>Com quem</b> muda a prática para dois: com um adulto ou com uma criança. A tiragem troca um encaixe solo por uma carta do naipe <b>Encontro</b> (duas na prática longa), feito de práticas que só existem juntos: contrapeso, carregar, empurrar, massagem e brincadeira. Nas outras cartas, quando houver, aparece como fazê-las a dois, e as que têm versão a dois saem com mais frequência. Com criança, o Cavalinho e o Aviãozinho ficam um nível mais suaves, e várias cartas trazem um jeito próprio de brincar. O percurso conta os dias de prática a dois.</p>
     <ul class="cuidados-dois">
@@ -1707,7 +1708,7 @@ function bip(){
   try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch{}
 }
 /* ---------- voz (síntese de fala do aparelho) ---------- */
-const VZ=Object.assign({aula:false,resp:false,var:false,vel:1,voz:""},store.get("mn-voz",{}));
+const VZ=Object.assign({aula:false,resp:false,var:false,modo:"tudo",vel:1,voz:""},store.get("mn-voz",{}));
 const temFala="speechSynthesis" in window&&"SpeechSynthesisUtterance" in window;
 const salvarVoz=()=>store.set("mn-voz",VZ);
 function vozesPt(){ if(!temFala) return []; return speechSynthesis.getVoices().filter(v=>/^pt/i.test(v.lang)).sort((a,b)=>(b.lang==="pt-BR")-(a.lang==="pt-BR")||(b.localService-a.localService)); }
@@ -1732,6 +1733,7 @@ function falar(partes,{interromper=true}={}){
 }
 function calar(){ if(temFala) speechSynthesis.cancel(); }
 function lerCarta(c,i,n){
+  if(VZ.modo==="titulo"){ falar(c.t+"."); return; }
   const pts=[`Carta ${i+1} de ${n}. ${S[c.n].nome}.`, c.t+".", c.d&&c.n!=="principio"?`Dose: ${c.d}.`:""];
   if(c.eq) pts.push("Equipamento: "+eqTexto(c,"nome")+".");
   c.p.forEach(x=>pts.push(x));
@@ -2494,7 +2496,7 @@ function abrirBaralho(){ if(!$("#config").open) $("#config").showModal(); filtra
 $("#cfg-percurso").onclick=()=>{ renderHist(); $("#dlg-percurso").showModal(); $("#dlg-percurso .m-body").scrollTop=0; };
 $("#cfg-baralho").onclick=abrirBaralho;
 function pintarCfgVoz(){
-  $("#v-aula").checked=VZ.aula; $("#v-resp").checked=VZ.resp; $("#v-var").checked=VZ.var;
+  $("#v-aula").checked=VZ.aula; $("#v-resp").checked=VZ.resp; $("#v-var").checked=VZ.var; $("#v-modo").value=VZ.modo; $("#v-var-lbl").style.display=VZ.modo==="titulo"?"none":"flex";
   $("#v-vel").value=VZ.vel; $("#v-vel-txt").textContent=VZ.vel==1?"(normal)":`(${VZ.vel<1?"mais lenta":"mais rápida"}, ${Math.round(VZ.vel*100)}%)`;
   const l=vozesPt(), esc=vozEscolhida();
   $("#v-voz").innerHTML=l.length?l.map(v=>`<option value="${v.voiceURI.replace(/"/g,"&quot;")}"${esc&&v.voiceURI===esc.voiceURI?" selected":""}>${v.name} (${v.lang})${v.localService?"":" · on-line"}</option>`).join(""):`<option value="">Voz padrão do aparelho</option>`;
@@ -2507,6 +2509,7 @@ if(temFala) speechSynthesis.addEventListener("voiceschanged",()=>{ if($("#dlg-vo
 $("#cfg-voz").onclick=()=>{ pintarCfgVoz(); $("#dlg-voz").showModal(); };
 $("#v-aula").onchange=e=>{VZ.aula=e.target.checked;salvarVoz();pintarBotoesVoz()};
 $("#v-resp").onchange=e=>{VZ.resp=e.target.checked;salvarVoz();pintarBotoesVoz()};
+$("#v-modo").onchange=e=>{VZ.modo=e.target.value;salvarVoz();pintarCfgVoz()};
 $("#v-var").onchange=e=>{VZ.var=e.target.checked;salvarVoz()};
 $("#v-vel").oninput=e=>{VZ.vel=+e.target.value;salvarVoz();pintarCfgVoz()};
 $("#v-voz").onchange=e=>{VZ.voz=e.target.value;salvarVoz()};
