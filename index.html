@@ -130,9 +130,17 @@ dialog::backdrop{background:rgba(20,16,12,.55)}
 .count{font-size:14px;color:var(--muted);margin-bottom:10px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
 
-.about{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-top:28px;font-size:15px}
-.about h2{font-size:20px;margin:0 0 8px}
+header{position:relative}
+.h-tit{padding-right:52px}
+.cfg-btn{position:absolute;top:0;right:0;width:42px;height:42px;padding:0;font-size:22px;line-height:1;border-radius:999px;background:var(--paper)}
+dialog.cfg{--c:var(--back1)}
+dialog.cfg-guia{max-width:720px}
+dialog.cfg-guia .m-body{max-height:70vh;font-size:15px}
+.cfg-item{display:flex;width:100%;align-items:center;justify-content:space-between;gap:12px;text-align:left;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:8px;cursor:pointer}
+.cfg-item small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+.cfg-item>span:last-child{font-size:22px;color:var(--muted)}
 .about h3{font-size:16px;margin:16px 0 4px}
+.about h3:first-child{margin-top:0}
 .about p{margin:0 0 8px}
 .legend{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px 16px;margin:8px 0}
 .legend div{display:flex;gap:8px;align-items:flex-start}
@@ -325,7 +333,8 @@ dialog.resp{--c:var(--s-ar)}
 <body>
 <div class="wrap">
   <header>
-    <div>
+    <button class="btn cfg-btn" id="abrir-config" aria-haspopup="dialog" aria-label="Configurações" title="Configurações">⚙</button>
+    <div class="h-tit">
       <h1>Clareira</h1>
       <p>Uma prática diária de movimento natural, sorteada em cartas</p>
     </div>
@@ -430,8 +439,24 @@ dialog.resp{--c:var(--s-ar)}
     </div>
   </section>
 
-  <section class="about">
-    <h2>Sobre o baralho</h2>
+</div>
+
+<div class="toast" id="toast" role="status" hidden></div>
+
+<dialog id="config" class="cfg" aria-label="Configurações">
+  <div class="m-head"><div class="kicker">Clareira</div><h2>Configurações</h2></div>
+  <div class="m-body">
+    <button class="cfg-item" id="cfg-guia"><span><b>Como usar</b><small>Para que serve o baralho, o arco da aula, os eixos, a respiração, os desafios e o uso no celular</small></span><span aria-hidden="true">›</span></button>
+    <button class="cfg-item" id="cfg-instalar" hidden><span><b>Instalar no aparelho</b><small>Ícone na tela inicial e uso sem internet</small></span><span aria-hidden="true">›</span></button>
+    <p class="small" style="margin:12px 2px 4px">Exportar, importar e apagar o histórico ficam no painel “Seu percurso”, na Tiragem do dia. Os equipamentos disponíveis ficam logo acima das cartas.</p>
+  </div>
+  <div class="m-foot"><button class="btn" data-fechar>Fechar</button></div>
+</dialog>
+
+<dialog id="guia" class="cfg cfg-guia" aria-label="Como usar">
+  <div class="m-head"><div class="kicker">Configurações</div><h2>Como usar</h2></div>
+  <div class="m-body about">
+    <h3>Para que serve</h3>
     <p>A Clareira é uma prática diária de movimento natural com o próprio corpo, organizada num baralho de cartas. A ideia de fundo é simples: o corpo aprende melhor quando se move por inteiro, guiado pela respiração, e quando cada dia alterna força e entrega, chão e equilíbrio, o gesto livre do bicho e a forma precisa da postura. Em vez de um treino fixo, o baralho propõe a cada dia uma aula diferente, completa e sorteada. As cartas dizem o que fazer e como fazer, nunca o quanto é preciso aguentar.</p>
     <p>Três ideias sustentam a prática. <b>A respiração conduz</b>: o movimento nasce dela, acompanha o seu ritmo e diminui quando ela se perde. <b>O movimento é contínuo</b>: o que se pratica é a passagem de uma forma a outra, não a pose isolada. <b>A força é progressão</b>: toda habilidade tem degraus, e sobe-se um de cada vez, sem abrir mão da qualidade.</p>
     <h3>O arco de uma aula</h3>
@@ -451,10 +476,9 @@ dialog.resp{--c:var(--s-ar)}
     <p>A prática pede só o corpo, mas algumas cartas aproveitam o que estiver à mão: parede, banco, mesa, porta, degrau, peso para carregar, um espaço livre para correr e saltar, barra, paralelas, argolas, corda ou elástico. O baralho sorteia apenas o que você marcou como disponível. Dentro da aula, três regras cuidam do corpo. Antes de uma carta exigente, o Despertar traz o preparo correspondente: punhos antes de apoios nas mãos, coluna antes de extensões fortes e rolamentos, tornozelos e joelhos antes de saltos, ombros antes de barras e argolas. A força alterna empurrar e puxar, e uma extensão forte da coluna tende a ser seguida de uma contrapostura no repouso. O baralho também guarda o que você marca como feito: as cartas recentes ficam mais raras por alguns dias e as que você ainda não fez aparecem com mais frequência. A Força é a exceção: suas cartas voltam depois de dois a quatro dias, porque é a repetição que faz progredir. Cada carta tem um campo de anotação para registrar repetições, degrau ou sensações, e as últimas anotações aparecem na próxima vez. O histórico fica neste navegador. Para levá-lo a outro aparelho ou guardar uma cópia, use Exportar e Importar no painel “Seu percurso”.</p>
     <p class="small">O repertório conversa com tradições que também cultivam o movimento natural: a bioginástica de Orlando Cani, a ginástica natural de Álvaro Romano, a ioga, a calistenia, o método natural de Georges Hébert e o MovNat de Erwan Le Corre, e a cultura de movimento de Ido Portal. As pequenas etiquetas nas cartas (<span class="tag" style="color:var(--o-bg)">BG</span> <span class="tag" style="color:var(--o-gn)">GN</span> <span class="tag" style="color:var(--o-io)">IO</span> <span class="tag" style="color:var(--o-ca)">CA</span> <span class="tag" style="color:var(--o-mn)">MN</span> <span class="tag" style="color:var(--o-ip)">IP</span>) indicam esses parentescos. Cartas sem etiqueta são criações do próprio baralho.</p>
     <p class="small">Atenção: esta é uma prática livre e não substitui orientação profissional. Respeite dores e limites, pule o que não couber no seu corpo hoje e procure um médico ou professor se tiver lesões, hipertensão, gestação, labirintite ou problemas de coluna.</p>
-  </section>
-</div>
-
-<div class="toast" id="toast" role="status" hidden></div>
+  </div>
+  <div class="m-foot"><button class="btn primary" data-fechar>Entendi</button></div>
+</dialog>
 
 <dialog id="modal">
   <div class="m-head"><div class="kicker" id="m-kick"></div><div class="m-fig" id="m-fig"></div><h2 id="m-title"></h2><div class="info" id="m-info"></div><div class="axes" id="m-axes"></div></div>
@@ -2203,6 +2227,13 @@ $("#instalar").onclick=async()=>{
 };
 if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol)) navigator.serviceWorker.register("sw.js").catch(()=>{});
 if(matchMedia("(display-mode: standalone)").matches||navigator.standalone) pedirPersistencia();
+
+/* ---------- configurações e Como usar ---------- */
+$("#abrir-config").onclick=()=>{ $("#cfg-instalar").hidden=!pedidoInstalar; $("#config").showModal(); };
+$("#cfg-guia").onclick=()=>{ $("#guia").showModal(); $("#guia .m-body").scrollTop=0; };
+$("#cfg-instalar").onclick=()=>{ $("#config").close(); $("#instalar").click(); };
+document.querySelectorAll("dialog.cfg [data-fechar]").forEach(b=>b.onclick=()=>b.closest("dialog").close());
+document.querySelectorAll("dialog.cfg").forEach(d=>d.addEventListener("click",e=>{ if(e.target===d) d.close(); }));
 
 /* ---------- gesto de voltar do celular: faz o mesmo que os botões de voltar/fechar ---------- */
 function guardaVoltar(){ if(!(history.state&&history.state.mnGuarda)) history.pushState({mnGuarda:1},""); }
