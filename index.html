@@ -201,6 +201,13 @@ dialog.aula[open]{display:flex}
 @media (min-width:800px){dialog.aula{height:calc(100dvh - 40px);border-radius:18px}}
 .a-top{display:flex;justify-content:space-between;align-items:center;padding:12px 18px;border-bottom:4px solid var(--c);font-size:15px;color:var(--muted)}
 .a-top b{color:var(--ink)}
+.a-topbtns{display:flex;gap:8px;align-items:center}
+.btn.voz{min-width:44px;padding-left:10px;padding-right:10px}
+.btn.voz[aria-pressed="false"]{opacity:.55}
+.voz-campos{display:grid;gap:14px;margin-top:12px}
+.voz-campos label{display:grid;gap:4px;font-size:14px}
+.voz-campos select,.voz-campos input[type=range]{width:100%}
+.voz-aviso{color:var(--muted)}
 .a-card{flex:1;overflow:auto;padding:18px 22px;font-size:18px;line-height:1.5}
 .a-card .kicker{color:var(--c);font-weight:600;font-size:13px;letter-spacing:.06em;text-transform:uppercase;display:flex;gap:8px;align-items:center}
 .a-card .kicker svg{width:18px;height:18px}
@@ -443,10 +450,27 @@ dialog.resp{--c:var(--s-ar)}
     <button class="cfg-item" id="cfg-guia"><span><b>Como usar</b><small>Para que serve o baralho, o arco da aula, os eixos, a respiração, os desafios e o uso no celular</small></span><span aria-hidden="true">›</span></button>
     <button class="cfg-item" id="cfg-instalar" hidden><span><b>Instalar no aparelho</b><small>Ícone na tela inicial e uso sem internet</small></span><span aria-hidden="true">›</span></button>
     <button class="cfg-item" id="cfg-percurso"><span><b>Seu percurso</b><small>Dias praticados, últimos 28 dias, exportar, importar e apagar o histórico</small></span><span aria-hidden="true">›</span></button>
+    <button class="cfg-item" id="cfg-voz"><span><b>Voz</b><small>Leitura das cartas na prática e voz guia na respiração: ligar, escolher a voz e a velocidade</small></span><span aria-hidden="true">›</span></button>
     <button class="cfg-item" id="cfg-baralho"><span><b>Baralho completo</b><small>Todas as cartas, com filtros por naipe, origem, tema, foco, nível e equipamento</small></span><span aria-hidden="true">›</span></button>
     <p class="small" style="margin:12px 2px 4px">Os equipamentos disponíveis ficam na Tiragem do dia, logo acima das cartas.</p>
   </div>
   <div class="m-foot"><button class="btn" data-fechar>Fechar</button></div>
+</dialog>
+
+<dialog id="dlg-voz" class="cfg" aria-label="Voz">
+  <div class="m-head"><div class="kicker">Configurações</div><h2>Voz</h2></div>
+  <div class="m-body">
+    <p class="small" style="margin-top:0">A voz lê cada carta no modo aula e anuncia as fases do treino de respiração (inspire, segure, expire), para praticar sem olhar a tela. O botão 🔊 no alto dessas telas liga e desliga na hora. Usa a voz do próprio aparelho e funciona sem internet quando o aparelho tem uma voz em português instalada.</p>
+    <div class="voz-campos">
+      <label class="t-chk" style="display:flex"><input type="checkbox" id="v-aula"> Ler as cartas no modo aula</label>
+      <label class="t-chk" style="display:flex"><input type="checkbox" id="v-resp"> Voz guia no treino de respiração</label>
+      <label class="t-chk" style="display:flex"><input type="checkbox" id="v-var"> Ler também a variação e a nota com criança</label>
+      <label>Voz <select id="v-voz"></select></label>
+      <label>Velocidade <span class="small" id="v-vel-txt"></span><input type="range" id="v-vel" min="0.7" max="1.3" step="0.05"></label>
+      <p class="small voz-aviso" id="v-aviso" hidden></p>
+    </div>
+  </div>
+  <div class="m-foot"><button class="btn" id="v-ouvir">Ouvir exemplo</button><button class="btn primary" data-fechar>Fechar</button></div>
 </dialog>
 
 <dialog id="dlg-percurso" class="cfg cfg-percurso" aria-label="Seu percurso">
@@ -516,6 +540,8 @@ dialog.resp{--c:var(--s-ar)}
     <p>O <b>eixo temático</b> define a qualidade que a prática cultiva: força, flexibilidade, fluidez, equilíbrio, calma ou energia. O <b>eixo de foco</b> define a região do corpo que recebe mais atenção: coluna, quadril, ombros e braços, centro, pernas e pés, ou o corpo inteiro. O <b>eixo de nível</b> define o alvo de dificuldade: as cartas desse nível ganham peso, as mais fáceis completam a aula e as mais difíceis ficam de fora. No nível desafiador, a aula traz em geral até duas cartas desafiadoras. Cada carta tem um ou dois temas e um ou dois focos, e as que combinam com os eixos do dia têm mais chance de sair. Tema e foco podem ser escolhidos, deixados livres ou sorteados pelo próprio baralho. Para mudá-los, toque em “Ajustar a tiragem”, logo abaixo da data. A tiragem é a mesma durante todo o dia: ela nasce da data e dos eixos escolhidos, e “Embaralhar de novo” tira outra. Toque numa carta para ler as instruções, anotar e marcá-la como feita, ou use “Começar a prática” para seguir uma carta por vez.</p>
     <h3>Durante a prática</h3>
     <p>Depois da tiragem, “Começar a prática” abre o modo aula: uma carta por vez, em letra grande, com cronômetro, temporizadores de 30 segundos, 1 minuto ou da dose da carta, e um aviso sonoro ao fim. A tela fica acesa enquanto o modo aula estiver aberto, nos navegadores que permitem. A duração mostrada é uma estimativa feita a partir das doses de cada carta, e o seu ritmo decide o resto. As figuras das cartas são esquemáticas: mostram o momento principal de cada movimento, visto de lado ou de frente. O membro mais claro é o do lado de lá do corpo. Para os detalhes, valem os passos escritos.</p>
+    <h3>Voz</h3>
+    <p>O botão 🔊 no alto do modo aula lê a carta em voz alta: título, dose, passos, respiração e cuidados, e avisa quando o temporizador termina. No treino de respiração, a voz anuncia o nome de cada bloco e as fases: inspire, segure, expire. Em ⚙ Configurações → Voz dá para escolher a voz do aparelho, a velocidade e se a variação também é lida.</p>
     <h3>A dois</h3>
     <p>Em “Ajustar a tiragem”, o campo <b>Com quem</b> muda a prática para dois: com um adulto ou com uma criança. A tiragem troca um encaixe solo por uma carta do naipe <b>Encontro</b> (duas na prática longa), feito de práticas que só existem juntos: contrapeso, carregar, empurrar, massagem e brincadeira. Nas outras cartas, quando houver, aparece como fazê-las a dois, e as que têm versão a dois saem com mais frequência. Com criança, o Cavalinho e o Aviãozinho ficam um nível mais suaves, e várias cartas trazem um jeito próprio de brincar. O percurso conta os dias de prática a dois.</p>
     <ul class="cuidados-dois">
@@ -547,13 +573,13 @@ dialog.resp{--c:var(--s-ar)}
 </dialog>
 
 <dialog id="resp" class="aula resp" aria-label="Treino de respiração">
-  <div class="a-top"><span id="r-titulo">Treino de respiração</span><button class="btn" id="r-sair">Sair</button></div>
+  <div class="a-top"><span id="r-titulo">Treino de respiração</span><span class="a-topbtns"><button class="btn voz" id="r-voz" aria-pressed="false" title="Voz guia as fases" aria-label="Voz guia">🔊</button><button class="btn" id="r-sair">Sair</button></span></div>
   <div class="a-card" id="r-corpo"></div>
   <div class="r-ctrl" id="r-ctrl"></div>
 </dialog>
 
 <dialog id="aula" class="aula" aria-label="Modo aula">
-  <div class="a-top"><span id="a-prog"></span><button class="btn" id="a-sair">Sair</button></div>
+  <div class="a-top"><span id="a-prog"></span><span class="a-topbtns"><button class="btn voz" id="a-voz" aria-pressed="false" title="Ler a carta em voz alta" aria-label="Ler em voz alta">🔊</button><button class="btn" id="a-sair">Sair</button></span></div>
   <div class="a-card" id="a-card"></div>
   <div class="a-timer">
     <div class="a-tempo" id="a-tempo">0:00</div>
@@ -1680,6 +1706,48 @@ function bip(){
   }catch{}
   try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch{}
 }
+/* ---------- voz (síntese de fala do aparelho) ---------- */
+const VZ=Object.assign({aula:false,resp:false,var:false,vel:1,voz:""},store.get("mn-voz",{}));
+const temFala="speechSynthesis" in window&&"SpeechSynthesisUtterance" in window;
+const salvarVoz=()=>store.set("mn-voz",VZ);
+function vozesPt(){ if(!temFala) return []; return speechSynthesis.getVoices().filter(v=>/^pt/i.test(v.lang)).sort((a,b)=>(b.lang==="pt-BR")-(a.lang==="pt-BR")||(b.localService-a.localService)); }
+function vozEscolhida(){ const l=vozesPt(); return l.find(v=>v.voiceURI===VZ.voz)||l[0]||null; }
+function textoFala(t){
+  return String(t).replace(/<[^>]+>/g," ").replace(/&nbsp;/g," ").replace(/&[a-z]+;/g," ")
+    .replace(/(\d)\s*×\s*/g,"$1 vezes ").replace(/×/g," vezes ")
+    .replace(/(\d)\s*s\b/g,"$1 segundos").replace(/(\d)\s*min\b/g,"$1 minutos").replace(/\b1 (segundos|minutos)/g,(m,u)=>"1 "+u.slice(0,-1))
+    .replace(/\/\s*lado/g," por lado").replace(/(\d)\s*\/\s*(\d)/g,"$1 por $2").replace(/\bCO2\b/g,"C O 2").replace(/\bO2\b/g,"O 2")
+    .replace(/[⚙✓→←🔒·•]/g,", ").replace(/[“”"]/g,"").replace(/\s*,\s*(,\s*)+/g,", ").replace(/\s+/g," ").trim();
+}
+/* fala uma lista de trechos em sequência (frases curtas evitam o corte do Chrome em falas longas) */
+function falar(partes,{interromper=true}={}){
+  if(!temFala) return;
+  if(interromper) speechSynthesis.cancel();
+  const v=vozEscolhida();
+  [].concat(partes).filter(Boolean).forEach(p=>{
+    textoFala(p).split(/(?<=[.!?])\s+/).filter(x=>x.replace(/[\s,.]/g,"")).forEach(fr=>{
+      const u=new SpeechSynthesisUtterance(fr); u.lang=v?v.lang:"pt-BR"; if(v) u.voice=v; u.rate=VZ.vel; speechSynthesis.speak(u);
+    });
+  });
+}
+function calar(){ if(temFala) speechSynthesis.cancel(); }
+function lerCarta(c,i,n){
+  const pts=[`Carta ${i+1} de ${n}. ${S[c.n].nome}.`, c.t+".", c.d&&c.n!=="principio"?`Dose: ${c.d}.`:""];
+  if(c.eq) pts.push("Equipamento: "+eqTexto(c,"nome")+".");
+  c.p.forEach(x=>pts.push(x));
+  if(c.du&&aDois()) pts.push("A dois: "+c.du);
+  if(c.r) pts.push("Respiração: "+c.r);
+  if(c.c) pts.push("Cuidado: "+c.c);
+  if(VZ.var&&c.v) pts.push("Variação: "+c.v);
+  if(VZ.var&&c.cr&&comQuem!=="adulto") pts.push("Com criança: "+c.cr);
+  falar(pts);
+}
+function pintarBotoesVoz(){
+  const a=$("#a-voz"), r=$("#r-voz");
+  if(!temFala){ a.hidden=r.hidden=true; return; }
+  a.setAttribute("aria-pressed",VZ.aula); r.setAttribute("aria-pressed",VZ.resp);
+  a.textContent=VZ.aula?"🔊":"🔇"; r.textContent=VZ.resp?"🔊":"🔇";
+}
 const fmt = s=>{s=Math.max(0,Math.round(s));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")};
 function decorrido(){return tm.acum+(tm.rodando?(Date.now()-tm.ini)/1000:0)}
 function pintarTempo(){
@@ -1687,7 +1755,7 @@ function pintarTempo(){
   if(tm.alvo!=null){
     const r=tm.alvo-e;
     $("#a-tempo").textContent=fmt(r);
-    if(r<=0&&tm.rodando){pausar();tm.acum=tm.alvo;$("#a-play").textContent="Iniciar";$("#a-tempo").textContent="0:00";bip();}
+    if(r<=0&&tm.rodando){pausar();tm.acum=tm.alvo;$("#a-play").textContent="Iniciar";$("#a-tempo").textContent="0:00";bip();if(VZ.aula)setTimeout(()=>falar("Tempo."),700);}
   } else $("#a-tempo").textContent=fmt(e);
   $("#a-tempo").classList.toggle("regressivo",tm.alvo!=null);
 }
@@ -1710,6 +1778,7 @@ function pintarAula(){
     $("#a-fechar").onclick=()=>$("#aula").close();
     $(".a-timer").hidden=true;$(".a-nav").hidden=true;
     pausar();
+    if(VZ.aula) falar(`Prática encerrada. ${f} de ${n} cartas feitas hoje.`);
     return;
   }
   $(".a-timer").hidden=false;$(".a-nav").hidden=false;
@@ -1726,6 +1795,7 @@ function pintarAula(){
   zerar(null);
   $("#a-card").scrollTop=0;
   salvarSessao();
+  if(VZ.aula) lerCarta(c,ai,n); else calar();
 }
 $("#comecar").onclick=()=>{
   if(!cartasDia.length) return;
@@ -1733,7 +1803,9 @@ $("#comecar").onclick=()=>{
   $("#aula").showModal(); manterAcesa(); pintarAula();
 };
 $("#a-sair").onclick=()=>$("#aula").close();
-$("#aula").addEventListener("close",()=>{pausar();try{wake&&wake.release()}catch{};wake=null;salvarSessao()});
+$("#a-voz").onclick=()=>{ VZ.aula=!VZ.aula; salvarVoz(); pintarBotoesVoz();
+  if(VZ.aula&&ai<cartasDia.length) lerCarta(cartasDia[ai],ai,cartasDia.length); else calar(); };
+$("#aula").addEventListener("close",()=>{pausar();calar();try{wake&&wake.release()}catch{};wake=null;salvarSessao()});
 $("#a-ant").onclick=()=>{if(ai>0){ai--;pintarAula()}};
 $("#a-pular").onclick=()=>{ai++;pintarAula()};
 $("#a-feita").onclick=()=>{marcar(cartasDia[ai],true);ai++;pintarAula()};
@@ -2057,7 +2129,7 @@ function iniciarSessao(n,id){
       <div class="r-pacer"><span class="r-bola" id="r-bola"></span><div class="r-txt"><b id="r-rot"></b><span id="r-cont"></span></div></div>
       <p class="r-desc" id="r-desc"></p></div>`;
   $("#r-ctrl").innerHTML=`<button class="btn" id="r-pausa">Pausar</button><button class="btn" id="r-pular">Pular bloco</button><button class="btn primary" id="r-resp" hidden>Respirar</button>`;
-  $("#r-pausa").onclick=()=>{ if(!R) return; R.pausado=!R.pausado; if(R.pausado){R.pausaEm=performance.now();$("#r-pausa").textContent="Continuar"} else {R.ini+=performance.now()-R.pausaEm;$("#r-pausa").textContent="Pausar"} };
+  $("#r-pausa").onclick=()=>{ if(!R) return; R.pausado=!R.pausado; if(R.pausado){calar();R.pausaEm=performance.now();$("#r-pausa").textContent="Continuar"} else {R.ini+=performance.now()-R.pausaEm;$("#r-pausa").textContent="Pausar"} };
   $("#r-pular").onclick=()=>{ if(!R) return; R.bi++; R.pi=0; entrarPasso(); };
   $("#r-resp").onclick=()=>{ if(!R) return; const p=passoAtual(); if(p&&(p.fase==="medida"||p.corta)){ const s=Math.round((performance.now()-R.ini)/1000); R.ret.push(s); R.total+=s; R.pi++; entrarPasso(); } };
   entrarPasso(); rafR=requestAnimationFrame(quadro);
@@ -2068,7 +2140,9 @@ function entrarPasso(){
   while(R.blocos[R.bi]&&R.pi>=R.blocos[R.bi].p.length){R.bi++;R.pi=0}
   if(!R.blocos[R.bi]){ fimSessao(); return; }
   const B=R.blocos[R.bi], p=B.p[R.pi];
+  let anunciou=false;
   if(R.pi===0){
+    if(VZ.resp){ falar([B.b.nome+".",B.b.desc]); anunciou=true; }
     $("#r-bloco").textContent=`${R.bi+1} de ${R.blocos.length} · ${B.b.nome}`;
     $("#r-desc").textContent=B.b.desc;
     const c=B.b.mov&&C.find(x=>x.t===B.b.mov);
@@ -2081,6 +2155,11 @@ function entrarPasso(){
   $("#r-pular").hidden=p.fase==="medida";
   R.ini=performance.now(); R.pausado=false; $("#r-pausa").textContent="Pausar";
   if(!p.rapido||/ 1 de /.test(p.rot)) tom(p.fase);
+  if(VZ.resp&&!anunciou){
+    const fala=(p.rot||"").replace(/\s*·\s*\d+ de \d+$/,"");
+    /* fases rápidas: só a primeira de cada rodada; enquanto o bloco é anunciado, as fases seguem só com som */
+    if(temFala&&fala&&(!p.rapido||/ 1 de /.test(p.rot))&&!speechSynthesis.speaking) falar(p.rapido&&p.cab?`${p.cab}. ${fala}`:fala);
+  }
   $("#r-barra").style.width=(R.bi/R.blocos.length*100).toFixed(1)+"%";
 }
 /* o avanço das fases roda num relógio próprio (continua mesmo se a animação pausar); a animação só desenha o círculo */
@@ -2109,6 +2188,7 @@ function passoTempo(){
 function fimSessao(){
   if(!R||R.fim) return;
   R.fim=true; cancelAnimationFrame(rafR);
+  if(VZ.resp) falar("Sessão concluída. Fique mais um momento respirando naturalmente.");
   const dur=Math.round(R.total);
   rsp.sessoes.push({d:hojeISO,id:R.id,nivel:R.n,dur,ret:R.ret}); salvarResp();
   if(des.ativos.respiracao) somar("respiracao",dur);
@@ -2140,6 +2220,9 @@ function testeBolt(){
   };
 }
 $("#r-sair").onclick=()=>$("#resp").close();
+$("#resp").addEventListener("close",calar);
+$("#r-voz").onclick=()=>{ VZ.resp=!VZ.resp; salvarVoz(); pintarBotoesVoz();
+  if(VZ.resp){ const p=passoAtual(); falar(p&&p.rot?p.rot.replace(/\s*·\s*\d+ de \d+$/,""):"Voz guia ligada."); } else calar(); };
 $("#resp").addEventListener("close",()=>{ if(R){R.fim=true;cancelAnimationFrame(rafR);R=null} try{wake&&wake.release()}catch{}; wake=null; });
 $("#tab-resp").onclick=abrirResp;
 
@@ -2410,6 +2493,26 @@ $("#cfg-guia").onclick=()=>{ $("#guia").showModal(); $("#guia .m-body").scrollTo
 function abrirBaralho(){ if(!$("#config").open) $("#config").showModal(); filtrar(); $("#dlg-baralho").showModal(); }
 $("#cfg-percurso").onclick=()=>{ renderHist(); $("#dlg-percurso").showModal(); $("#dlg-percurso .m-body").scrollTop=0; };
 $("#cfg-baralho").onclick=abrirBaralho;
+function pintarCfgVoz(){
+  $("#v-aula").checked=VZ.aula; $("#v-resp").checked=VZ.resp; $("#v-var").checked=VZ.var;
+  $("#v-vel").value=VZ.vel; $("#v-vel-txt").textContent=VZ.vel==1?"(normal)":`(${VZ.vel<1?"mais lenta":"mais rápida"}, ${Math.round(VZ.vel*100)}%)`;
+  const l=vozesPt(), esc=vozEscolhida();
+  $("#v-voz").innerHTML=l.length?l.map(v=>`<option value="${v.voiceURI.replace(/"/g,"&quot;")}"${esc&&v.voiceURI===esc.voiceURI?" selected":""}>${v.name} (${v.lang})${v.localService?"":" · on-line"}</option>`).join(""):`<option value="">Voz padrão do aparelho</option>`;
+  const av=$("#v-aviso");
+  av.hidden=temFala&&l.length>0;
+  av.textContent=!temFala?"Este navegador não tem síntese de fala. No celular, use o Chrome (Android) ou o Safari (iPhone).":"Nenhuma voz em português encontrada neste aparelho. No Android: Configurações → Acessibilidade → Saída de conversão de texto em voz → baixe a voz em português.";
+  pintarBotoesVoz();
+}
+if(temFala) speechSynthesis.addEventListener("voiceschanged",()=>{ if($("#dlg-voz").open) pintarCfgVoz(); });
+$("#cfg-voz").onclick=()=>{ pintarCfgVoz(); $("#dlg-voz").showModal(); };
+$("#v-aula").onchange=e=>{VZ.aula=e.target.checked;salvarVoz();pintarBotoesVoz()};
+$("#v-resp").onchange=e=>{VZ.resp=e.target.checked;salvarVoz();pintarBotoesVoz()};
+$("#v-var").onchange=e=>{VZ.var=e.target.checked;salvarVoz()};
+$("#v-vel").oninput=e=>{VZ.vel=+e.target.value;salvarVoz();pintarCfgVoz()};
+$("#v-voz").onchange=e=>{VZ.voz=e.target.value;salvarVoz()};
+$("#v-ouvir").onclick=()=>falar("Inspire pelo nariz. Segure. Solte o ar devagar. Respire 3 vezes por 30 segundos.");
+$("#dlg-voz").addEventListener("close",calar);
+pintarBotoesVoz();
 $("#dlg-baralho").addEventListener("close",salvarSessao);
 $("#cfg-instalar").onclick=()=>{ $("#config").close(); $("#instalar").click(); };
 document.querySelectorAll("dialog.cfg [data-fechar]").forEach(b=>b.onclick=()=>b.closest("dialog").close());
