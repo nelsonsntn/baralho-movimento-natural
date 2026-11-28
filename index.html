@@ -42,6 +42,10 @@ header p{margin:4px 0 0;color:var(--muted)}
 .tabs{display:flex;gap:4px;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:4px}
 .tabs button{border:0;background:none;color:var(--muted);font:inherit;font-weight:600;padding:6px 14px;border-radius:999px;cursor:pointer}
 .tabs button[aria-selected="true"]{background:var(--ink);color:var(--paper)}
+.tabs .tab-resp{color:var(--s-ar);background:color-mix(in srgb,var(--s-ar) 14%,transparent);display:inline-flex;align-items:center;gap:6px}
+.tabs .tab-resp:hover{background:color-mix(in srgb,var(--s-ar) 24%,transparent)}
+.tabs .tab-resp i{width:10px;height:10px;border-radius:50%;background:var(--s-ar);animation:respira 10s ease-in-out infinite}
+@media (max-width:560px){.tabs{display:grid;grid-template-columns:1fr 1fr;border-radius:18px;width:100%}.tabs button{padding:8px 10px;justify-content:center}.tabs .lg{display:none}}
 .controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px 14px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:16px}
 .controls label,.field{font-size:13px;color:var(--muted);display:flex;flex-direction:column;gap:4px;font-weight:600;letter-spacing:.02em}
 .controls .wide{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
@@ -328,7 +332,8 @@ dialog.resp{--c:var(--s-ar)}
     <button class="btn primary" id="instalar" hidden>⬇ Instalar no aparelho</button>
     <div class="tabs" role="tablist">
       <button role="tab" aria-selected="true" data-tab="dia">Tiragem do dia</button>
-      <button role="tab" aria-selected="false" data-tab="baralho">Baralho completo</button>
+      <button class="tab-resp" id="tab-resp" aria-haspopup="dialog"><i aria-hidden="true"></i>Respiração</button>
+      <button role="tab" aria-selected="false" data-tab="baralho">Baralho<span class="lg"> completo</span></button>
       <button role="tab" aria-selected="false" data-tab="desafios">Desafios</button>
     </div>
   </header>
@@ -439,7 +444,7 @@ dialog.resp{--c:var(--s-ar)}
     <h3>Desafios e conquistas</h3>
     <p>A aba Desafios traz desafios extras de 30 dias, que correm junto com o baralho, em três grupos. No corpo: Cócoras 30/30 (inspirado em Ido Portal), Pendurar todo dia, Uma perna só, Prancha somada e Flexões espalhadas. Na mente e na respiração: Respiração lenta, Meditação diária e Acordar sem tela. No dia a dia: Chão sem mãos, Lanches de movimento, Descalço, Caminhada ao ar livre e Viver no chão. Os de tempo têm um cronômetro que soma o tempo do dia; os de repetições, um contador. Uma vez por mês, o teste de sentar e levantar dá uma nota de 0 a 10, para acompanhar a evolução. As conquistas reconhecem o caminho: completar todas as cartas de um naipe, atingir as metas da jornada, recomeçar depois de uma pausa, concluir um desafio.</p>
     <h3>Treino de respiração</h3>
-    <p>O botão “Treino de respiração” abre sessões guiadas: um círculo cresce na inspiração, para nas retenções e diminui na expiração, com som e vibração a cada troca de fase. Movimentos simples, como o gato, as asas e as torções, entram onde ajudam a abrir as costelas e a coluna. São cinco níveis: fundamentos; ritmo e proporções; retenções (kumbhaka); tolerância ao CO2 (respiração reduzida, tabelas e caminhadas sem ar); e práticas intensas (respiração cíclica com retenção, bhastrika e tabelas de O2). Cada nível se abre com oito sessões do anterior e, a partir do terceiro, com o teste BOLT; quem já tem experiência pode liberar todos. As retenções medidas ficam registradas, sem metas a bater. Nas práticas dos níveis 4 e 5: sempre sentado ou deitado, nunca na água ou dirigindo, e não com gestação, epilepsia, doença cardiovascular, hipertensão não controlada, transtorno de pânico, glaucoma ou descolamento de retina.</p>
+    <p>O menu “Respiração”, ao lado da Tiragem do dia, abre sessões guiadas: um círculo cresce na inspiração, para nas retenções e diminui na expiração, com som e vibração a cada troca de fase. Movimentos simples, como o gato, as asas e as torções, entram onde ajudam a abrir as costelas e a coluna. São cinco níveis: fundamentos; ritmo e proporções; retenções (kumbhaka); tolerância ao CO2 (respiração reduzida, tabelas e caminhadas sem ar); e práticas intensas (respiração cíclica com retenção, bhastrika e tabelas de O2). Cada nível se abre com oito sessões do anterior e, a partir do terceiro, com o teste BOLT; quem já tem experiência pode liberar todos. As retenções medidas ficam registradas, sem metas a bater. Nas práticas dos níveis 4 e 5: sempre sentado ou deitado, nunca na água ou dirigindo, e não com gestação, epilepsia, doença cardiovascular, hipertensão não controlada, transtorno de pânico, glaucoma ou descolamento de retina.</p>
     <h3>No celular</h3>
     <p>O baralho pode ser instalado como um aplicativo: abre em tela cheia, ganha um ícone na tela inicial e funciona sem internet depois da primeira abertura. No Android, com o Chrome, use o botão “Instalar no aparelho” quando ele aparecer, ou o menu ⋮ e depois “Instalar app” (ou “Adicionar à tela inicial”). No iPhone, abra no Safari, toque em Compartilhar e depois em “Adicionar à Tela de Início”. Ao fechar e reabrir, o baralho volta ao ponto em que você parou naquele dia. A barra de jornada, no topo, soma um dia a cada dia em que você marca ao menos uma carta como feita, rumo a metas de 7, 14, 21, 30, 45, 66 e 100 dias. Ela segue a regra “nunca falhe duas vezes”: faltar um dia não a interrompe, mas dois dias seguidos sem prática a recomeçam. O histórico fica guardado no próprio aparelho; para fazer uma cópia ou levá-lo a outro aparelho, use Exportar e Importar.</p>
     <h3>Equipamento, equilíbrio e memória</h3>
@@ -1563,8 +1568,8 @@ $("#redo").onclick=()=>{reroll++;store.set("mn-reroll-"+hojeISO,reroll);distribu
 
 /* ---------- abas e baralho completo ---------- */
 let fNaipe="todos";
-document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{
-  document.querySelectorAll(".tabs button").forEach(x=>x.setAttribute("aria-selected",x===b));
+document.querySelectorAll('.tabs [role="tab"]').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.tabs [role="tab"]').forEach(x=>x.setAttribute("aria-selected",x===b));
   for(const t of ["dia","baralho","desafios"]) $("#tab-"+t).hidden=b.dataset.tab!==t;
   if(b.dataset.tab==="baralho")filtrar();
   if(b.dataset.tab==="desafios")renderPainelDesafios();
@@ -1944,6 +1949,7 @@ function testeBolt(){
 $("#r-sair").onclick=()=>$("#resp").close();
 $("#resp").addEventListener("close",()=>{ if(R){R.fim=true;cancelAnimationFrame(rafR);R=null} try{wake&&wake.release()}catch{}; wake=null; });
 $("#abrir-resp").onclick=abrirResp;
+$("#tab-resp").onclick=abrirResp;
 
 /* ---------- desafios, testes e conquistas ----------
  mn-desafios: {ativos:{id:{inicio}}, dias:{id:{"AAAA-MM-DD":segundos}}, concluidos:{id:[{inicio,fim}]}}
