@@ -19,7 +19,7 @@
   --bg:#f3ede2; --paper:#fbf8f2; --ink:#2b2620; --muted:#6f655a; --line:#d9cfbf;
   --back1:#3d5a4a; --back2:#2c4436; --gold:#b98a3a;
   --s-principio:#b98a3a; --s-ar:#4f86a6; --s-despertar:#c8743a; --s-bicho:#5f8a4a;
-  --s-postura:#2f8a80; --s-caminho:#7a7a2a; --s-chao:#a65a3f; --s-forca:#94455f; --s-equilibrio:#7d63a3; --s-repouso:#4a5a86;
+  --s-postura:#2f8a80; --s-caminho:#7a7a2a; --s-chao:#a65a3f; --s-forca:#94455f; --s-equilibrio:#7d63a3; --s-encontro:#b83a4b; --s-repouso:#4a5a86;
   --o-bg:#3f7fa3; --o-gn:#a65a3f; --o-io:#a07a1e; --o-ca:#94455f; --o-mn:#6e5a2e; --o-ip:#4f5f8f;
   --shadow:0 2px 6px rgba(43,38,32,.12),0 8px 24px rgba(43,38,32,.10);
   /* nomes comuns da família de apps (Clareira, Mirante, Coxia, Oficina) */
@@ -31,7 +31,7 @@
     --bg:#1d1a17; --paper:#2a2622; --ink:#efe7da; --muted:#b0a493; --line:#443d35;
     --back1:#2f4a3c; --back2:#22362b; --shadow:0 2px 6px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);
     --s-principio:#d0a457; --s-ar:#72a8c8; --s-despertar:#e0915a; --s-bicho:#86b46e;
-    --s-postura:#5bb3a8; --s-caminho:#b5b55c; --s-chao:#cd7d60; --s-forca:#c8738f; --s-equilibrio:#a48cc9; --s-repouso:#8193c4;
+    --s-postura:#5bb3a8; --s-caminho:#b5b55c; --s-chao:#cd7d60; --s-forca:#c8738f; --s-equilibrio:#a48cc9; --s-encontro:#e0707f; --s-repouso:#8193c4;
     --o-bg:#72a8c8; --o-gn:#cd7d60; --o-io:#d0a457; --o-ca:#c8738f; --o-mn:#c4a46a; --o-ip:#8f9fd0;
   }
 }
@@ -128,6 +128,7 @@ dialog::backdrop{background:rgba(20,16,12,.55)}
 .m-body li{margin-bottom:6px}
 .m-body p{margin:0 0 12px}
 .note{border-left:3px solid var(--c);padding:6px 10px;background:color-mix(in srgb,var(--c) 8%,transparent);border-radius:0 8px 8px 0;margin-bottom:10px;font-size:15px}
+.cuidados-dois{padding-left:20px;margin:8px 0 12px}.cuidados-dois li{margin-bottom:6px}
 .note b{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--c)}
 .m-foot{display:flex;gap:8px;justify-content:flex-end;padding:12px 22px 18px}
 
@@ -374,6 +375,13 @@ dialog.resp{--c:var(--s-ar)}
           <option value="longa">Longa (13 cartas)</option>
         </select>
       </label>
+      <label>Com quem
+        <select id="com">
+          <option value="sozinho">Sozinho</option>
+          <option value="adulto">A dois, com adulto</option>
+          <option value="crianca">A dois, com criança</option>
+        </select>
+      </label>
       <label>Eixo temático
         <select id="tema"></select>
       </label>
@@ -478,6 +486,23 @@ dialog.resp{--c:var(--s-ar)}
   <div class="m-foot"><button class="btn" data-fechar>Fechar</button></div>
 </dialog>
 
+<dialog id="dlg-dois" class="cfg cfg-guia" aria-label="Cuidados a dois">
+  <div class="m-head"><div class="kicker">Prática a dois</div><h2>Antes de começar</h2></div>
+  <div class="m-body about">
+    <p>A dois, a tiragem troca uma carta solo por uma do naipe <b>Encontro</b> (duas na prática longa) e mostra, nas outras cartas, como fazê-las juntos. Várias pedem toque e peso compartilhado. Por isso, alguns combinados:</p>
+    <ul class="cuidados-dois">
+      <li><b>Combinem uma palavra para parar.</b> “Para” serve. Quem ouve para na hora, sem discutir.</li>
+      <li><b>Peça antes de tocar,</b> mesmo em casa, mesmo com quem você conhece bem. O toque é um convite.</li>
+      <li><b>Dor é sinal de parar; desconforto é sinal de conversar.</b></li>
+      <li><b>O peso vem aos poucos.</b> Nas cartas de carregar e sustentar, comecem só levantando e baixando, depois poucos passos.</li>
+      <li><b>Com criança, é ela quem decide o toque e a hora de acabar.</b> Quem ajusta a força é o adulto.</li>
+      <li><b>Espaço livre e chão macio</b> nas cartas de luta, de carregar e de voo.</li>
+    </ul>
+    <p class="small">Estes cuidados ficam também em ⚙ Configurações → Como usar.</p>
+  </div>
+  <div class="m-foot"><button class="btn primary" data-fechar>Combinado</button></div>
+</dialog>
+
 <dialog id="guia" class="cfg cfg-guia" aria-label="Como usar">
   <div class="m-head"><div class="kicker">Configurações</div><h2>Como usar</h2></div>
   <div class="m-body about">
@@ -485,12 +510,22 @@ dialog.resp{--c:var(--s-ar)}
     <p>A Clareira é uma prática diária de movimento natural com o próprio corpo, organizada num baralho de cartas. A ideia de fundo é simples: o corpo aprende melhor quando se move por inteiro, guiado pela respiração, e quando cada dia alterna força e entrega, chão e equilíbrio, o gesto livre do bicho e a forma precisa da postura. Em vez de um treino fixo, o baralho propõe a cada dia uma aula diferente, completa e sorteada. As cartas dizem o que fazer e como fazer, nunca o quanto é preciso aguentar.</p>
     <p>Três ideias sustentam a prática. <b>A respiração conduz</b>: o movimento nasce dela, acompanha o seu ritmo e diminui quando ela se perde. <b>O movimento é contínuo</b>: o que se pratica é a passagem de uma forma a outra, não a pose isolada. <b>A força é progressão</b>: toda habilidade tem degraus, e sobe-se um de cada vez, sem abrir mão da qualidade.</p>
     <h3>O arco de uma aula</h3>
-    <p>Toda tiragem percorre o mesmo arco. O <b>Princípio</b> dá a atitude do dia, que acompanha todas as outras cartas. O <b>Ar</b> abre a prática pela respiração e o <b>Despertar</b> aquece as articulações e a coluna. O <b>Caminho</b> desloca o corpo pelo espaço: andar, correr, saltar, rastejar, subir e carregar. Vêm depois os <b>Bichos</b>, que imitam o ritmo, o peso e o olhar de um animal, e a <b>Postura</b>, que pede firmeza e conforto na forma. O <b>Chão</b> treina as passagens de deitar, rolar e levantar, a <b>Força</b> trabalha com o peso do corpo e o <b>Equilíbrio</b> pede calma sobre pouca base. O <b>Repouso</b> fecha a aula e integra o que foi feito.</p>
+    <p>Toda tiragem percorre o mesmo arco. O <b>Princípio</b> dá a atitude do dia, que acompanha todas as outras cartas. O <b>Ar</b> abre a prática pela respiração e o <b>Despertar</b> aquece as articulações e a coluna. O <b>Caminho</b> desloca o corpo pelo espaço: andar, correr, saltar, rastejar, subir e carregar. Vêm depois os <b>Bichos</b>, que imitam o ritmo, o peso e o olhar de um animal, e a <b>Postura</b>, que pede firmeza e conforto na forma. O <b>Chão</b> treina as passagens de deitar, rolar e levantar, a <b>Força</b> trabalha com o peso do corpo e o <b>Equilíbrio</b> pede calma sobre pouca base. O <b>Repouso</b> fecha a aula e integra o que foi feito. Na prática a dois, o <b>Encontro</b> entra no meio do arco.</p>
     <div class="legend" id="legend"></div>
     <h3>Os três eixos</h3>
     <p>O <b>eixo temático</b> define a qualidade que a prática cultiva: força, flexibilidade, fluidez, equilíbrio, calma ou energia. O <b>eixo de foco</b> define a região do corpo que recebe mais atenção: coluna, quadril, ombros e braços, centro, pernas e pés, ou o corpo inteiro. O <b>eixo de nível</b> define o alvo de dificuldade: as cartas desse nível ganham peso, as mais fáceis completam a aula e as mais difíceis ficam de fora. No nível desafiador, a aula traz em geral até duas cartas desafiadoras. Cada carta tem um ou dois temas e um ou dois focos, e as que combinam com os eixos do dia têm mais chance de sair. Tema e foco podem ser escolhidos, deixados livres ou sorteados pelo próprio baralho. Para mudá-los, toque em “Ajustar a tiragem”, logo abaixo da data. A tiragem é a mesma durante todo o dia: ela nasce da data e dos eixos escolhidos, e “Embaralhar de novo” tira outra. Toque numa carta para ler as instruções, anotar e marcá-la como feita, ou use “Começar a prática” para seguir uma carta por vez.</p>
     <h3>Durante a prática</h3>
     <p>Depois da tiragem, “Começar a prática” abre o modo aula: uma carta por vez, em letra grande, com cronômetro, temporizadores de 30 segundos, 1 minuto ou da dose da carta, e um aviso sonoro ao fim. A tela fica acesa enquanto o modo aula estiver aberto, nos navegadores que permitem. A duração mostrada é uma estimativa feita a partir das doses de cada carta, e o seu ritmo decide o resto. As figuras das cartas são esquemáticas: mostram o momento principal de cada movimento, visto de lado ou de frente. O membro mais claro é o do lado de lá do corpo. Para os detalhes, valem os passos escritos.</p>
+    <h3>A dois</h3>
+    <p>Em “Ajustar a tiragem”, o campo <b>Com quem</b> muda a prática para dois: com um adulto ou com uma criança. A tiragem troca um encaixe solo por uma carta do naipe <b>Encontro</b> (duas na prática longa), feito de práticas que só existem juntos: contrapeso, carregar, empurrar, massagem e brincadeira. Nas outras cartas, quando houver, aparece como fazê-las a dois, e as que têm versão a dois saem com mais frequência. Com criança, o Cavalinho e o Aviãozinho ficam um nível mais suaves, e várias cartas trazem um jeito próprio de brincar. O percurso conta os dias de prática a dois.</p>
+    <ul class="cuidados-dois">
+      <li><b>Combinem uma palavra para parar.</b> “Para” serve. Quem ouve para na hora, sem discutir.</li>
+      <li><b>Peça antes de tocar,</b> mesmo em casa, mesmo com quem você conhece bem. O toque é um convite.</li>
+      <li><b>Dor é sinal de parar; desconforto é sinal de conversar.</b></li>
+      <li><b>O peso vem aos poucos.</b> Nas cartas de carregar e sustentar, comecem só levantando e baixando, depois poucos passos.</li>
+      <li><b>Com criança, é ela quem decide o toque e a hora de acabar.</b> Quem ajusta a força é o adulto.</li>
+      <li><b>Espaço livre e chão macio</b> nas cartas de luta, de carregar e de voo.</li>
+    </ul>
     <h3>Desafios e conquistas</h3>
     <p>A aba Desafios traz desafios extras de 30 dias, que correm junto com o baralho, em três grupos. No corpo: Cócoras 30/30 (inspirado em Ido Portal), Pendurar todo dia, Uma perna só, Prancha somada e Flexões espalhadas. Na mente e na respiração: Respiração lenta, Meditação diária e Acordar sem tela. No dia a dia: Chão sem mãos, Lanches de movimento, Descalço, Caminhada ao ar livre e Viver no chão. Os de tempo têm um cronômetro que soma o tempo do dia; os de repetições, um contador. Uma vez por mês, o teste de sentar e levantar dá uma nota de 0 a 10, para acompanhar a evolução. As conquistas reconhecem o caminho: completar todas as cartas de um naipe, atingir as metas da jornada, recomeçar depois de uma pausa, concluir um desafio.</p>
     <h3>Treino de respiração</h3>
@@ -548,6 +583,8 @@ const S = {
     svg:'<g fill="currentColor"><rect x="1" y="9" width="3" height="6" rx="1"/><rect x="4.5" y="6.5" width="3" height="11" rx="1"/><rect x="16.5" y="6.5" width="3" height="11" rx="1"/><rect x="20" y="9" width="3" height="6" rx="1"/><rect x="7.5" y="11" width="9" height="2"/></g>'},
   equilibrio:{nome:"Equilíbrio",cor:"--s-equilibrio",desc:"Sustentar-se sobre pouca base, com calma.",
     svg:'<g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="5" r="2.5" fill="currentColor" stroke="none"/><path d="M12 8v13M5 12h14"/></g>'},
+  encontro:{nome:"Encontro",cor:"--s-encontro",desc:"Práticas a dois: contato, peso compartilhado e brincadeira.",
+    svg:'<g fill="none" stroke="currentColor" stroke-width="2"><circle cx="8.5" cy="12" r="5.5"/><circle cx="15.5" cy="12" r="5.5"/></g>'},
   repouso:{nome:"Repouso",cor:"--s-repouso",desc:"Relaxamento, alongamento final e integração.",
     svg:'<path d="M15.5 3.5A8.5 8.5 0 1 0 20.5 15 7 7 0 0 1 15.5 3.5z" fill="currentColor"/>'}
 };
@@ -752,6 +789,82 @@ C.push(
 {n:"forca",t:"Levantar do chão",o:"MN",l:1,te:"forca",fo:"quadril coluna",eq:"peso",d:"3 × 8",p:["Pés na largura do quadril, com o objeto (mochila, caixa, garrafas) entre os pés.","Empurre o quadril para trás, dobrando um pouco os joelhos, com a coluna longa, até alcançar o objeto.","Suba estendendo o quadril, com o objeto rente ao corpo, até ficar de pé.","Desça pelo mesmo caminho, devagar, e solte o objeto no chão."],r:"Inspire antes de subir e expire ao chegar de pé.",c:"A coluna não arredonda. Se arredondar, use um objeto mais leve ou apoie-o num degrau.",v:"Sem peso: faça o movimento com as mãos no quadril, ou numa perna só."}
 );
 
+/* ---------- naipe Encontro: práticas a dois (com: ambos | adulto | crianca; lc: nível com criança; cr: nota para a prática com criança) ---------- */
+C.push(
+{n:"encontro",t:"Contrapeso às cócoras",o:"",l:1,com:"ambos",te:"flex equil",fo:"quadril pernas",d:"8 descidas",p:["Fiquem de frente, pés na largura do quadril, a um passo de distância. Segurem-se pelos punhos.","Inclinem-se para trás ao mesmo tempo, braços estendidos, até sentir o peso do outro.","Desçam juntos até as cócoras, devagar, usando o contrapeso para manter o tronco alto.","Subam juntos, sem soltar e sem puxar mais do que o outro devolve."],r:"Inspirem em cima, expirem descendo.",c:"Segurem pelos punhos, não pelos dedos, para a pegada não escorregar.",v:"Fiquem embaixo por três respirações, levando o peso de leve de um calcanhar ao outro.",cr:"O adulto se inclina menos, porque o contrapeso precisa caber no peso da criança."},
+{n:"encontro",t:"Remar a dois",o:"",l:1,com:"ambos",te:"flex fluidez",fo:"coluna pernas",d:"1 min",p:["Sentem-se no chão frente a frente, pernas estendidas e abertas, sola contra sola. Quem tem as pernas mais curtas apoia os pés nos tornozelos do outro.","Segurem-se pelas mãos ou pelos punhos.","Um se inclina para trás e puxa. O outro vem à frente, coluna longa, alongando a parte de trás das pernas.","Invertam, num balanço contínuo, como dois remadores."],r:"Quem vai à frente expira; quem vai para trás inspira.",c:"Quem vai à frente diz até onde, e quem puxa nunca vai além disso.",v:"Girem os troncos juntos em círculo, como se rodassem uma manivela.",cr:"Cantem “Serra, serra, serrador” no ritmo do balanço."},
+{n:"encontro",t:"Respirar costas com costas",o:"",l:1,com:"ambos",te:"calma",fo:"coluna",d:"3 min",p:["Sentem-se de pernas cruzadas, costas com costas, colunas apoiadas uma na outra, do quadril à nuca.","Fechem os olhos e percebam a respiração do outro nas suas costas.","Sem combinar, deixem as respirações se encontrarem num mesmo ritmo.","No último minuto, um inspira enquanto o outro expira, como uma gangorra."],r:"Lenta, levada às costelas de trás.",c:"Quem sente a lombar cansada senta sobre uma almofada.",v:"Um se curva à frente e o outro se deita para trás sobre as costas dele, olhando o teto, por três respirações; troquem. Quem está embaixo decide até onde desce.",cr:"Ela conta em voz baixa as respirações do adulto."},
+{n:"encontro",t:"Mão que conduz",o:"",l:1,com:"ambos",te:"fluidez calma",fo:"ombros inteiro",d:"2 min para cada um",p:["De pé, frente a frente, encostem a palma direita na palma direita do outro.","Quem segue fecha os olhos. Quem conduz move a mão devagar: alto, baixo, longe, perto, em espirais.","Quem segue acompanha com o corpo inteiro (dobra os joelhos, gira, dá passos), sem perder o contato.","Troquem os papéis e depois a mão."],r:"Natural; quem conduz respira devagar para mover devagar.",c:"Quem conduz cuida do espaço, sem móveis no caminho de quem está de olhos fechados.",v:"As duas mãos ao mesmo tempo, ou o contato só pela ponta de um dedo.",cr:"A criança conduz primeiro, e o adulto segue de olhos fechados."},
+{n:"encontro",t:"Braço pesado",o:"",l:1,com:"ambos",te:"calma",fo:"ombros pernas",d:"3 min para cada um",p:["Um deita de costas, olhos fechados; o outro senta ao lado.","Quem está sentado ergue o braço do outro devagar, segurando pelo punho e pelo cotovelo.","Quem está deitado entrega todo o peso. Quem segura faz pequenos círculos com o braço e o devolve ao chão.","Repitam com o outro braço e com as pernas (segurando sob o joelho e o calcanhar). Depois troquem."],r:"Quem deita expira quando o membro é levantado.",c:"Mova só dentro do conforto. Se o braço “ajudar”, espere ele soltar, sem forçar.",v:"Sacudam de leve o membro antes de devolvê-lo ao chão, para soltar ainda mais.",cr:"Comece com ela segurando a mão e o antebraço do adulto. As pernas ficam para quando ela tiver força."},
+{n:"encontro",t:"Rolar o tronco",o:"",l:1,com:"ambos",te:"calma",fo:"coluna",d:"2 min para cada um",p:["Um deita de bruços, braços soltos ao lado, cabeça virada para um lado.","O outro se ajoelha ao lado e apoia as duas mãos espalmadas nas costas, nos músculos ao lado da coluna, nunca sobre ela.","Empurre e solte num balanço suave, que faz o corpo rolar de leve de um lado para o outro.","Desça das costas para o quadril e as coxas. Termine com as mãos paradas nas costas por três respirações."],r:"Quem está deitado solta o ar a cada empurrão.",c:"Nada de pressão sobre a coluna, sobre os rins ou atrás dos joelhos.",v:"Balance pelos pés: segure os dois tornozelos e sacuda as pernas de leve.",cr:"O adulto deita e a criança balança. Na troca, o adulto embala a criança como um barquinho."},
+{n:"encontro",t:"Alongamento assistido",o:"",l:1,com:"adulto",te:"flex calma",fo:"coluna pernas",d:"1 min para cada um",p:["Um senta com as pernas estendidas e dobra o tronco à frente, até onde for confortável.","O outro se ajoelha atrás e apoia as palmas nas costas, uma de cada lado da coluna, na altura das costelas.","Na expiração de quem alonga, quem ajuda empurra de leve para frente e para baixo. Na inspiração, alivia.","Quem alonga diz a pressão em palavras: “mais”, “assim”, “menos”."],r:"Expirações longas; quem ajuda segue o ritmo do outro.",c:"Nunca empurre de surpresa nem em balanço. Com dor na lombar ou hérnia de disco, pule esta carta.",v:"Pernas abertas em V, com as mãos de quem ajuda no meio das costas."},
+{n:"encontro",t:"Túnel",o:"",l:1,com:"crianca",te:"energia forca",fo:"centro inteiro",d:"6 passagens",p:["O adulto fica em quatro apoios, mãos sob os ombros e joelhos sob o quadril.","A criança passa engatinhando por baixo, de um lado ao outro.","A cada passagem, o adulto muda a ponte: tira os joelhos do chão (urso), sobe o quadril (cachorro olhando para baixo) ou faz a ponte do quadril de barriga para cima.","No fim, invertam: a criança faz a ponte e o adulto finge que vai passar."],r:"O adulto não prende o ar enquanto sustenta.",c:"O adulto só baixa ou mexe o corpo depois de ver a criança sair de baixo.",v:"Um percurso inteiro: passar pelo túnel, pular o adulto deitado como um tronco e dar a volta nele."},
+{n:"encontro",t:"Levantar costas com costas",o:"",l:2,com:"adulto",te:"forca equil",fo:"pernas",d:"6 vezes",p:["Sentem-se no chão costas com costas, joelhos dobrados, pés firmes, braços entrelaçados pelos cotovelos.","Empurrem as costas uma contra a outra e, ao mesmo tempo, os pés contra o chão.","Subam juntos até ficar de pé, sem soltar os braços.","Desçam do mesmo jeito, devagar, até sentar."],r:"Contem juntos em voz alta e subam no “três”, expirando.",c:"Pés perto do quadril antes de subir; se um escorregar, os dois sentam.",v:"Parem no meio do caminho, como uma cadeira na parede feita de duas pessoas, por 20 segundos."},
+{n:"encontro",t:"Empurra-mãos",o:"",l:2,com:"ambos",te:"equil energia",fo:"centro pernas",d:"5 rodadas",p:["De pé, frente a frente, pés juntos, a um braço de distância.","Encostem as palmas, mãos na altura do peito. Só vale tocar a palma do outro.","Empurrem, recuem, finjam: quem tirar o pé do lugar perde a rodada.","Depois de cinco rodadas, recomecem numa perna só."],r:"Expire a cada empurrão.",c:"Tirem objetos e quinas de perto; se um perder o equilíbrio, o outro segura.",v:"Em cócoras, ou com um pé à frente do outro, como sobre uma linha.",cr:"O adulto fica de joelhos, para ficar da altura dela."},
+{n:"encontro",t:"Prancha bate-mão",o:"",l:2,com:"ambos",te:"forca",fo:"centro ombros",d:"3 séries de 20 batidas",p:["Fiquem em prancha alta, cabeça com cabeça, a um palmo e meio de distância.","Quadril em linha com os ombros, pés afastados para dar base.","Ao mesmo tempo, levantem a mão direita e batam na mão direita do outro. Voltem e batam com a esquerda.","Contem juntos as batidas e descansem de joelhos entre as séries."],r:"Expire a cada batida.",c:"Se o quadril balançar muito, afastem mais os pés ou apoiem os joelhos.",v:"Batam em cruz, a direita na esquerda do outro, o que pede mais rotação do tronco.",cr:"O adulto faz a prancha com os joelhos no chão e a criança marca o ritmo."},
+{n:"encontro",t:"Sumô de joelhos",o:"",l:2,com:"ambos",te:"forca energia",fo:"centro quadril",d:"5 rodadas",p:["Ajoelhem-se frente a frente num tapete ou colchão, joelhos afastados para ter base.","Apoiem as mãos nos ombros um do outro.","Ao sinal, empurrem só com as mãos e o tronco, tentando fazer o outro tocar o chão com uma mão ou com o quadril.","Sem agarrar, sem puxar a roupa, sem empurrar o rosto ou o pescoço."],r:"Sopros curtos no esforço, nunca prender o ar.",c:"Superfície macia e espaço livre em volta. Quem diz “para” para na hora.",v:"Sentados costas com costas, cada um tenta empurrar o outro para fora de um círculo.",cr:"O adulto empurra com uma mão só, ou sentado sobre os calcanhares. Deixe a criança ganhar às vezes, mas não sempre."},
+{n:"encontro",t:"Cavalinho",o:"MN",l:3,lc:2,com:"ambos",te:"forca",fo:"pernas centro",d:"4 travessias",p:["Quem carrega se agacha com as costas longas. Quem é carregado sobe, abraçando o tronco com as pernas e os ombros com os braços, sem apertar o pescoço.","Quem carrega segura sob os joelhos do outro e sobe empurrando o chão, tronco alto.","Atravessem a sala em passos normais, olhar à frente.","Para descer, quem carrega dobra os joelhos até os pés do outro tocarem o chão."],r:"Contínua; quem carrega expira ao levantar.",c:"Com adulto, vá por etapas: primeiro só levantar e baixar, depois três passos, depois a travessia. Quem é bem mais leve não carrega quem é bem mais pesado. Com dor nas costas, pule esta carta.",v:"Caminhem de lado e de costas, devagar.",cr:"Ela é o cavaleiro e escolhe o caminho."},
+{n:"encontro",t:"Aviãozinho",o:"",l:3,lc:2,com:"ambos",te:"equil forca",fo:"pernas centro",d:"3 voos de 30 s",p:["A base deita de costas, com os joelhos dobrados junto ao peito e as solas dos pés voltadas para cima.","O avião fica de pé junto aos pés da base e apoia neles a frente do quadril, logo abaixo da barriga. Os dois se seguram pelas mãos.","A base estende as pernas devagar, levantando o avião, até as pernas ficarem na vertical, sobre o quadril.","Quando o avião estiver firme, soltam as mãos e ele abre os braços. Para descer, a base dobra os joelhos e o avião volta a pisar no chão."],r:"O avião respira calmo, olhando à frente; a base expira ao estender as pernas.",c:"As pernas da base ficam na vertical, porque inclinadas jogam o peso para a frente. Com adulto, só em superfície macia, com peso parecido entre os dois e, nas primeiras vezes, sem soltar as mãos.",v:"O avião dobra os joelhos e segura os próprios pés atrás das costas.",cr:"A base balança as pernas de leve, como uma turbulência, e pousa com contagem regressiva."}
+);
+
+/* ---------- versões a dois das cartas solo (aparecem só quando a tiragem é a dois) ---------- */
+const DUPLA = {
+  "Brincar":"A dois, o brincar ganha parceiro: em cada carta, procurem um jeito de jogar juntos.",
+  "Os dois lados":"Observem um ao outro: qual lado do outro está mais preso, mais lento, mais fraco?",
+  "Não ferir":"A dois, não ferir inclui o outro: toque pedido, força combinada, parar quando ele pedir.",
+  "Respiração abdominal":"Um deita; o outro pousa a mão sobre o abdômen dele, sem pressionar, e acompanha a subida e a descida.",
+  "Respiração completa":"Um apoia as mãos nas costelas de trás do outro, que respira para dentro delas.",
+  "Sopro do leão":"Frente a frente: um faz o leão, o outro responde com um leão ainda mais feroz.",
+  "Zumbido da abelha":"Sentados costas com costas, sintam a vibração do zumbido do outro pelas costas.",
+  "Caminhada respirada":"Caminhem lado a lado, no mesmo passo, contando juntos a respiração em voz baixa.",
+  "Sacudir":"Um sacode e o outro imita, exagerando; troquem quem puxa.",
+  "Cócoras profunda":"Fiquem de frente, segurando-se pelos punhos, e usem o contrapeso para descer mais.",
+  "Espreguiçar":"Segurem-se pelas mãos e espreguicem puxando para lados opostos, devagar.",
+  "Inclinações laterais":"Lado a lado, de mãos dadas pelo braço de dentro, inclinem-se juntos para fora.",
+  "Saudação ao sol":"Frente a frente: um conduz o ritmo e o outro acompanha, como um espelho.",
+  "Lançar e pegar":"Lancem a bola um para o outro, dando um passo para trás a cada três pegadas.",
+  "Bola na parede":"Revezem: um lança na parede e o outro pega no retorno.",
+  "Pular corda":"Um bate a corda e o outro pula; depois, tentem pular os dois na mesma corda.",
+  "Andar do urso":"Um é o urso, o outro o segue engatinhando; quem for tocado troca de papel.",
+  "Caranguejo":"Corrida de caranguejos até a parede e de volta.",
+  "Andar do macaco":"Andem em fila, como um bando; o da frente escolhe o caminho.",
+  "Sapo":"Pulem de pedra em pedra imaginária, revezando quem salta.",
+  "Pato":"Andem de pato em fila; o da frente muda a direção sem avisar.",
+  "Lagarta mede-palmo":"Façam lado a lado e vejam quem chega com menos passos.",
+  "Guerreiro II":"De costas um para o outro, braços abertos, com as mãos se tocando.",
+  "Triângulo":"Costas com costas, inclinem-se juntos para o mesmo lado, até as mãos de cima se encontrarem.",
+  "Pinça sentada":"Um fica atrás e apoia as mãos espalmadas nas costas, só acompanhando a expiração, sem empurrar.",
+  "Torção sentada":"Sentados costas com costas, girem para o mesmo lado e apoiem a mão no joelho do outro.",
+  "Cadeira":"Costas com costas, desçam juntos até a cadeira, apoiados um no outro.",
+  "Rolar como tronco":"Rolem lado a lado, no mesmo ritmo, até a parede e de volta.",
+  "Sentar e levantar":"Um observa e conta os apoios do outro, como no teste do mês; depois troquem.",
+  "Agachamento livre":"Frente a frente, de mãos dadas, agachem juntos no mesmo ritmo.",
+  "Afundo alternado":"Frente a frente, de mãos dadas: um dá o afundo à frente enquanto o outro recua.",
+  "Prancha respirada":"Pranchas frente a frente; contem juntos as respirações em voz alta.",
+  "Barco":"Sentados frente a frente, solas dos pés encostadas e mãos dadas entre as pernas, subam o barco juntos.",
+  "Elevação de pernas":"Um fica de pé junto à cabeça de quem está deitado, que segura os tornozelos dele; ao subir as pernas, o de pé as devolve para baixo com leveza.",
+  "Panturrilhas":"Frente a frente, mãos nos ombros do outro, subam e desçam juntos.",
+  "Cadeira na parede":"Sem parede: costas com costas, um é a parede do outro.",
+  "Remada na toalha":"Cada um segura uma ponta da toalha; puxem alternadamente, como um cabo de guerra lento.",
+  "Flamingo":"Frente a frente numa perna só, palmas encostadas; depois, soltem as mãos.",
+  "Árvore":"Lado a lado, abraçados pela cintura, cada um na perna de fora: uma árvore de dois troncos.",
+  "Avião":"Frente a frente, segurem as mãos do outro para dar apoio no início.",
+  "Andar na linha":"Venham de lados opostos da mesma linha e passem um pelo outro sem sair dela.",
+  "Andar descalço, atento":"Um caminha de olhos fechados, guiado pela mão do outro.",
+  "Andar para trás":"Um anda de costas; o outro, à frente, guia segurando as mãos dele.",
+  "Trote leve":"Trotem lado a lado conversando: se não der para falar, está rápido demais.",
+  "Saltitos":"Saltitem de mãos dadas, no mesmo ritmo.",
+  "Salto em distância":"Marquem onde o outro aterrissou e tentem alcançar a marca.",
+  "Amarelinha":"Revezem e joguem a pedrinha, como na brincadeira de rua.",
+  "Carregar peso":"Carreguem juntos um objeto maior, cada um de um lado.",
+  "Relaxamento profundo":"Deitem lado a lado, de mãos dadas; quem abrir os olhos primeiro espera o outro.",
+  "Postura da criança":"O outro pousa as mãos quentes na lombar de quem está na postura, sem pressionar.",
+  "Bolinha que balança":"O outro embala de leve pelos joelhos.",
+  "Tapotagem":"Um nas costas do outro: tapinhas em concha da nuca até a lombar, ao lado da coluna, longe dos rins.",
+  "Contar respirações":"Sentados costas com costas, contem as expirações do outro.",
+  "Desaquecer em pé":"Apoiem-se no ombro do outro nos alongamentos de perna."
+};
+
 /* equipamento, sentido do esforço (empurrar/puxar) e contraposturas das cartas originais */
 const EXTRA = {
   "Flexão inclinada":{mv:"empurrar"}, "Flexão respirada":{mv:"empurrar"}, "Flexão pica":{mv:"empurrar"},
@@ -769,6 +882,9 @@ const ESTRUT = {
   longa:["principio","ar","despertar","caminho","despertar","bicho","postura","postura","chao","forca","forca","equilibrio","repouso"]
 };
 
+/* a dois: um encaixe (dois na longa) vira Encontro */
+const ESTRUT_DOIS = {curta:{3:"encontro"}, media:{7:"encontro"}, longa:{7:"encontro",11:"encontro"}};
+
 /* ---------- preparo: o que as cartas exigentes pedem (req) e o que o Despertar prepara (prep) ---------- */
 const PREPARO = {
   req:{"Corvo":"punhos","Parada de mão na parede":"punhos ombros","Flexão pica":"punhos ombros","Jacaré":"punhos","Apoio em L":"punhos",
@@ -777,7 +893,9 @@ const PREPARO = {
        "Agachamento pistola":"pernas","Salto em distância":"pernas","Saltos de patinador":"pernas","Amarelinha":"pernas",
        "Cócoras na ponta":"pernas","Pato":"pernas","Sapo":"pernas","Tiros de corda":"pernas",
        "Barra fixa":"ombros","Barra assistida com elástico":"ombros","Mergulho nas paralelas":"ombros","Mergulho no banco":"ombros",
-       "Apoio nas argolas":"ombros","Braquiação":"ombros"},
+       "Apoio nas argolas":"ombros","Braquiação":"ombros",
+       "Contrapeso às cócoras":"pernas","Túnel":"punhos","Levantar costas com costas":"pernas","Prancha bate-mão":"punhos ombros",
+       "Cavalinho":"pernas","Aviãozinho":"pernas"},
   prep:{"Punhos prontos":"punhos","Escápulas ativas":"ombros punhos","Saudação ao sol":"punhos coluna ombros","Onda da coluna":"coluna",
         "Cócoras profunda":"pernas","Rodar as articulações":"pernas ombros","Polichinelo":"pernas","Pular corda":"pernas","Ombros em rodas":"ombros"}
 };
@@ -788,7 +906,7 @@ const RENOMEADAS = {"forca:Remada sob a mesa":"forca:Remada australiana"};
 /* ---------- estimativa de tempo de cada carta, a partir da dose ---------- */
 function estimar(c){
   if(c.n==="principio") return 0;
-  const d=c.d, lados=/de cada (lado|letra)/.test(d)?2:1;
+  const d=c.d, lados=/de cada (lado|letra)|para cada um/.test(d)?2:1;
   let m;
   if(m=d.match(/(\d+)\s*a\s*(\d+)\s*min/)) return (+m[1]+ +m[2])/2*lados;
   if(m=d.match(/(\d+)\s*a\s*(\d+)\s*voltas/)) return (+m[1]+ +m[2])/2;
@@ -1033,7 +1151,7 @@ const dataCurta = d=>new Date(d+"T12:00:00").toLocaleDateString("pt-BR",{day:"nu
 const cont = {};
 C.forEach((c,i)=>{Object.assign(c,EXTRA[c.t]||{});c.id=i;c.k=c.n+":"+c.t;cont[c.n]=(cont[c.n]||0)+1;c.num=cont[c.n];
   c.te=c.te.split(" ");c.fo=c.fo.split(" ");c.os=c.o?c.o.split("·"):[];c.eq=c.eq?c.eq.split("|").map(a=>a.split("+")):null;
-  c.req=(PREPARO.req[c.t]||"").split(" ").filter(Boolean);c.prep=(PREPARO.prep[c.t]||"").split(" ").filter(Boolean);c.min=estimar(c)});
+  c.du=DUPLA[c.t]||null;c.req=(PREPARO.req[c.t]||"").split(" ").filter(Boolean);c.prep=(PREPARO.prep[c.t]||"").split(" ").filter(Boolean);c.min=estimar(c)});
 const porChave = Object.fromEntries(C.map(c=>[c.k,c]));
 const eqTexto = (c,campo="curto")=>c.eq.map(a=>a.map(e=>EQUIP[e][campo]).join(" + ")).join(" ou ");
 const svg = n=>`<svg viewBox="0 0 24 24" aria-hidden="true">${S[n].svg}</svg>`;
@@ -1048,6 +1166,15 @@ $("#foco").innerHTML = opts(FOCOS,[["sortear","✦ Sortear"],["livre","Livre (se
 let dur = store.get("mn-dur","media"), niv = store.get("mn-niv","2");
 let tema = store.get("mn-tema","sortear"), foco = store.get("mn-foco","sortear");
 let eqs = store.get("mn-eq",PRESETS.casa.eq);
+/* com quem: sozinho, a dois com adulto ou a dois com criança */
+const COM = {sozinho:"Sozinho",adulto:"A dois, com adulto",crianca:"A dois, com criança"};
+const COM_CURTO = {ambos:"com adulto ou criança",adulto:"com adulto",crianca:"com criança"};
+let comQuem = store.get("mn-com","sozinho"); if(!COM[comQuem]) comQuem="sozinho";
+const aDois = ()=>comQuem!=="sozinho";
+const nv = c=>comQuem==="crianca"&&c.lc?c.lc:c.l;   /* nível da carta para esta dupla */
+const serveDupla = c=>c.n!=="encontro"||(aDois()&&(c.com==="ambos"||c.com===comQuem));
+/* dias a dois: {"AAAA-MM-DD": "adulto"|"crianca"} */
+let dois = objOuVazio(store.get("mn-dois",{}));
 if(!Array.isArray(eqs)) eqs = PRESETS.casa.eq.slice();
 eqs = Object.keys(EQUIP).filter(e=>eqs.includes(e));
 if(store.get("mn-eqver",1)<2){
@@ -1086,7 +1213,7 @@ function recalcHist(){
   for(const [d,ks] of Object.entries(hist)) if(d<hojeISO) for(const k of ks) if(!ultimaAntes[k]||d>ultimaAntes[k]) ultimaAntes[k]=d;
 }
 recalcHist();
-$("#dur").value=dur; $("#niv").value=niv; $("#tema").value=tema; $("#foco").value=foco;
+$("#dur").value=dur; $("#com").value=comQuem; $("#niv").value=niv; $("#tema").value=tema; $("#foco").value=foco;
 $("#hoje").textContent = new Date().toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long"});
 
 function eixos(){
@@ -1109,8 +1236,8 @@ function peso(c,E){
 function pesoNivel(c){
   const n=+niv;
   if(n===1) return 1;
-  if(c.l===n) return n===3?6:3;
-  if(c.l===n-1) return n===3?2:1;
+  if(nv(c)===n) return n===3?6:3;
+  if(nv(c)===n-1) return n===3?2:1;
   return 1;
 }
 const temEq = c=>!c.eq||c.eq.some(a=>a.every(e=>eqs.includes(e)));
@@ -1140,15 +1267,15 @@ function sortear(cand,w,rand){
 }
 function tiragem(){
   const E = eixos();
-  const rand = rng(hash([hojeISO,dur,niv,tema,foco,eqs.join(""),reroll].join("|")));
-  const slots = ESTRUT[dur].map(s=>[].concat(s));
+  const rand = rng(hash([hojeISO,dur,niv,tema,foco,eqs.join(""),reroll].concat(aDois()?[comQuem]:[]).join("|")));
+  const slots = ESTRUT[dur].map((s,i)=>[].concat(aDois()&&ESTRUT_DOIS[dur][i]||s));
   /* 1º o Despertar: ele define o que a aula pode exigir (punhos, coluna, ombros, tornozelos e joelhos) */
   const ordem = slots.map((s,i)=>i).sort((a,b)=>(slots[b].includes("despertar")?1:0)-(slots[a].includes("despertar")?1:0)||a-b);
   const usadas = new Set(), res = new Array(slots.length), picks = [], pronto = new Set();
   prepInfo = {};
   for(const i of ordem){
     const ns=slots[i], ehDesp=ns.includes("despertar");
-    let cand=C.filter(c=>ns.includes(c.n)&&c.l<=+niv&&!usadas.has(c.id)&&temEq(c));
+    let cand=C.filter(c=>ns.includes(c.n)&&nv(c)<=+niv&&serveDupla(c)&&!usadas.has(c.id)&&temEq(c));
     if(!ehDesp){
       /* só entram cartas exigentes cujo preparo já está na aula */
       const seguras=cand.filter(c=>c.req.every(r=>pronto.has(r)));
@@ -1156,13 +1283,14 @@ function tiragem(){
     }
     const prevF=[...picks].reverse().find(p=>p.mv);
     const tras=picks.some(p=>p.cp==="tras");
-    const nl3=picks.filter(p=>p.l===3).length;
+    const nl3=picks.filter(p=>nv(p)===3).length;
     const w=cand.map(c=>{
       let x=peso(c,E)*recencia(c)*pesoNivel(c);
       if(ehDesp&&+niv>=2&&c.prep.some(p=>!pronto.has(p))) x*=+niv===3?12:4;   /* nos níveis mais altos, o Despertar tende a preparar algo */
       if(prevF&&c.mv&&c.mv!==prevF.mv) x*=6;          /* equilibra empurrar e puxar */
       if(tras&&c.cp==="neutro") x*=12;                 /* contrapostura depois de extensão forte */
-      if(c.l===3&&nl3>=2) x*=0.1;                      /* no máximo duas cartas desafiadoras, em geral */
+      if(aDois()&&c.du) x*=3;                          /* a dois, preferir cartas que têm versão a dois */
+      if(nv(c)===3&&nl3>=2) x*=0.1;                      /* no máximo duas cartas desafiadoras, em geral */
       return x;
     });
     const c=sortear(cand,w,rand);
@@ -1187,9 +1315,9 @@ function cardHTML(c){
     <div class="emblem">${FIG[c.t]?figura(c):svg(c.n)}</div>
     <h3>${c.t}</h3>
     <div class="foco">${c.te.map(t=>TEMAS[t]).join(" · ")}</div>
-    <div class="meta dose">${c.d}</div>${c.eq?`<div class="eqline">⚙ ${eqTexto(c)}</div>`:""}
+    <div class="meta dose">${c.d}</div>${c.eq?`<div class="eqline">⚙ ${eqTexto(c)}</div>`:""}${c.n==="encontro"?`<div class="eqline">a dois · ${COM_CURTO[c.com]}</div>`:""}
     <div class="passo">${primeiroPasso(c)}</div>
-    <div class="meta">${origTags(c)} <span class="dots" title="nível ${NIVEL[c.l]}">${dots(c.l)}</span></div>
+    <div class="meta">${origTags(c)} <span class="dots" title="nível ${NIVEL[nv(c)]}">${dots(nv(c))}</span></div>
   </div></div>`;
 }
 function makeCard(c,flipped){
@@ -1210,6 +1338,7 @@ function mostrarEixos(){
   const pr=$("#dur").selectedOptions[0];
   $("#eixos").innerHTML=`<span class="lbl">Eixos do dia</span>
     <span class="eixo"><small>Prática</small><b>${pr?pr.text.split(" (")[0].toLowerCase():""}</b></span>
+    ${aDois()?`<span class="eixo"><small>Com quem</small><b>${COM_CURTO[comQuem]}</b></span>`:""}
     <span class="eixo"><small>Tema</small><b>${E.tema?TEMAS[E.tema]:"livre"}</b>${E.temaSort?"<i>✦ sorteado</i>":""}</span>
     <span class="eixo"><small>Foco</small><b>${E.foco?FOCOS[E.foco]:"livre"}</b>${E.focoSort?"<i>✦ sorteado</i>":""}</span>
     <span class="eixo"><small>Nível</small><b>${NIVEL[niv]}</b></span>
@@ -1258,7 +1387,8 @@ function renderHist(){
     <div class="stat"><b>${recordeJornada()}</b><span>recorde da jornada, em dias</span></div>
     <div class="stat"><b>${sem}/7</b><span>dias com prática na semana</span></div>
     <div class="stat"><b>${desc}/${C.length}</b><span>cartas já feitas</span></div>
-    <div class="stat"><b>${todas.length}</b><span>cartas feitas no total</span></div>`;
+    <div class="stat"><b>${todas.length}</b><span>cartas feitas no total</span></div>`
+    + (Object.keys(dois).some(praticou)?`<div class="stat"><b>${Object.keys(dois).filter(praticou).length}</b><span>dias de prática a dois</span></div>`:"");
   $("#strip").innerHTML=strip.join("");
   renderJornada();
 }
@@ -1320,6 +1450,7 @@ function marcar(c,valor){
   if(valor) done.add(c.k); else done.delete(c.k);
   if(done.size) hist[hojeISO]=[...done]; else delete hist[hojeISO];
   store.set("mn-hist",hist);
+  if(valor&&aDois()){ dois[hojeISO]=comQuem; store.set("mn-dois",dois); }
   document.querySelectorAll(`.card[data-id="${c.id}"]`).forEach(e=>e.classList.toggle("done",done.has(c.k)));
   progresso();renderHist();checarConquistas();
 }
@@ -1344,7 +1475,7 @@ document.addEventListener("input",e=>{if(e.target.matches(".reg input"))salvarRe
 function aviso(txt,tipo){const m=$("#ioMsg");m.textContent=txt;m.className="small io-msg "+(tipo||"")}
 $("#exportar").onclick=()=>{
   const dados={app:"baralho-movimento-natural",versao:2,exportadoEm:new Date().toISOString(),
-    preferencias:{dur,niv,tema,foco,equipamentos:eqs},historico:hist,anotacoes:reg,desafios:des,testes,respiracao:rsp};
+    preferencias:{dur,niv,tema,foco,equipamentos:eqs,com:comQuem},historico:hist,dois,anotacoes:reg,desafios:des,testes,respiracao:rsp};
   const blob=new Blob([JSON.stringify(dados,null,2)],{type:"application/json"});
   const a=document.createElement("a");
   a.href=URL.createObjectURL(blob);a.download=`baralho-movimento-${hojeISO}.json`;
@@ -1380,6 +1511,7 @@ function aplicarPrefs(p){
   if(p.tema==="sortear"||p.tema==="livre"||TEMAS[p.tema]) tema=p.tema;
   if(p.foco==="sortear"||p.foco==="livre"||FOCOS[p.foco]) foco=p.foco;
   if(Array.isArray(p.equipamentos)) eqs=Object.keys(EQUIP).filter(e=>p.equipamentos.includes(e));
+  if(COM[p.com]){ comQuem=p.com; store.set("mn-com",comQuem); $("#com").value=comQuem; }
   store.set("mn-dur",dur);store.set("mn-niv",niv);store.set("mn-tema",tema);store.set("mn-foco",foco);store.set("mn-eq",eqs);
   $("#dur").value=dur;$("#niv").value=niv;$("#tema").value=tema;$("#foco").value=foco;syncEq();
   return true;
@@ -1424,6 +1556,8 @@ $("#arquivo").onchange=async e=>{
   }
   salvarResp();
   salvarDes(); store.set("mn-testes",testes);
+  const doisN={}; for(const [d,v] of Object.entries(objOuVazio(dados.dois))) if(/^\d{4}-\d{2}-\d{2}$/.test(d)&&(v==="adulto"||v==="crianca")) doisN[d]=v;
+  dois = modo==="substituir" ? doisN : {...doisN,...dois}; store.set("mn-dois",dois);
   if(modo==="substituir"){ hist=novo; reg=novoReg; }
   else{
     for(const [d,ks] of Object.entries(novo)) hist[d]=[...new Set([...(hist[d]||[]),...ks])];
@@ -1441,7 +1575,7 @@ $("#arquivo").onchange=async e=>{
 
 $("#apagar").onclick=()=>{
   if(!confirm("Apagar todo o histórico de cartas feitas e as anotações? Isso não pode ser desfeito.")) return;
-  hist={};reg={};done=new Set();store.set("mn-hist",hist);store.set("mn-reg",reg);recalcHist();renderHist();distribuir();
+  hist={};reg={};dois={};done=new Set();store.set("mn-hist",hist);store.set("mn-reg",reg);store.set("mn-dois",dois);recalcHist();renderHist();distribuir();
 };
 renderHist();
 
@@ -1501,9 +1635,11 @@ function corpoCarta(c){
   return (c.eq?`<div class="note"><b>Equipamento</b>${eqTexto(c,"nome")}${temEq(c)?"":" (fora da sua lista atual)"}</div>`:"")
     + (prepInfo[c.id]&&cartasDia.includes(c)?`<div class="note"><b>Preparo</b>Hoje esta carta prepara ${prepInfo[c.id].map(p=>NOMES_PREP[p]).join(" e ")} para o que vem depois na aula.</div>`:"")
     + passos
+    + (c.du&&aDois()?`<div class="note"><b>A dois</b>${c.du}</div>`:"")
     + (c.r?`<div class="note"><b>Respiração</b>${c.r}</div>`:"")
     + (c.c?`<div class="note"><b>Cuidado</b>${c.c}</div>`:"")
-    + (c.v?`<div class="note"><b>Variação</b>${c.v}</div>`:"");
+    + (c.v?`<div class="note"><b>Variação</b>${c.v}</div>`:"")
+    + (c.cr&&comQuem!=="adulto"?`<div class="note"><b>Com criança</b>${c.cr}</div>`:"");
 }
 function abrir(c){
   atual=c;const m=$("#modal");m.style.setProperty("--c",`var(${S[c.n].cor})`);
@@ -1511,9 +1647,10 @@ function abrir(c){
   $("#m-kick").innerHTML=`${svg(c.n)} ${S[c.n].nome} ${c.num}`;
   $("#m-title").textContent=c.t;
   $("#m-fig").innerHTML=figura(c); $("#m-fig").hidden=!FIG[c.t];
-  $("#m-info").innerHTML=`<span>${c.d}</span>·<span>${dots(c.l)} ${NIVEL[c.l]}</span>${c.os.length?`·<span>${origTags(c)} ${c.os.map(o=>ESC[o].nome).join(" · ")}</span>`:""}`;
+  $("#m-info").innerHTML=`<span>${c.d}</span>·<span>${c.lc?`${dots(c.lc)} com criança, ${dots(c.l)} com adulto`:`${dots(c.l)} ${NIVEL[c.l]}`}</span>${c.os.length?`·<span>${origTags(c)} ${c.os.map(o=>ESC[o].nome).join(" · ")}</span>`:""}`;
   $("#m-axes").innerHTML = c.te.map(t=>`<span class="pill${t===E.tema?" hit":""}">Tema: ${TEMAS[t]}</span>`).join("")
     + c.fo.map(f=>`<span class="pill${f===E.foco?" hit":""}">Foco: ${FOCOS[f]}</span>`).join("")
+    + (c.n==="encontro"?`<span class="pill">A dois, ${COM_CURTO[c.com]}</span>`:"")
     + `<span class="pill">${histCarta(c.k)}</span>`;
   $("#m-body").innerHTML = corpoCarta(c) + regHTML(c,"m-reg");
   $("#m-done").textContent = done.has(c.k)?"Desmarcar de hoje":"Marcar como feita hoje";
@@ -1612,6 +1749,12 @@ $("#aula").addEventListener("keydown",e=>{
 
 /* ---------- controles ---------- */
 $("#dur").onchange=e=>{dur=e.target.value;store.set("mn-dur",dur);distribuir()};
+$("#com").onchange=e=>{
+  comQuem=e.target.value; store.set("mn-com",comQuem);
+  if(aDois()&&!store.get("mn-cuidados-dois",false)) $("#dlg-dois").showModal();
+  distribuir();
+};
+$("#dlg-dois").addEventListener("close",()=>store.set("mn-cuidados-dois",true));
 $("#niv").onchange=e=>{niv=e.target.value;store.set("mn-niv",niv);distribuir()};
 $("#tema").onchange=e=>{tema=e.target.value;store.set("mn-tema",tema);distribuir()};
 $("#foco").onchange=e=>{foco=e.target.value;store.set("mn-foco",foco);distribuir()};
@@ -2198,6 +2341,9 @@ function conquistas(){
   }
   const J={7:["Uma semana","7 dias de jornada."],21:["Três semanas","21 dias de jornada."],66:["Hábito formado","66 dias de jornada: o tempo médio para um hábito ficar automático."],100:["Cem dias","100 dias de jornada."]};
   for(const m of [7,21,66,100]) R.push({nome:J[m][0],desc:J[m][1],icone:String(m),cor:"--back1",data:marcos[m]||null,prog:`${Math.min(jornada().n,m)} de ${m}`});
+  const dd=Object.keys(dois).filter(praticou).sort();
+  R.push({nome:"Primeira a dois",desc:"Fazer a primeira prática a dois.",icone:svg("encontro"),cor:"--s-encontro",data:dd[0]||null});
+  R.push({nome:"Dez dias a dois",desc:"Praticar a dois em dez dias diferentes.",icone:svg("encontro"),cor:"--s-encontro",data:dd[9]||null,prog:`${Math.min(dd.length,10)} de 10`});
   R.push({nome:"Recomeço",desc:"Voltar a praticar depois de uma pausa que interrompeu a jornada.",icone:"↺",cor:"--back1",data:retorno});
   for(const [id,D] of Object.entries(DESAFIOS)){
     const c=(des.concluidos[id]||[])[0];
