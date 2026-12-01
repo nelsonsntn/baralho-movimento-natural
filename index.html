@@ -25,11 +25,14 @@
   /* nomes comuns da família de apps (Clareira, Mirante, Coxia, Oficina) */
   --acento:var(--back1); --verso1:var(--back1); --verso2:var(--back2);
   --serif:Fraunces,Georgia,serif; --sans:"Source Sans 3",system-ui,sans-serif;
+  /* variáveis da família usadas pelas Notícias */
+  --f-bg:var(--bg); --f-paper:var(--paper); --f-ink:var(--ink); --f-muted:var(--muted); --f-line:var(--line);
+  --f-acento:var(--back1); --f-serif:var(--serif); --f-sans:var(--sans);
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
     --bg:#1d1a17; --paper:#2a2622; --ink:#efe7da; --muted:#b0a493; --line:#443d35;
-    --back1:#2f4a3c; --back2:#22362b; --shadow:0 2px 6px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);
+    --back1:#2f4a3c; --back2:#22362b; --f-acento:#86b46e; --shadow:0 2px 6px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);
     --s-principio:#d0a457; --s-ar:#72a8c8; --s-despertar:#e0915a; --s-bicho:#86b46e;
     --s-postura:#5bb3a8; --s-caminho:#b5b55c; --s-chao:#cd7d60; --s-forca:#c8738f; --s-equilibrio:#a48cc9; --s-encontro:#e0707f; --s-repouso:#8193c4;
     --o-bg:#72a8c8; --o-gn:#cd7d60; --o-io:#d0a457; --o-ca:#c8738f; --o-mn:#c4a46a; --o-ip:#8f9fd0;
@@ -349,12 +352,52 @@ dialog.resp{--c:var(--s-ar)}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media (max-width:520px){.slot-label span+span{display:none}.spread{grid-template-columns:repeat(2,1fr);gap:12px}.front h3{font-size:15px}.front .meta{font-size:11px}.front .foco{font-size:10px}}
+/*NOTICIAS-CSS-INICIO*/
+/* =====================================================================
+   NOTÍCIAS (comum aos cinco apps). Arquivo-mestre: familia/noticias.css,
+   copiado por familia/aplicar.py entre as marcas NOTICIAS-CSS.
+   Usa as variáveis --f-bg --f-paper --f-ink --f-muted --f-line --f-acento.
+   ===================================================================== */
+.f-noti-tem .f-noti-ponto{overflow:visible}
+.f-noti-tem .f-noti-ponto:not(.f-cfg):not(.cfg-btn){position:relative}
+.f-noti-tem .f-noti-ponto::after{content:"";position:absolute;top:1px;right:1px;width:11px;height:11px;border-radius:50%;background:var(--f-noti,#c8432b);box-shadow:0 0 0 2px var(--f-paper);pointer-events:none}
+.fni-ponto{display:none;width:10px;height:10px;border-radius:50%;background:var(--f-noti,#c8432b);vertical-align:middle;margin:0 6px;flex:none}
+.f-noti-tem .fni-ponto{display:inline-block}
+
+#f-noti-aviso{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:70;display:flex;align-items:stretch;width:min(440px,calc(100% - 24px));background:var(--f-paper);color:var(--f-ink);border:1px solid var(--f-line);border-left:5px solid var(--f-acento);border-radius:12px;box-shadow:0 8px 28px rgba(0,0,0,.25);font-family:var(--f-sans,system-ui,sans-serif);animation:fnaEntra .35s ease-out}
+#f-noti-aviso button{font:inherit;background:none;border:0;color:inherit;cursor:pointer;margin:0;-webkit-text-fill-color:currentColor}
+#f-noti-aviso .fna-ver{flex:1;text-align:left;padding:10px 12px;min-width:0}
+#f-noti-aviso .fna-ver b{display:block;font-weight:600}
+#f-noti-aviso .fna-ver small{display:block;color:var(--f-muted);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#f-noti-aviso .fna-x{padding:0 14px;font-size:22px;color:var(--f-muted)}
+@keyframes fnaEntra{from{opacity:0;transform:translate(-50%,10px)}to{opacity:1;transform:translate(-50%,0)}}
+@media (prefers-reduced-motion:reduce){#f-noti-aviso{animation:none}}
+
+dialog.f-noti{border:0;border-radius:18px;padding:0;max-width:560px;width:calc(100% - 28px);max-height:calc(100% - 28px);background:var(--f-paper);color:var(--f-ink);box-shadow:0 20px 60px rgba(0,0,0,.35);font-family:var(--f-sans,system-ui,sans-serif)}
+dialog.f-noti[open]{display:flex;flex-direction:column}
+dialog.f-noti::backdrop{background:rgba(20,16,12,.55)}
+.fn-head{padding:20px 22px 12px;border-bottom:1px solid var(--f-line);position:relative;flex:none}
+.fn-head::before{content:"";position:absolute;left:0;top:0;right:0;height:6px;background:var(--f-acento);border-radius:18px 18px 0 0}
+.fn-kicker{color:var(--f-acento);font-weight:600;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+.fn-head h2{font-family:var(--f-serif,Georgia,serif);font-weight:600;margin:4px 0 2px;font-size:26px;line-height:1.15;color:var(--f-ink)}
+.fn-head p{margin:0;color:var(--f-muted);font-size:14px}
+.fn-body{padding:6px 22px 6px;overflow:auto;flex:1 1 auto}
+.fn-item{padding:14px 0;border-bottom:1px solid var(--f-line)}
+.fn-item:last-child{border-bottom:0}
+.fn-data{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--f-muted);font-weight:600}
+.fn-novo{display:inline-block;margin-left:6px;padding:0 8px;border-radius:999px;background:var(--f-noti,#c8432b);color:#fff;font-size:11px;letter-spacing:.04em;vertical-align:1px}
+.fn-item h3{font-family:var(--f-serif,Georgia,serif);font-weight:600;font-size:19px;line-height:1.2;margin:4px 0 6px;color:var(--f-ink)}
+.fn-item ul{margin:0;padding-left:20px}
+.fn-item li{margin:0 0 5px;line-height:1.4}
+.fn-foot{display:flex;justify-content:flex-end;padding:12px 22px 18px;flex:none;border-top:1px solid var(--f-line)}
+.fn-foot button{font:inherit;font-weight:600;padding:9px 20px;border-radius:999px;border:1px solid var(--f-line);background:var(--f-bg);color:var(--f-ink);cursor:pointer;margin:0;-webkit-text-fill-color:currentColor}
+/*NOTICIAS-CSS-FIM*/
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
-    <button class="btn cfg-btn" id="abrir-config" aria-haspopup="dialog" aria-label="Configurações" title="Configurações">⚙</button>
+    <button class="btn cfg-btn f-noti-ponto" id="abrir-config" aria-haspopup="dialog" aria-label="Configurações" title="Configurações">⚙</button>
     <div class="h-tit">
       <h1>Clareira</h1>
       <p>Uma prática diária de movimento natural, sorteada em cartas</p>
@@ -447,6 +490,7 @@ dialog.resp{--c:var(--s-ar)}
 <dialog id="config" class="cfg" aria-label="Configurações">
   <div class="m-head"><div class="kicker">Clareira</div><h2>Configurações</h2></div>
   <div class="m-body">
+    <button class="cfg-item" id="cfg-noti" onclick="fNoticias()"><span><b>Notícias</b><small class="fni-sub">O que mudou em cada atualização</small></span><span aria-hidden="true"><span class="fni-ponto"></span>›</span></button>
     <button class="cfg-item" id="cfg-guia"><span><b>Como usar</b><small>Para que serve o baralho, o arco da aula, os eixos, a respiração, os desafios e o uso no celular</small></span><span aria-hidden="true">›</span></button>
     <button class="cfg-item" id="cfg-instalar" hidden><span><b>Instalar no aparelho</b><small>Ícone na tela inicial e uso sem internet</small></span><span aria-hidden="true">›</span></button>
     <button class="cfg-item" id="cfg-percurso"><span><b>Seu percurso</b><small>Dias praticados, últimos 28 dias, exportar, importar e apagar o histórico</small></span><span aria-hidden="true">›</span></button>
@@ -590,6 +634,109 @@ dialog.resp{--c:var(--s-ar)}
 </dialog>
 
 <script>
+/*NOTICIAS-JS-INICIO*/
+/* =====================================================================
+   NOTÍCIAS: as novidades de cada atualização (comum aos cinco apps).
+   Arquivo-mestre: Projetos Claude/familia/noticias.js, copiado para cada
+   app por familia/aplicar.py entre as marcas NOTICIAS-JS.
+   Uso no app:
+     const NOTICIAS = [{id:"2026-12-01", titulo:"…", itens:["…","…"]}, …]  (mais recente primeiro;
+       id = data AAAA-MM-DD, com sufixo -b, -c se houver duas no mesmo dia)
+     fNotiIniciar({lista:NOTICIAS, chave:"app-noticias", app:"Nome", artigo:"na", jaUsava:true/false});
+   O botão ⚙ e o item "Notícias" dos ajustes levam a classe "f-noti-ponto"
+   (ganham um ponto no canto quando há novidade; <span class="fni-ponto"></span> é um ponto em linha) e chamam fNoticias(). Um elemento com a
+   classe "fni-sub" recebe o resumo ("1 novidade · 1 de dezembro de 2026").
+   ===================================================================== */
+let F_NOTI = null;
+const fNotiEsc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fNotiData = id => { const m = /^(\d{4})-(\d\d)-(\d\d)/.exec(id||""); if(!m) return id||"";
+  return new Date(+m[1], +m[2]-1, +m[3]).toLocaleDateString("pt-BR", {day:"numeric", month:"long", year:"numeric"}); };
+
+function fNotiIniciar(o){
+  F_NOTI = o;
+  let visto = null;
+  try{ visto = localStorage.getItem(o.chave); }catch(e){}
+  if(visto == null){
+    /* primeira vez com Notícias: quem já usava o app vê a última novidade; quem chegou agora não vê nada marcado */
+    const ref = o.lista[o.jaUsava ? 1 : 0];
+    visto = ref ? ref.id : "";
+    fNotiGuardar(visto);
+  }
+  F_NOTI.visto = visto;
+  fNotiMarca();
+  if(fNotiNovas() > 0) setTimeout(fNotiAviso, 900);
+}
+function fNotiGuardar(id){ if(F_NOTI) F_NOTI.visto = id; try{ localStorage.setItem(F_NOTI.chave, id); }catch(e){} }
+function fNotiNovas(){
+  if(!F_NOTI) return 0;
+  const i = F_NOTI.lista.findIndex(n => n.id === F_NOTI.visto);
+  return i < 0 ? F_NOTI.lista.length : i;
+}
+function fNotiMarca(){
+  document.documentElement.classList.toggle("f-noti-tem", fNotiNovas() > 0);
+  document.querySelectorAll(".fni-sub").forEach(e => e.textContent = fNotiResumo());
+}
+function fNotiVisto(){
+  if(F_NOTI && F_NOTI.lista[0]) fNotiGuardar(F_NOTI.lista[0].id);
+  fNotiMarca();
+  const a = document.getElementById("f-noti-aviso"); if(a) a.remove();
+}
+/* texto curto para o item dos ajustes */
+function fNotiResumo(){
+  if(!F_NOTI || !F_NOTI.lista[0]) return "";
+  const n = fNotiNovas();
+  return (n ? (n === 1 ? "1 novidade · " : n + " novidades · ") : "Última: ") + fNotiData(F_NOTI.lista[0].id);
+}
+
+/* aviso discreto no pé da tela, uma vez, depois de uma atualização */
+function fNotiAviso(){
+  if(document.getElementById("f-noti-aviso") || fNotiNovas() === 0) return;
+  const d = document.createElement("div");
+  d.id = "f-noti-aviso"; d.setAttribute("role", "status");
+  d.innerHTML = `<button type="button" class="fna-ver"><b>Novidades ${fNotiEsc(F_NOTI.artigo||"no")} ${fNotiEsc(F_NOTI.app||"app")}</b><small>${fNotiEsc(F_NOTI.lista[0].titulo)} ›</small></button>
+    <button type="button" class="fna-x" aria-label="Dispensar">×</button>`;
+  d.querySelector(".fna-ver").onclick = fNoticias;
+  d.querySelector(".fna-x").onclick = fNotiVisto;
+  document.body.appendChild(d);
+  setTimeout(() => d.remove(), 15000);
+}
+
+/* a lista completa */
+function fNoticias(){
+  if(!F_NOTI) return;
+  const novas = fNotiNovas();
+  let d = document.getElementById("f-noti");
+  if(!d){
+    d = document.createElement("dialog"); d.id = "f-noti"; d.className = "f-noti";
+    d.addEventListener("click", e => { if(e.target === d) d.close(); });
+    document.body.appendChild(d);
+  }
+  d.setAttribute("aria-label", "Notícias");
+  d.innerHTML = `<div class="fn-head"><div class="fn-kicker">${fNotiEsc(F_NOTI.app||"")}</div><h2>Notícias</h2>
+      <p>O que mudou em cada atualização.</p></div>
+    <div class="fn-body">${F_NOTI.lista.map((n, i) => `<section class="fn-item${i < novas ? " nova" : ""}">
+        <div class="fn-data">${fNotiEsc(fNotiData(n.id))}${i < novas ? ' <span class="fn-novo">novo</span>' : ""}</div>
+        <h3>${fNotiEsc(n.titulo)}</h3>
+        ${n.itens && n.itens.length ? `<ul>${n.itens.map(t => `<li>${fNotiEsc(t)}</li>`).join("")}</ul>` : ""}
+      </section>`).join("")}</div>
+    <div class="fn-foot"><button type="button" onclick="document.getElementById('f-noti').close()">Fechar</button></div>`;
+  if(!d.open) d.showModal();
+  d.querySelector(".fn-body").scrollTop = 0;
+  fNotiVisto();
+  if(typeof F_NOTI.depois === "function") F_NOTI.depois();
+}
+/*NOTICIAS-JS-FIM*/
+/* NOTÍCIAS deste app: a mais recente primeiro. A cada atualização, acrescente uma no topo
+   (id = data AAAA-MM-DD; -b, -c... se houver mais de uma no mesmo dia). */
+const NOTICIAS = [
+  {"id": "2026-12-01", "titulo": "Nova seção: Notícias", "itens": ["Nova seção Notícias nos ajustes (⚙), com o que mudou em cada atualização.", "Quando houver novidade, aparece um ponto no ⚙ e, uma vez, um aviso discreto no pé da tela."]},
+  {"id": "2026-11-28-c", "titulo": "Voz", "itens": ["O botão 🔊 no modo aula lê a carta em voz alta e avisa quando o tempo termina.", "No treino de respiração, uma voz guia anuncia cada bloco e as fases: inspire, segure, expire.", "Em ⚙ → Voz: escolher a voz do aparelho, a velocidade e se a carta é lida inteira ou só pelo título."]},
+  {"id": "2026-11-28-b", "titulo": "Práticas a dois", "itens": ["Novo seletor “Com quem?”: sozinho, com um adulto ou com uma criança, em casa e com toque.", "Novo naipe Encontro, com 14 cartas, e versões a dois de muitas cartas do baralho.", "Cuidados na primeira vez e dias a dois contados no seu percurso."]},
+  {"id": "2026-11-28", "titulo": "Novo nome: Clareira", "itens": ["O baralho passou a se chamar Clareira, com novo endereço.", "Visual da família de apps: Tiragem do dia com data, eixos em botões e “Ajustar a tiragem” recolhível.", "⚙ Configurações reúne Como usar, Seu percurso e o Baralho completo."]},
+  {"id": "2026-11-27-b", "titulo": "Respiração e Desafios", "itens": ["Aba Respiração, com treino guiado em blocos.", "Aba Desafios, com desafios de vários dias, testes e conquistas."]},
+  {"id": "2026-11-27", "titulo": "Primeira versão instalável", "itens": ["O baralho virou aplicativo: ícone na tela inicial e uso sem internet.", "Volta ao ponto em que você parou no dia; jornada de dias praticados.", "Histórico guardado no aparelho, com exportar e importar."]}
+];
+const NOTI_JA_USAVA = (()=>{ try{ return Object.keys(localStorage).some(k=>k.startsWith("mn-")); }catch(e){ return false; } })();
 /* ---------- naipes ---------- */
 const S = {
   principio:{nome:"Princípio",cor:"--s-principio",desc:"O tema do dia: uma atitude para levar a todas as cartas.",
@@ -2533,6 +2680,7 @@ guardaVoltar();
 document.addEventListener("pointerdown",guardaVoltar,{capture:true,once:true});
 
 inicio();
+fNotiIniciar({lista:NOTICIAS, chave:"mn-noticias", app:"Clareira", artigo:"na", jaUsava:NOTI_JA_USAVA});
 </script>
 </body>
 </html>
