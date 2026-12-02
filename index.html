@@ -491,6 +491,7 @@ dialog.f-noti::backdrop{background:rgba(20,16,12,.55)}
   <div class="m-head"><div class="kicker">Clareira</div><h2>Configurações</h2></div>
   <div class="m-body">
     <button class="cfg-item" id="cfg-noti" onclick="fNoticias()"><span><b>Notícias</b><small class="fni-sub">O que mudou em cada atualização</small></span><span aria-hidden="true"><span class="fni-ponto"></span>›</span></button>
+    <button class="cfg-item" id="cfg-largo" onclick="location.href='https://nelsonsntn.github.io/largo/'"><span><b>← Voltar ao Largo</b><small>Todos os apps num lugar só</small></span><span aria-hidden="true">›</span></button>
     <button class="cfg-item" id="cfg-guia"><span><b>Como usar</b><small>Para que serve o baralho, o arco da aula, os eixos, a respiração, os desafios e o uso no celular</small></span><span aria-hidden="true">›</span></button>
     <button class="cfg-item" id="cfg-instalar" hidden><span><b>Instalar no aparelho</b><small>Ícone na tela inicial e uso sem internet</small></span><span aria-hidden="true">›</span></button>
     <button class="cfg-item" id="cfg-percurso"><span><b>Seu percurso</b><small>Dias praticados, últimos 28 dias, exportar, importar e apagar o histórico</small></span><span aria-hidden="true">›</span></button>
@@ -729,6 +730,9 @@ function fNoticias(){
 /* NOTÍCIAS deste app: a mais recente primeiro. A cada atualização, acrescente uma no topo
    (id = data AAAA-MM-DD; -b, -c... se houver mais de uma no mesmo dia). */
 const NOTICIAS = [
+  {id:"2026-12-02", titulo:"Nasce o Largo, a praça de todos os apps", itens:[
+    "O Largo reúne todos os apps num lugar só: Clareira, Mirante, Coxia, Oficina, Varanda, Claraboia e Galpão, com uma pergunta rápida para ajudar a escolher por onde começar e as novidades de todos juntas. Fica em nelsonsntn.github.io/largo.",
+    "Nos ajustes (⚙) há agora um item para voltar ao Largo."]},
   {"id": "2026-12-01", "titulo": "Nova seção: Notícias", "itens": ["Nova seção Notícias nos ajustes (⚙), com o que mudou em cada atualização.", "Quando houver novidade, aparece um ponto no ⚙ e, uma vez, um aviso discreto no pé da tela."]},
   {"id": "2026-11-28-c", "titulo": "Voz", "itens": ["O botão 🔊 no modo aula lê a carta em voz alta e avisa quando o tempo termina.", "No treino de respiração, uma voz guia anuncia cada bloco e as fases: inspire, segure, expire.", "Em ⚙ → Voz: escolher a voz do aparelho, a velocidade e se a carta é lida inteira ou só pelo título."]},
   {"id": "2026-11-28-b", "titulo": "Práticas a dois", "itens": ["Novo seletor “Com quem?”: sozinho, com um adulto ou com uma criança, em casa e com toque.", "Novo naipe Encontro, com 14 cartas, e versões a dois de muitas cartas do baralho.", "Cuidados na primeira vez e dias a dois contados no seu percurso."]},
