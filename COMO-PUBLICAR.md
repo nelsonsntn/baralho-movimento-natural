@@ -1,4 +1,4 @@
-# Baralho do Movimento Natural — aplicativo
+# Clareira — aplicativo
 
 **Endereço:** https://clarejo.com.br/clareira/
 **Repositório:** https://github.com/nelsonsntn/clareira
@@ -12,21 +12,21 @@ Os dados de cada pessoa (histórico, anotações, preferências) ficam só no ap
 
 Depois da primeira abertura, o aplicativo funciona sem internet.
 
-## Atualizar depois de mudar o baralho
+## Atualizar depois de mudar o app
 
-O arquivo de trabalho continua sendo `../baralho-bioginastica.html`. Depois de mudá-lo, rode nesta pasta:
+O arquivo de trabalho é o próprio `index.html` desta pasta (como nos outros apps da família). Depois de mudá-lo, rode nesta pasta:
 
 ```
 ./publicar.sh
 ```
 
-Ele copia o baralho para `index.html`, muda a versão do cache (para os celulares receberem a novidade), faz o commit e envia ao GitHub. Em 1 ou 2 minutos o endereço mostra a versão nova. No celular, a atualização aparece na segunda vez que o aplicativo for aberto com internet.
+Ele muda a versão do cache (para os celulares receberem a novidade), faz o commit e envia ao GitHub. Em 1 ou 2 minutos o endereço mostra a versão nova. No celular, a atualização aparece na segunda vez que o aplicativo for aberto com internet.
 
 Para só preparar a pasta, sem publicar, use `./atualizar.sh`.
 
 ## Arquivos
 
-- `index.html`: o baralho (gerado; não edite direto).
+- `index.html`: o app inteiro (arquivo de trabalho).
 - `manifest.webmanifest`: nome, cores e ícones do aplicativo.
 - `sw.js`: guarda o aplicativo para uso sem internet.
 - `icone*.png`, `icone.svg`: ícones.

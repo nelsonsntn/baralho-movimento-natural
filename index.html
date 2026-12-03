@@ -27,7 +27,7 @@
   --serif:Fraunces,Georgia,serif; --sans:"Source Sans 3",system-ui,sans-serif;
   /* variáveis da família usadas pelas Notícias */
   --f-bg:var(--bg); --f-paper:var(--paper); --f-ink:var(--ink); --f-muted:var(--muted); --f-line:var(--line);
-  --f-acento:var(--back1); --f-serif:var(--serif); --f-sans:var(--sans);
+  --f-acento:var(--back1); --f-acento-texto:#fff; --f-sombra:var(--shadow); --f-serif:var(--serif); --f-sans:var(--sans);
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
@@ -42,18 +42,9 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Source Sans 3",system-ui,sans-serif}
 h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;letter-spacing:-.01em}
 .wrap{max-width:1120px;margin:0 auto;padding:24px 16px 64px}
-header{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between;margin-bottom:16px}
-header h1{font-size:clamp(26px,4vw,36px);margin:0;line-height:1.1}
-header p{margin:4px 0 0;color:var(--muted)}
-.tabs{display:flex;gap:4px;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:4px}
-.tabs button{border:0;background:none;color:var(--muted);font:inherit;font-weight:600;padding:6px 14px;border-radius:999px;cursor:pointer}
-.tabs button[aria-selected="true"]{background:var(--ink);color:var(--paper)}
-.tabs .tab-resp{color:var(--s-ar);background:color-mix(in srgb,var(--s-ar) 14%,transparent);display:inline-flex;align-items:center;gap:6px}
-.tabs .tab-resp:hover{background:color-mix(in srgb,var(--s-ar) 24%,transparent)}
-.tabs .tab-resp i{width:10px;height:10px;border-radius:50%;background:var(--s-ar);animation:respira 10s ease-in-out infinite}
-@media (max-width:560px){.tabs{display:grid;grid-auto-flow:column;grid-auto-columns:auto;width:100%}.tabs button{padding:8px 8px;justify-content:center;font-size:14.5px;white-space:nowrap}.tabs .lg{display:none}}
-.dia-lin{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;justify-content:space-between;margin:4px 2px 10px}
-.dia-lin .date{font-size:20px;font-weight:600}
+.f-abas .tab-resp{color:var(--s-ar);background:color-mix(in srgb,var(--s-ar) 14%,transparent);display:inline-flex;align-items:center;gap:6px}
+.f-abas .tab-resp:hover{background:color-mix(in srgb,var(--s-ar) 24%,transparent)}
+.f-abas .tab-resp i{width:10px;height:10px;border-radius:50%;background:var(--s-ar);animation:respira 10s ease-in-out infinite}
 @media (max-width:560px){.eixos .lbl{display:none}.eixos{gap:6px}.eixo{padding:3px 10px}}
 .ajustar{background:var(--paper);border:1px solid var(--line);border-radius:14px;margin-bottom:16px}
 .ajustar>summary{cursor:pointer;padding:10px 14px;font-weight:600;list-style-position:inside}
@@ -144,11 +135,12 @@ dialog::backdrop{background:rgba(20,16,12,.55)}
 .count{font-size:14px;color:var(--muted);margin-bottom:10px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
 
-header{position:relative}
-.h-tit{padding-right:52px}
-.cfg-btn.ferr-btn{right:50px;display:flex;align-items:center;justify-content:center}
-header .h-tit{padding-right:102px}
-@media (min-width:561px){header .tabs{margin-right:102px}}
+.f-cab .f-cfg.f-ferr{right:50px;display:flex;align-items:center;justify-content:center}
+.f-cab.dois h1,.f-cab.dois p{padding-right:102px}
+#instalar{margin:0 0 12px}
+.mais-dia{display:block;width:100%;text-align:left;margin:22px 0 0;padding:14px 16px;border:1px dashed var(--line);border-radius:14px;background:var(--paper);color:var(--ink);font:inherit;cursor:pointer}
+.mais-dia b{display:block;font-family:var(--serif);font-size:19px;font-weight:600}
+.f-abas .tab-resp{justify-content:center}
 dialog.ferr{--c:var(--back1)}
 #ferr-corpo{flex:1;overflow:auto;padding:18px 22px}
 #ferr-corpo .kicker{color:var(--c);font-weight:600;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
@@ -173,7 +165,6 @@ dialog.ferr{--c:var(--back1)}
 .iv-painel[data-fase="trab"] .small{color:#fff}
 .iv-bts{display:grid;grid-template-columns:2fr 1fr 1fr;gap:8px;margin-top:12px}
 .iv-bts .btn{padding:14px 10px}
-.cfg-btn{position:absolute;top:0;right:0;width:42px;height:42px;padding:0;font-size:22px;line-height:1;border-radius:999px;background:var(--paper)}
 dialog.cfg{--c:var(--back1)}
 dialog.cfg-guia{max-width:720px}
 dialog.cfg-guia .m-body{max-height:70vh;font-size:15px}
@@ -400,6 +391,94 @@ dialog.resp{--c:var(--s-ar)}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media (max-width:520px){.slot-label span+span{display:none}.spread{grid-template-columns:repeat(2,1fr);gap:12px}.front h3{font-size:15px}.front .meta{font-size:11px}.front .foco{font-size:10px}}
+/*FAMILIA-CSS-INICIO*/
+/* =====================================================================
+   FAMÍLIA DOS APPS (Clareira, Mirante, Coxia, Oficina)
+   Arquivo-mestre: Projetos Claude/familia/familia.css
+   É copiado para dentro de cada app por familia/aplicar.py, entre as
+   marcas FAMILIA-CSS. Não edite a cópia dentro do app: edite aqui e rode
+   o script de novo.
+   Cada app define, antes deste bloco, as variáveis:
+     --f-bg --f-paper --f-ink --f-muted --f-line --f-acento --f-acento-texto --f-sombra
+   ===================================================================== */
+:root{--f-serif:Fraunces,Georgia,serif;--f-sans:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;--f-ouro:#b98a3a}
+
+/* ---------- cabeçalho: nome, subtítulo e ⚙ ---------- */
+.f-cab{position:relative;margin:0 0 12px}
+.f-cab h1{font-family:var(--f-serif);font-weight:600;letter-spacing:-.01em;font-size:clamp(28px,6vw,34px);line-height:1.1;margin:0;padding-right:52px;color:var(--f-ink)}
+.f-cab p{margin:4px 0 0;color:var(--f-muted);font-size:15px;line-height:1.35;padding-right:52px}
+.f-cfg{position:absolute;top:0;right:0;width:42px;height:42px;padding:0;border-radius:999px;border:1px solid var(--f-line);background:var(--f-paper);color:var(--f-ink);font-size:21px;line-height:1;cursor:pointer}
+.f-cfg[aria-current="page"]{background:var(--f-ink);color:var(--f-paper)}
+
+/* ---------- abas em pílula ---------- */
+.f-abas{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;background:var(--f-paper);border:1px solid var(--f-line);border-radius:999px;padding:4px;margin:0 0 12px}
+.f-abas button{border:0;background:none;color:var(--f-muted);font:inherit;font-family:var(--f-sans);font-weight:600;font-size:15px;padding:8px 4px;border-radius:999px;cursor:pointer;white-space:nowrap;-webkit-text-fill-color:currentColor}
+.f-abas button[aria-selected="true"]{background:var(--f-ink);color:var(--f-paper)}
+@media (max-width:400px){.f-abas button{font-size:14px;padding:8px 2px}}
+
+/* ---------- faixa de socorro ---------- */
+.f-socorro{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;font:inherit;text-align:left;border-radius:12px;padding:10px 14px;margin:0 0 14px;cursor:pointer;border:1px solid color-mix(in srgb,var(--f-sc) 50%,transparent);background:color-mix(in srgb,var(--f-sc) 15%,var(--f-paper));color:var(--f-ink)}
+.f-socorro b{font-weight:600}
+.f-socorro small{display:block;color:var(--f-muted);font-size:13px}
+.f-socorro>span:last-child{font-size:22px;color:var(--f-sc)}
+
+/* ---------- linha do dia e rótulos ---------- */
+.f-dia{display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline;justify-content:space-between;margin:4px 2px 10px}
+.f-dia h2{font-family:var(--f-serif);font-weight:600;font-size:20px;margin:0}
+.f-dia span{color:var(--f-muted);font-size:14px}
+.f-rot{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--f-muted);font-weight:600;margin:18px 2px 8px}
+
+/* ---------- cartas (as mesmas da Clareira, só a frente) ---------- */
+.f-mao{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:14px;margin:0 0 14px}
+.f-mao.mini{grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:10px}
+.f-mao.mini .f-carta{padding:10px 8px 7px}
+.f-mao.mini .fc-canto{font-size:11px}
+.f-slot{display:flex;flex-direction:column;gap:5px;min-width:0}
+.f-slot>small{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--f-muted);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.f-carta{position:relative;aspect-ratio:2/3;width:100%;border-radius:14px;background:var(--f-paper);border:1px solid var(--f-line);box-shadow:var(--f-sombra);display:flex;flex-direction:column;padding:12px 11px 9px;overflow:hidden;cursor:pointer;text-align:center;color:var(--f-ink);font:inherit;font-family:var(--f-sans);-webkit-text-fill-color:currentColor;transition:transform .15s}
+.f-carta:hover{transform:translateY(-2px)}
+.f-carta:focus-visible{outline:3px solid var(--f-ouro);outline-offset:2px}
+.f-carta::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:var(--c)}
+.fc-canto{display:flex;justify-content:space-between;align-items:center;gap:6px;color:var(--c);font-weight:600;font-size:12px;text-align:right;line-height:1.15}
+.fc-canto svg{width:18px;height:18px;flex:none}
+.fc-emb{flex:1;display:flex;align-items:center;justify-content:center;color:var(--c);min-height:0}
+.fc-emb svg{width:46%;max-width:80px;max-height:100%;opacity:.9}
+.f-carta h3{font-family:var(--f-serif);font-weight:600;margin:0;font-size:16px;line-height:1.15;letter-spacing:-.01em}
+.fc-sub{font-size:10.5px;color:var(--c);font-weight:600;text-transform:uppercase;letter-spacing:.05em;margin-top:4px;line-height:1.25}
+.fc-meta{font-size:11.5px;color:var(--f-muted);margin-top:3px}
+.fc-passo{font-size:11px;line-height:1.3;color:var(--f-muted);margin-top:4px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.fc-dots{letter-spacing:1px;font-size:10px;color:var(--c);margin-top:4px}
+.f-mao.mini .f-carta h3{font-size:14px}
+.f-mao.mini .fc-passo{display:none}
+.f-carta.feita{filter:saturate(.4)}
+.f-carta.feita>*{opacity:.75}
+.f-carta.feita::after{content:"✓";position:absolute;right:10px;bottom:4px;font-size:20px;color:var(--c);font-weight:700}
+.f-carta.fechada{cursor:default;box-shadow:none;background:transparent;border-style:dashed}
+.f-carta.fechada>*{opacity:.5}
+.f-carta.fechada:hover{transform:none}
+.f-carta.destaque{outline:2px solid var(--c);outline-offset:2px}
+
+/* ---------- ficha (abre ao tocar numa carta) ---------- */
+dialog.f-ficha{border:0;border-radius:18px;padding:0;max-width:580px;width:calc(100% - 28px);max-height:calc(100% - 28px);background:var(--f-paper);color:var(--f-ink);box-shadow:0 20px 60px rgba(0,0,0,.35);font-family:var(--f-sans)}
+dialog.f-ficha[open]{display:flex;flex-direction:column}
+dialog.f-ficha::backdrop{background:rgba(20,16,12,.55)}
+.ff-head{padding:20px 22px 14px;border-bottom:1px solid var(--f-line);position:relative;flex:none}
+.ff-head::before{content:"";position:absolute;left:0;top:0;right:0;height:6px;background:var(--c)}
+.ff-kicker{color:var(--c);font-weight:600;font-size:13px;letter-spacing:.06em;text-transform:uppercase;display:flex;gap:8px;align-items:center}
+.ff-kicker svg{width:18px;height:18px}
+.ff-head h2{font-family:var(--f-serif);font-weight:600;margin:4px 0 6px;font-size:26px;line-height:1.15}
+.ff-info{display:flex;flex-wrap:wrap;gap:6px;color:var(--f-muted);font-size:14px;align-items:center}
+.ff-pill{font-size:12px;border:1px solid var(--f-line);border-radius:999px;padding:1px 9px;color:var(--f-muted)}
+.ff-pill.on{border-color:var(--c);color:var(--c);font-weight:600}
+.ff-body{padding:16px 22px 8px;overflow:auto;flex:1 1 auto}
+.ff-body p{margin:0 0 12px}
+.ff-body ol,.ff-body ul{padding-left:22px;margin:0 0 14px}
+.ff-body li{margin-bottom:6px}
+.ff-nota{border-left:3px solid var(--c);padding:6px 10px;background:color-mix(in srgb,var(--c) 9%,transparent);border-radius:0 8px 8px 0;margin-bottom:10px;font-size:15px}
+.ff-nota b{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--c)}
+.ff-foot{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;padding:12px 22px 18px;flex:none}
+.ff-foot button{margin:0}
+/*FAMILIA-CSS-FIM*/
 /*NOTICIAS-CSS-INICIO*/
 /* =====================================================================
    NOTÍCIAS (comum aos cinco apps). Arquivo-mestre: familia/noticias.css,
@@ -444,25 +523,23 @@ dialog.f-noti::backdrop{background:rgba(20,16,12,.55)}
 </head>
 <body>
 <div class="wrap">
-  <header>
-    <button class="btn cfg-btn ferr-btn" id="abrir-ferr" aria-haspopup="dialog" aria-label="Ferramentas" title="Ferramentas"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 9h18v10H3z"/><path d="M9 9V6.3h6V9"/><path d="M3 13.2h18"/><path d="M10.4 12v2.6h3.2V12"/></g></svg></button>
-    <button class="btn cfg-btn f-noti-ponto" id="abrir-config" aria-haspopup="dialog" aria-label="Configurações" title="Configurações">⚙</button>
-    <div class="h-tit">
-      <h1>Clareira</h1>
-      <p>Uma prática diária de movimento natural, sorteada em cartas</p>
-    </div>
-    <button class="btn primary" id="instalar" hidden>⬇ Instalar no aparelho</button>
-    <div class="tabs" role="tablist">
+  <header class="f-cab dois">
+    <button class="f-cfg f-ferr" id="abrir-ferr" aria-haspopup="dialog" aria-label="Ferramentas" title="Ferramentas"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 9h18v10H3z"/><path d="M9 9V6.3h6V9"/><path d="M3 13.2h18"/><path d="M10.4 12v2.6h3.2V12"/></g></svg></button>
+    <button class="f-cfg f-noti-ponto" id="abrir-config" aria-haspopup="dialog" aria-label="Configurações" title="Configurações">⚙</button>
+    <h1>Clareira</h1>
+    <p>Uma prática diária de movimento natural, sorteada em cartas</p>
+  </header>
+  <button class="btn primary" id="instalar" hidden>⬇ Instalar no aparelho</button>
+  <div class="f-abas" role="tablist">
       <button role="tab" aria-selected="true" data-tab="dia">Tiragem do dia</button>
       <button class="tab-resp" id="tab-resp" aria-haspopup="dialog"><i aria-hidden="true"></i>Respiração</button>
       <button role="tab" aria-selected="false" data-tab="desafios">Trilhas</button>
-    </div>
-  </header>
+  </div>
 
   <section class="jornada" id="jornada" aria-label="Jornada diária"></section>
 
   <section id="tab-dia">
-    <div class="dia-lin"><span class="date" id="hoje"></span><span class="progress" id="prog"></span></div>
+    <div class="f-dia"><h2 id="hoje"></h2><span class="progress" id="prog"></span></div>
     <div class="eixos" id="eixos"></div>
     <details class="ajustar" id="ajustar">
     <summary>Ajustar a tiragem <span class="small">prática, eixos e equipamentos</span></summary>
@@ -513,6 +590,7 @@ dialog.f-noti::backdrop{background:rgba(20,16,12,.55)}
       <div class="deck" id="deck"></div>
       <div class="spread" id="spread"></div>
     </div>
+    <button class="mais-dia" id="mais-dia"><b>＋ Acrescentar ao dia</b><span class="small">uma respiração guiada, uma escada ou temporada, uma carta avulsa, o temporizador</span></button>
   </section>
 
 
@@ -559,6 +637,18 @@ dialog.f-noti::backdrop{background:rgba(20,16,12,.55)}
     <button class="cfg-item" id="cfg-voz"><span><b>Voz</b><small>Leitura das cartas na prática e voz guia na respiração: ligar, escolher a voz e a velocidade</small></span><span aria-hidden="true">›</span></button>
     <button class="cfg-item" id="cfg-baralho"><span><b>Baralho completo</b><small>Todas as cartas, com filtros por naipe, origem, tema, foco, nível e equipamento</small></span><span aria-hidden="true">›</span></button>
     <p class="small" style="margin:12px 2px 4px">Os equipamentos disponíveis ficam na Tiragem do dia, logo acima das cartas.</p>
+  </div>
+  <div class="m-foot"><button class="btn" data-fechar>Fechar</button></div>
+</dialog>
+
+<dialog id="dlg-mais" class="cfg" aria-label="Acrescentar ao dia">
+  <div class="m-head"><div class="kicker">Clareira</div><h2>Acrescentar ao dia</h2></div>
+  <div class="m-body">
+    <p class="small" style="margin-top:0">A tiragem do dia já basta. Isto é para quando quiser mais.</p>
+    <button class="cfg-item" data-mais="resp"><span><b>Respiração</b><small>Um treino guiado de respiração, com ou sem voz</small></span><span aria-hidden="true">›</span></button>
+    <button class="cfg-item" data-mais="trilhas"><span><b>Trilhas</b><small>Uma escada de habilidade, uma temporada de duas semanas ou um desafio de 30 dias</small></span><span aria-hidden="true">›</span></button>
+    <button class="cfg-item" data-mais="baralho"><span><b>Uma carta avulsa</b><small>O baralho completo, com filtros, para escolher uma carta fora da tiragem</small></span><span aria-hidden="true">›</span></button>
+    <button class="cfg-item" data-mais="ferr"><span><b>Temporizador de intervalos</b><small>Trabalho, descanso e rodadas, com voz se quiser</small></span><span aria-hidden="true">›</span></button>
   </div>
   <div class="m-foot"><button class="btn" data-fechar>Fechar</button></div>
 </dialog>
@@ -703,6 +793,54 @@ dialog.f-noti::backdrop{background:rgba(20,16,12,.55)}
 </dialog>
 
 <script>
+/*FAMILIA-JS-INICIO*/
+/* =====================================================================
+   FAMÍLIA DOS APPS: funções comuns (cartas e ficha).
+   Arquivo-mestre: Projetos Claude/familia/familia.js, copiado para cada
+   app por familia/aplicar.py entre as marcas FAMILIA-JS.
+   ===================================================================== */
+const fEsc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fSvg = d => `<svg viewBox="0 0 24 24" aria-hidden="true">${d||""}</svg>`;
+const fDots = (n, de=3) => n ? "●".repeat(Math.min(n,de)) + "○".repeat(Math.max(0,de-n)) : "";
+
+/* Uma carta. o = {c:cor, icone:svg, naipe, num, titulo, sub, meta, passo, nivel, de, feita, fechada, destaque, acao:"código onclick", rotulo} */
+function fCarta(o){
+  const cls = "f-carta" + (o.feita?" feita":"") + (o.fechada?" fechada":"") + (o.destaque?" destaque":"");
+  const tag = o.fechada ? "div" : "button";
+  const acao = (!o.fechada && o.acao) ? ` onclick="${fEsc(o.acao)}"` : "";
+  const aria = ` aria-label="${fEsc((o.naipe?o.naipe+": ":"")+o.titulo+(o.feita?" (feita)":"")+(o.fechada?" (fechada)":""))}"`;
+  const carta = `<${tag} class="${cls}" style="--c:${o.c}"${tag==="button"?' type="button"':""}${acao}${aria}>
+    <span class="fc-canto">${fSvg(o.icone)}<span>${fEsc(o.naipe||"")}${o.num!=null?" "+fEsc(o.num):""}</span></span>
+    <span class="fc-emb">${o.fechada?fSvg('<rect x="6" y="11" width="12" height="9" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9 11V8a3 3 0 0 1 6 0v3" fill="none" stroke="currentColor" stroke-width="1.8"/>'):fSvg(o.icone)}</span>
+    <h3>${fEsc(o.titulo)}</h3>
+    ${o.sub?`<span class="fc-sub">${fEsc(o.sub)}</span>`:""}
+    ${o.meta?`<span class="fc-meta">${fEsc(o.meta)}</span>`:""}
+    ${o.passo?`<span class="fc-passo">${fEsc(o.passo)}</span>`:""}
+    ${o.nivel?`<span class="fc-dots">${fDots(o.nivel,o.de||3)}</span>`:""}
+  </${tag}>`;
+  return o.rotulo!=null ? `<div class="f-slot"><small>${fEsc(o.rotulo)}</small>${carta}</div>` : carta;
+}
+
+/* A ficha. o = {c, icone, kicker, titulo, info:[texto ou {t, on}], corpo:html, botoes:html} */
+function fFicha(o){
+  let d = document.getElementById("f-ficha");
+  if(!d){
+    d = document.createElement("dialog"); d.id = "f-ficha"; d.className = "f-ficha";
+    d.addEventListener("click", e => { if(e.target === d) d.close(); });
+    document.body.appendChild(d);
+  }
+  d.style.setProperty("--c", o.c);
+  d.setAttribute("aria-label", o.titulo);
+  d.innerHTML = `<div class="ff-head"><div class="ff-kicker">${fSvg(o.icone)}<span>${fEsc(o.kicker||"")}</span></div>
+    <h2>${fEsc(o.titulo)}</h2>
+    ${o.info&&o.info.length?`<div class="ff-info">${o.info.map(x=>typeof x==="string"?`<span>${fEsc(x)}</span>`:`<span class="ff-pill${x.on?" on":""}">${fEsc(x.t)}</span>`).join("")}</div>`:""}</div>
+    <div class="ff-body">${o.corpo||""}</div>
+    <div class="ff-foot">${o.botoes||""}<button type="button" class="${o.classeFechar||""}" onclick="fFechar()">Fechar</button></div>`;
+  if(!d.open) d.showModal();
+  d.querySelector(".ff-body").scrollTop = 0;
+}
+function fFechar(){ const d = document.getElementById("f-ficha"); if(d && d.open) d.close(); }
+/*FAMILIA-JS-FIM*/
 /*NOTICIAS-JS-INICIO*/
 /* =====================================================================
    NOTÍCIAS: as novidades de cada atualização (comum aos cinco apps).
@@ -1021,6 +1159,10 @@ fSomIniciar("clareira");
 /* NOTÍCIAS deste app: a mais recente primeiro. A cada atualização, acrescente uma no topo
    (id = data AAAA-MM-DD; -b, -c... se houver mais de uma no mesmo dia). */
 const NOTICIAS = [
+  {id:"2026-12-03-enxuta", titulo:"Tudo num lugar, como nos outros apps", itens:[
+    "No fim da Tiragem do dia há agora “＋ Acrescentar ao dia”: a respiração guiada, as trilhas, uma carta avulsa do baralho e o temporizador, num lugar só.",
+    "O alto da tela ficou igual ao dos outros apps da família. Nada mudou no baralho nem no seu percurso."
+  ]},
   {id:"2026-12-03-endereco", titulo:"Endereço novo: clarejo.com.br", itens:[
     "Os apps da família ganharam casa própria. Agora a Clareira fica em clarejo.com.br/clareira, e o endereço antigo continua funcionando: ele traz você para cá.",
     "Por ser um endereço novo, o navegador o trata como outro site: o que você tinha salvo no endereço antigo não veio junto, e o percurso recomeça aqui.",
@@ -2330,8 +2472,8 @@ $("#redo").onclick=()=>{reroll++;store.set("mn-reroll-"+hojeISO,reroll);distribu
 
 /* ---------- abas e baralho completo ---------- */
 let fNaipe="todos";
-document.querySelectorAll('.tabs [role="tab"]').forEach(b=>b.onclick=()=>{
-  document.querySelectorAll('.tabs [role="tab"]').forEach(x=>x.setAttribute("aria-selected",x===b));
+document.querySelectorAll('.f-abas [role="tab"]').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.f-abas [role="tab"]').forEach(x=>x.setAttribute("aria-selected",x===b));
   for(const t of ["dia","desafios"]) $("#tab-"+t).hidden=b.dataset.tab!==t;
   if(b.dataset.tab==="desafios")renderPainelDesafios();
   salvarSessao();
@@ -2395,7 +2537,7 @@ async function inicio(){
     fNaipe=f.naipe||"todos";
     for(const [id,v] of [["#f-esc",f.esc],["#f-tema",f.tema],["#f-foco",f.foco],["#f-niv",f.niv],["#f-eq",f.eq],["#f-hist",f.hist]]) if(v!=null) $(id).value=v;
     abrirBaralho();
-  } else if(sess&&sess.aba==="desafios") document.querySelector('.tabs [data-tab="desafios"]').click();
+  } else if(sess&&sess.aba==="desafios") document.querySelector('.f-abas [data-tab="desafios"]').click();
   await distribuir(!!(sess&&sess.aula));
   restaurando=false;
   if(!sess){ salvarSessao(); return; }
@@ -2830,7 +2972,7 @@ function chipsTrilha(){
     h+=`<button class="eixo trilha" data-trilha title="Abrir as trilhas"><small>Temporada</small><b>${T.curto||T.nome}</b><i>dia ${diaTemp()}/${T.dias}</i></button>`; }
   return h;
 }
-function abrirTrilhas(){ document.querySelector('.tabs [data-tab="desafios"]').click(); scrollTo({top:0,behavior:"smooth"}); }
+function abrirTrilhas(){ document.querySelector('.f-abas [data-tab="desafios"]').click(); scrollTo({top:0,behavior:"smooth"}); }
 function mudouTrilha(){ salvarTR(); renderTrilhas(); clearTimeout(tEq); tEq=setTimeout(distribuir,300); }
 function marcarLimpa(on){
   if(!TR.esc) return;
@@ -3294,6 +3436,10 @@ $("#cfg-guia").onclick=()=>{ $("#guia").showModal(); $("#guia .m-body").scrollTo
 function abrirBaralho(){ if(!$("#config").open) $("#config").showModal(); filtrar(); $("#dlg-baralho").showModal(); }
 $("#cfg-percurso").onclick=()=>{ renderHist(); $("#dlg-percurso").showModal(); $("#dlg-percurso .m-body").scrollTop=0; };
 $("#cfg-baralho").onclick=abrirBaralho;
+/* Acrescentar ao dia: o que não é da tiragem fica aqui */
+$("#mais-dia").onclick=()=>$("#dlg-mais").showModal();
+document.querySelectorAll("#dlg-mais [data-mais]").forEach(b=>b.onclick=()=>{ $("#dlg-mais").close();
+  ({resp:abrirResp, trilhas:abrirTrilhas, baralho:abrirBaralho, ferr:abrirFerr})[b.dataset.mais](); });
 function pintarCfgVoz(){
   $("#v-aula").checked=VZ.aula; $("#v-resp").checked=VZ.resp; $("#v-var").checked=VZ.var; $("#v-modo").value=VZ.modo; $("#v-var-lbl").style.display=VZ.modo==="titulo"?"none":"flex";
   $("#v-vel").value=VZ.vel; $("#v-vel-txt").textContent=VZ.vel==1?"(normal)":`(${VZ.vel<1?"mais lenta":"mais rápida"}, ${Math.round(VZ.vel*100)}%)`;
@@ -3325,7 +3471,7 @@ function guardaVoltar(){ if(!(history.state&&history.state.mnGuarda)) history.pu
 window.addEventListener("popstate",()=>{
   const d=[...document.querySelectorAll("dialog[open]")].pop();
   if(d) d.close();
-  else { const aba=document.querySelector('.tabs [aria-selected="true"]'); if(aba&&aba.dataset.tab!=="dia") document.querySelector('.tabs [data-tab="dia"]').click(); }
+  else { const aba=document.querySelector('.f-abas [aria-selected="true"]'); if(aba&&aba.dataset.tab!=="dia") document.querySelector('.f-abas [data-tab="dia"]').click(); }
   guardaVoltar();
 });
 guardaVoltar();
