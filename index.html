@@ -314,6 +314,27 @@ dialog.aula[open]{display:flex}
 .link{background:none;border:0;color:var(--muted);text-decoration:underline;font:inherit;font-size:13px;cursor:pointer;padding:0}
 .d-dica{border-left:3px solid var(--line);padding-left:8px}
 .d-ok{color:var(--back1);font-weight:600}
+.tr-intro{margin:0 0 18px;max-width:70ch}
+.tr-degs{display:flex;flex-wrap:wrap;gap:6px}
+.tr-deg{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:3px 10px 3px 4px;font:inherit;font-size:13px;cursor:pointer}
+.tr-deg span{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--line);font-size:11px;font-weight:700}
+.tr-deg.venc{color:var(--muted)}
+.tr-deg.venc span{background:var(--back1);color:var(--paper)}
+.tr-deg.atual{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 16%,var(--paper));font-weight:600}
+.tr-deg.atual span{background:var(--gold);color:var(--paper)}
+.tr-deg.sem-eq{opacity:.55}
+.tr-atual{display:flex;flex-direction:column;gap:2px;border-left:3px solid var(--gold);padding-left:10px}
+.tr-atual small{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.06em;font-weight:600}
+.tr-atual b{font-family:Fraunces,Georgia,serif;font-size:21px;font-weight:500}
+.tr-limpas{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.tr-limpas i{width:14px;height:14px;border-radius:50%;border:2px solid var(--gold)}
+.tr-limpas i.cheio{background:var(--gold)}
+.tr-aviso{color:var(--s-chao)}
+.tr-fixa{color:var(--muted)}
+.tr-dica{color:var(--muted);margin-top:-2px!important}
+.tr-note .btn{margin-top:8px}
+button.eixo.trilha{font:inherit;font-size:14px;color:var(--ink);cursor:pointer;border-color:var(--gold);background:color-mix(in srgb,var(--gold) 12%,var(--paper))}
+.slot-label .prep.tr{color:var(--back1);font-weight:700}
 .guia{display:flex;align-items:center;gap:14px;font-family:Fraunces,Georgia,serif;font-size:20px;color:var(--s-ar)}
 .bolha{width:46px;height:46px;border-radius:50%;background:color-mix(in srgb,var(--s-ar) 30%,transparent);border:2px solid var(--s-ar);animation:respira 10s ease-in-out infinite}
 @keyframes respira{0%,100%{transform:scale(.55)}50%{transform:scale(1)}}
@@ -434,7 +455,7 @@ dialog.f-noti::backdrop{background:rgba(20,16,12,.55)}
     <div class="tabs" role="tablist">
       <button role="tab" aria-selected="true" data-tab="dia">Tiragem do dia</button>
       <button class="tab-resp" id="tab-resp" aria-haspopup="dialog"><i aria-hidden="true"></i>Respiração</button>
-      <button role="tab" aria-selected="false" data-tab="desafios">Desafios</button>
+      <button role="tab" aria-selected="false" data-tab="desafios">Trilhas</button>
     </div>
   </header>
 
@@ -496,6 +517,17 @@ dialog.f-noti::backdrop{background:rgba(20,16,12,.55)}
 
 
   <section id="tab-desafios" hidden>
+    <p class="small tr-intro">As trilhas temperam a tiragem do dia: a escada põe a carta do seu degrau na aula, a temporada fixa o foco e o tema e garante algumas cartas, e o baralho sorteia o resto. Uma escada e uma temporada de cada vez.</p>
+    <div class="d-grupo">
+      <h2>Escadas</h2>
+      <p class="small">Progressões de habilidade, um degrau por vez. Cada degrau é uma carta do baralho.</p>
+      <div class="d-grade" id="tr-escadas"></div>
+    </div>
+    <div class="d-grupo">
+      <h2>Temporadas</h2>
+      <p class="small">Duas semanas com um assunto. Contam só os dias em que você pratica.</p>
+      <div class="d-grade" id="tr-temp"></div>
+    </div>
     <div class="d-grupo">
       <h2>Desafios de 30 dias</h2>
       <p class="small">Desafios extras, que correm junto com o baralho. Cada dia em que você atinge a meta conta um dia; os dias perdidos não zeram o desafio, só adiam o fim. Para começar, escolha um ou dois: é melhor concluir um desafio do que abandonar cinco.</p>
@@ -626,8 +658,10 @@ dialog.f-noti::backdrop{background:rgba(20,16,12,.55)}
       <li><b>Com criança, é ela quem decide o toque e a hora de acabar.</b> Quem ajusta a força é o adulto.</li>
       <li><b>Espaço livre e chão macio</b> nas cartas de luta, de carregar e de voo.</li>
     </ul>
+    <h3>Trilhas</h3>
+    <p>A aba Trilhas dá direção à tiragem sem tirar dela a surpresa. Uma <b>escada</b> é uma progressão de habilidade (Empurrar, Puxar, Pernas, Centro, Coluna para trás, Chão, Equilíbrio, Quatro apoios), e cada degrau é uma carta do baralho. Enquanto a escada estiver ativa, a carta do seu degrau entra todo dia na aula, no encaixe do naipe dela, e o Despertar traz o preparo que ela pede. Dá para começar de qualquer degrau. Quando a carta sair limpa, na dose toda e com boa forma, toque em “Saiu limpa hoje”, na ficha da carta ou na própria escada. Com dois dias assim, o próximo degrau fica pronto, mas só sobe quando você decide, e dá para descer quando quiser. Uma <b>temporada</b> dura catorze dias de prática: fixa o foco e o tema, garante uma ou duas cartas por dia e deixa o resto para o sorteio. Coluna de quem passa o dia sentado, Voltar ao chão (que começa e termina com o teste de sentar e levantar) e Noite e sono (curta e suave, com a escada em pausa). Uma escada e uma temporada de cada vez; as duas aparecem nos eixos do dia, e as cartas que elas puseram na aula vêm marcadas acima de cada encaixe.</p>
     <h3>Desafios e conquistas</h3>
-    <p>A aba Desafios traz desafios extras de 30 dias, que correm junto com o baralho, em três grupos. No corpo: Cócoras 30/30 (inspirado em Ido Portal), Pendurar todo dia, Uma perna só, Prancha somada e Flexões espalhadas. Na mente e na respiração: Respiração lenta, Meditação diária e Acordar sem tela. No dia a dia: Chão sem mãos, Lanches de movimento, Descalço, Caminhada ao ar livre e Viver no chão. Os de tempo têm um cronômetro que soma o tempo do dia; os de repetições, um contador. Uma vez por mês, o teste de sentar e levantar dá uma nota de 0 a 10, para acompanhar a evolução. As conquistas reconhecem o caminho: completar todas as cartas de um naipe, atingir as metas da jornada, recomeçar depois de uma pausa, concluir um desafio.</p>
+    <p>Mais abaixo, na mesma aba, ficam os desafios extras de 30 dias, que correm junto com o baralho, em três grupos. No corpo: Cócoras 30/30 (inspirado em Ido Portal), Pendurar todo dia, Uma perna só, Prancha somada e Flexões espalhadas. Na mente e na respiração: Respiração lenta, Meditação diária e Acordar sem tela. No dia a dia: Chão sem mãos, Lanches de movimento, Descalço, Caminhada ao ar livre e Viver no chão. Os de tempo têm um cronômetro que soma o tempo do dia; os de repetições, um contador. Uma vez por mês, o teste de sentar e levantar dá uma nota de 0 a 10, para acompanhar a evolução. As conquistas reconhecem o caminho: completar todas as cartas de um naipe, atingir as metas da jornada, recomeçar depois de uma pausa, concluir um desafio.</p>
     <h3>Treino de respiração</h3>
     <p>O menu “Respiração”, ao lado da Tiragem do dia, abre sessões guiadas: um círculo cresce na inspiração, para nas retenções e diminui na expiração, com som e vibração a cada troca de fase. Movimentos simples, como o gato, as asas e as torções, entram onde ajudam a abrir as costelas e a coluna. São cinco níveis: fundamentos; ritmo e proporções; retenções (kumbhaka); tolerância ao CO2 (respiração reduzida, tabelas e caminhadas sem ar); e práticas intensas (respiração cíclica com retenção, bhastrika e tabelas de O2). Cada nível se abre com oito sessões do anterior e, a partir do terceiro, com o teste BOLT; quem já tem experiência pode liberar todos. As retenções medidas ficam registradas, sem metas a bater. Nas práticas dos níveis 4 e 5: sempre sentado ou deitado, nunca na água ou dirigindo, e não com gestação, epilepsia, doença cardiovascular, hipertensão não controlada, transtorno de pânico, glaucoma ou descolamento de retina.</p>
     <h3>No celular</h3>
@@ -763,6 +797,11 @@ function fNoticias(){
 /* NOTÍCIAS deste app: a mais recente primeiro. A cada atualização, acrescente uma no topo
    (id = data AAAA-MM-DD; -b, -c... se houver mais de uma no mesmo dia). */
 const NOTICIAS = [
+  {id:"2026-12-03-trilhas", titulo:"Trilhas", itens:[
+    "A aba Desafios virou Trilhas, com duas novidades acima dos desafios de 30 dias.",
+    "Escadas: oito progressões, um degrau por vez. A carta do seu degrau entra todo dia na tiragem, e você sobe quando ela sair limpa em dois dias.",
+    "Temporadas: duas semanas com um assunto (coluna, voltar ao chão, noite e sono), que fixam o foco e garantem algumas cartas.",
+    "O resto da aula continua sorteado, como sempre."]},
   {id:"2026-12-02-ferr", titulo:"Uma caixa de ferramentas", itens:[
     "No alto, ao lado da engrenagem, há agora uma caixa de ferramentas para usar fora das cartas.",
     "Temporizador de intervalos: trabalho, descanso e rodadas, com sinais diferentes para cada parte e uma voz que anuncia as rodadas. Dá para treinar sem olhar a tela.",
@@ -1435,10 +1474,16 @@ function eixos(){
   const r = rng(hash(hojeISO+"|eixos|"+reroll));
   const tk=Object.keys(TEMAS), fk=Object.keys(FOCOS);
   const ts=tk[Math.floor(r()*tk.length)], fs=fk[Math.floor(r()*fk.length)];
-  return {
+  const E={
     tema: tema==="sortear"?ts:tema==="livre"?null:tema, temaSort: tema==="sortear",
     foco: foco==="sortear"?fs:foco==="livre"?null:foco, focoSort: foco==="sortear"
   };
+  const T=tempAtiva();
+  if(T){
+    if(T.temas){ E.tema=T.temas[(diaTemp()-1)%T.temas.length]; E.temaSort=false; E.temaTr=true; }
+    if(T.foco!==undefined){ E.foco=T.foco; E.focoSort=false; E.focoTr=true; }
+  }
+  return E;
 }
 function peso(c,E){
   let w=1;
@@ -1449,7 +1494,7 @@ function peso(c,E){
 }
 /* nível como alvo: o nível escolhido pesa mais; os anteriores completam a aula; os acima ficam de fora */
 function pesoNivel(c){
-  const n=+niv;
+  const n=nivEf();
   if(n===1) return 1;
   if(nv(c)===n) return n===3?6:3;
   if(nv(c)===n-1) return n===3?2:1;
@@ -1474,7 +1519,7 @@ function necessidades(picks){
   for(const p of picks) for(const x of p.prep) req.delete(x);
   return [...req];
 }
-let prepInfo = {};
+let prepInfo = {}, fixInfo = {};
 function sortear(cand,w,rand){
   let x=rand()*w.reduce((a,b)=>a+b,0), j=0;
   while(j<cand.length-1&&(x-=w[j])>0) j++;
@@ -1482,15 +1527,37 @@ function sortear(cand,w,rand){
 }
 function tiragem(){
   const E = eixos();
-  const rand = rng(hash([hojeISO,dur,niv,tema,foco,eqs.join(""),reroll].concat(aDois()?[comQuem]:[]).join("|")));
-  const slots = ESTRUT[dur].map((s,i)=>[].concat(aDois()&&ESTRUT_DOIS[dur][i]||s));
+  const DUR=durEf(), NIV=nivEf(), T=tempAtiva();
+  const rand = rng(hash([hojeISO,dur,niv,tema,foco,eqs.join(""),reroll].concat(aDois()?[comQuem]:[]).concat(trilhaSig()).join("|")));
+  const slots = ESTRUT[DUR].map((s,i)=>[].concat(aDois()&&ESTRUT_DOIS[DUR][i]||s));
   /* 1º o Despertar: ele define o que a aula pode exigir (punhos, coluna, ombros, tornozelos e joelhos) */
   const ordem = slots.map((s,i)=>i).sort((a,b)=>(slots[b].includes("despertar")?1:0)-(slots[a].includes("despertar")?1:0)||a-b);
   const usadas = new Set(), res = new Array(slots.length), picks = [], pronto = new Set();
-  prepInfo = {};
+  prepInfo = {}; fixInfo = {};
+  /* cartas da trilha: entram primeiro, cada uma no encaixe do seu naipe */
+  const livre=i=>res[i]===undefined&&!slots[i].includes("encontro");
+  const lugar=c=>{ let i=slots.findIndex((s,j)=>livre(j)&&s.length===1&&s[0]===c.n); return i<0?slots.findIndex((s,j)=>livre(j)&&s.includes(c.n)):i; };
+  const fixas=cartasFixas(NIV), escF=fixas.find(f=>f.origem==="escada");
+  /* uma carta de Despertar garantida pela temporada não pode tomar o lugar do preparo que o degrau exige */
+  const tiraPreparo=x=>x.n==="despertar"&&escF&&escF.c.req.some(r=>!x.prep.includes(r))&&slots.filter((s,j)=>livre(j)&&s.includes("despertar")).length<2;
+  for(const f of fixas){
+    let c=null, i=-1;
+    for(const x of f.alts||[f.c]){ if(usadas.has(x.id)||(f.origem==="temporada"&&tiraPreparo(x))) continue; const j=lugar(x); if(j>=0){ c=x; i=j; break; } }
+    if(i<0&&f.origem==="escada"&&!usadas.has(f.c.id)){ c=f.c; for(let j=slots.length-1;j>=0;j--) if(livre(j)&&!slots[j].some(n=>["principio","ar","despertar","repouso"].includes(n))){i=j;break;} }
+    if(i<0) continue;
+    res[i]=c; usadas.add(c.id); picks.push(c); fixInfo[c.id]=f;
+  }
+  const reqFix=new Set(picks.flatMap(p=>p.req));
   for(const i of ordem){
+    if(res[i]) continue;
     const ns=slots[i], ehDesp=ns.includes("despertar");
-    let cand=C.filter(c=>ns.includes(c.n)&&nv(c)<=+niv&&serveDupla(c)&&!usadas.has(c.id)&&temEq(c));
+    let cand=C.filter(c=>ns.includes(c.n)&&nv(c)<=NIV&&serveDupla(c)&&!usadas.has(c.id)&&temEq(c));
+    if(T&&T.sem){ const calmas=cand.filter(c=>!T.sem(c)); if(calmas.length) cand=calmas; }
+    if(ehDesp){ /* o Despertar prepara primeiro o que a carta fixada pela trilha exige */
+      const falta=[...reqFix].filter(p=>!pronto.has(p));
+      const prep=cand.filter(c=>c.prep.some(p=>falta.includes(p)));
+      if(prep.length){ const mx=Math.max(...prep.map(c=>c.prep.filter(p=>falta.includes(p)).length)); cand=prep.filter(c=>c.prep.filter(p=>falta.includes(p)).length===mx); }
+    }
     if(!ehDesp){
       /* só entram cartas exigentes cujo preparo já está na aula */
       const seguras=cand.filter(c=>c.req.every(r=>pronto.has(r)));
@@ -1501,7 +1568,7 @@ function tiragem(){
     const nl3=picks.filter(p=>nv(p)===3).length;
     const w=cand.map(c=>{
       let x=peso(c,E)*recencia(c)*pesoNivel(c);
-      if(ehDesp&&+niv>=2&&c.prep.some(p=>!pronto.has(p))) x*=+niv===3?12:4;   /* nos níveis mais altos, o Despertar tende a preparar algo */
+      if(ehDesp&&NIV>=2&&c.prep.some(p=>!pronto.has(p))) x*=NIV===3?12:4;   /* nos níveis mais altos, o Despertar tende a preparar algo */
       if(prevF&&c.mv&&c.mv!==prevF.mv) x*=6;          /* equilibra empurrar e puxar */
       if(tras&&c.cp==="neutro") x*=12;                 /* contrapostura depois de extensão forte */
       if(aDois()&&c.du) x*=3;                          /* a dois, preferir cartas que têm versão a dois */
@@ -1549,14 +1616,16 @@ function makeCard(c,flipped){
 
 /* ---------- eixos do dia ---------- */
 function mostrarEixos(){
-  const E=eixos();
-  const pr=$("#dur").selectedOptions[0];
+  const E=eixos(), T=tempAtiva();
+  const pr=$("#dur").querySelector(`option[value="${durEf()}"]`);
+  const trI=x=>x?"<i>✦ temporada</i>":"";
   $("#eixos").innerHTML=`<span class="lbl">Eixos do dia</span>
-    <span class="eixo"><small>Prática</small><b>${pr?pr.text.split(" (")[0].toLowerCase():""}</b></span>
+    ${chipsTrilha()}
+    <span class="eixo"><small>Prática</small><b>${pr?pr.text.split(" (")[0].toLowerCase():""}</b>${trI(T&&T.dur)}</span>
     ${aDois()?`<span class="eixo"><small>Com quem</small><b>${COM_CURTO[comQuem]}</b></span>`:""}
-    <span class="eixo"><small>Tema</small><b>${E.tema?TEMAS[E.tema]:"livre"}</b>${E.temaSort?"<i>✦ sorteado</i>":""}</span>
-    <span class="eixo"><small>Foco</small><b>${E.foco?FOCOS[E.foco]:"livre"}</b>${E.focoSort?"<i>✦ sorteado</i>":""}</span>
-    <span class="eixo"><small>Nível</small><b>${NIVEL[niv]}</b></span>
+    <span class="eixo"><small>Tema</small><b>${E.tema?TEMAS[E.tema]:"livre"}</b>${E.temaSort?"<i>✦ sorteado</i>":trI(E.temaTr)}</span>
+    <span class="eixo"><small>Foco</small><b>${E.foco?FOCOS[E.foco]:"livre"}</b>${E.focoSort?"<i>✦ sorteado</i>":trI(E.focoTr)}</span>
+    <span class="eixo"><small>Nível</small><b>${NIVEL[nivEf()]}</b>${trI(T&&T.niv)}</span>
     <span class="eixo"><small>Equipamento</small><b>${eqs.length?presetNome().toLowerCase():"só o corpo"}</b></span>`;
 }
 
@@ -1667,7 +1736,7 @@ function marcar(c,valor){
   store.set("mn-hist",hist);
   if(valor&&aDois()){ dois[hojeISO]=comQuem; store.set("mn-dois",dois); }
   document.querySelectorAll(`.card[data-id="${c.id}"]`).forEach(e=>e.classList.toggle("done",done.has(c.k)));
-  progresso();renderHist();checarConquistas();
+  progresso();renderHist();checarConquistas();if(!$("#tab-desafios").hidden)renderTrilhas();
 }
 /* anotações por carta e por dia */
 function salvarReg(k,v){
@@ -1690,7 +1759,7 @@ document.addEventListener("input",e=>{if(e.target.matches(".reg input"))salvarRe
 function aviso(txt,tipo){const m=$("#ioMsg");m.textContent=txt;m.className="small io-msg "+(tipo||"")}
 $("#exportar").onclick=()=>{
   const dados={app:"baralho-movimento-natural",versao:2,exportadoEm:new Date().toISOString(),
-    preferencias:{dur,niv,tema,foco,equipamentos:eqs,com:comQuem},historico:hist,dois,anotacoes:reg,desafios:des,testes,respiracao:rsp};
+    preferencias:{dur,niv,tema,foco,equipamentos:eqs,com:comQuem},historico:hist,dois,anotacoes:reg,desafios:des,testes,respiracao:rsp,trilhas:TR};
   const blob=new Blob([JSON.stringify(dados,null,2)],{type:"application/json"});
   const a=document.createElement("a");
   a.href=URL.createObjectURL(blob);a.download=`baralho-movimento-${hojeISO}.json`;
@@ -1770,6 +1839,8 @@ $("#arquivo").onchange=async e=>{
     const bd=new Set(rsp.bolt.map(b=>b.d)); rsp.bolt=rsp.bolt.concat(boltN.filter(b=>!bd.has(b.d)));
   }
   salvarResp();
+  const trN=objOuVazio(dados.trilhas);
+  if(Object.keys(trN).length&&(modo==="substituir"||(!TR.esc&&!TR.temp))){ TR=trN; normTR(); salvarTR(); }
   salvarDes(); store.set("mn-testes",testes);
   const doisN={}; for(const [d,v] of Object.entries(objOuVazio(dados.dois))) if(/^\d{4}-\d{2}-\d{2}$/.test(d)&&(v==="adulto"||v==="crianca")) doisN[d]=v;
   dois = modo==="substituir" ? doisN : {...doisN,...dois}; store.set("mn-dois",dois);
@@ -1815,7 +1886,8 @@ async function distribuir(semAnimacao=false){
   const dr = deck.getBoundingClientRect();
   const els = cartas.map((c,i)=>{
     const slot=document.createElement("div");slot.className="slot";
-    const dir = prepInfo[c.id] ? `<span class="prep">prepara ${prepInfo[c.id].map(p=>NOMES_PREP[p]).join(" e ")}</span>` : `<span>${FOCOS[c.fo[0]]}</span>`;
+    const fx=fixInfo[c.id];
+    const dir = fx ? `<span class="prep tr">${fx.rotulo}</span>` : prepInfo[c.id] ? `<span class="prep">prepara ${prepInfo[c.id].map(p=>NOMES_PREP[p]).join(" e ")}</span>` : `<span>${FOCOS[c.fo[0]]}</span>`;
     slot.innerHTML=`<div class="slot-label"><span>${i+1}. ${S[c.n].nome}</span>${dir}</div>`;
     const el=makeCard(c,false);el.classList.add("dealing");
     slot.appendChild(el);spread.appendChild(slot);return el;
@@ -1867,7 +1939,7 @@ function abrir(c){
     + c.fo.map(f=>`<span class="pill${f===E.foco?" hit":""}">Foco: ${FOCOS[f]}</span>`).join("")
     + (c.n==="encontro"?`<span class="pill">A dois, ${COM_CURTO[c.com]}</span>`:"")
     + `<span class="pill">${histCarta(c.k)}</span>`;
-  $("#m-body").innerHTML = corpoCarta(c) + regHTML(c,"m-reg");
+  $("#m-body").innerHTML = notaEscada(c) + corpoCarta(c) + regHTML(c,"m-reg");
   $("#m-done").textContent = done.has(c.k)?"Desmarcar de hoje":"Marcar como feita hoje";
   m.showModal();
 }
@@ -2421,6 +2493,228 @@ $("#tab-resp").onclick=abrirResp;
  mn-testes:   {srt:[{d:"AAAA-MM-DD", nota:0..10}]}
  mn-cron:     {id, ini:ms} quando um cronômetro de desafio está ligado
  mn-conq:     [nomes de conquistas já anunciadas] */
+/* ---------- trilhas: escadas e temporadas, que temperam a tiragem ----------
+   mn-trilhas: {esc:{id,deg,ini}|null, temp:{id,ini}|null,
+                limpas:{"escada:deg":["AAAA-MM-DD",…]}, concl:{escadas:{id:[datas]}, temporadas:{id:[datas]}}} */
+const ESCADAS = {
+  empurrar:{nome:"Empurrar",desc:"Dos apoios inclinados às flexões nas argolas: a força de empurrar o chão para longe.",
+    d:["forca:Flexão inclinada","forca:Flexão respirada","forca:Mergulho no banco","forca:Mergulho nas paralelas","forca:Flexão pica","forca:Flexão nas argolas"]},
+  puxar:{nome:"Puxar",desc:"Da remada na toalha à barra fixa: a força de trazer o corpo até as mãos.",
+    d:["forca:Remada na toalha","forca:Remada com elástico","forca:Remada australiana","forca:Barra assistida com elástico","forca:Joelhos ao peito pendurado","forca:Barra fixa"]},
+  pernas:{nome:"Pernas",desc:"Da cadeira na parede ao agachamento numa perna só.",
+    d:["forca:Cadeira na parede","forca:Agachamento livre","forca:Afundo alternado","forca:Agachamento búlgaro","equilibrio:Cócoras na ponta","forca:Agachamento pistola"]},
+  centro:{nome:"Centro",desc:"Da prancha respirada ao apoio em L: o tronco firme que liga braços e pernas.",
+    d:["forca:Prancha respirada","forca:Barco","forca:Corpo oco","forca:Apoio nas argolas","forca:Apoio em L"]},
+  tras:{nome:"Coluna para trás",desc:"Das extensões deitadas à roda: abrir a frente do corpo sem apertar a lombar.",
+    d:["forca:Super-homem","postura:Gafanhoto","postura:Camelo","postura:Arco","postura:Roda"],
+    nota:"Nas extensões, “limpa” quer dizer também sem dor na lombar. Depois delas, a aula traz uma contrapostura."},
+  chao:{nome:"Chão",desc:"De levantar do chão aos rolamentos: descer, rolar e subir sem medo.",
+    d:["forca:Levantar do chão","chao:Fuga de quadril","chao:Rolar como tronco","chao:Levantada técnica","chao:Sentar e levantar","chao:Rolamento de ombro","chao:Rolamento para trás"],
+    nota:"Nos rolamentos, chão macio e espaço livre."},
+  equilibrio:{nome:"Equilíbrio",desc:"Do flamingo à meia-lua: ficar de pé sobre cada vez menos base.",
+    d:["equilibrio:Flamingo","equilibrio:Árvore","equilibrio:Passo do tai chi","equilibrio:Águia","equilibrio:Avião","equilibrio:Meia-lua"],
+    nota:"No equilíbrio, “limpa” é sustentar a dose dos dois lados sem pôr o pé no chão."},
+  bichos:{nome:"Quatro apoios",desc:"Da lagarta ao jacaré: andar como os bichos, cada vez mais perto do chão.",
+    d:["bicho:Lagarta mede-palmo","bicho:Caranguejo","bicho:Gorila","bicho:Andar do macaco","bicho:Sapo","bicho:Jacaré"]}
+};
+const TEMPORADAS = {
+  coluna:{nome:"Coluna de quem passa o dia sentado",curto:"Coluna",dias:14,
+    desc:"Duas semanas de prática com a coluna no centro: ondular, girar, abrir as escápulas e fortalecer as costas.",
+    foco:"coluna",temas:["flex","fluidez"],
+    garante:[["despertar:Onda da coluna","despertar:Escápulas ativas","despertar:Inclinações laterais"],
+             ["forca:Y-T-W deitado","postura:Torção sentada","forca:Super-homem","repouso:Torção deitada","repouso:Postura da criança"]]},
+  chao:{nome:"Voltar ao chão",dias:14,teste:true,
+    desc:"Duas semanas para reaprender a descer, ficar e levantar do chão. Começa e termina com o teste de sentar e levantar, para comparar as notas.",
+    foco:"inteiro",temas:["fluidez","forca"],
+    garante:[["chao:Fuga de quadril","chao:Rolar como tronco","chao:Levantada técnica","chao:Sentar e levantar","chao:Troca de quadril sentado"],
+             ["forca:Levantar do chão","forca:Agachamento livre"]]},
+  noite:{nome:"Noite e sono",dias:14,suspende:true,
+    desc:"Uma prática curta e suave para o fim do dia: respiração lenta, nada de saltos nem força intensa, e um repouso longo para fechar.",
+    foco:null,temas:["calma"],niv:1,dur:"curta",
+    garante:[["ar:Respiração 3 por 4","ar:Zumbido da abelha","ar:Respiração abdominal","ar:Respiração completa","ar:Narinas alternadas"],
+             ["repouso:Pernas para o alto","repouso:Contar respirações","repouso:Borboleta deitada","repouso:Postura da criança","repouso:Torção deitada"]],
+    sem:c=>c.n==="forca"||c.te.includes("energia")}
+};
+const LIMPAS_PARA_SUBIR = 2;
+let TR = objOuVazio(store.get("mn-trilhas",{}));
+function normTR(){
+  TR.limpas=objOuVazio(TR.limpas); TR.concl=objOuVazio(TR.concl);
+  TR.concl.escadas=objOuVazio(TR.concl.escadas); TR.concl.temporadas=objOuVazio(TR.concl.temporadas);
+  if(!TR.esc||!ESCADAS[TR.esc.id]) TR.esc=null; else TR.esc.deg=Math.max(0,Math.min(ESCADAS[TR.esc.id].d.length-1,TR.esc.deg|0));
+  if(!TR.temp||!TEMPORADAS[TR.temp.id]) TR.temp=null;
+}
+normTR();
+const salvarTR=()=>store.set("mn-trilhas",TR);
+/* dias de prática (com ao menos uma carta feita) desde o início da temporada, sem contar hoje */
+const diasPraticadosDesde=(ini,ate)=>Object.keys(hist).filter(d=>d>=ini&&d<ate&&(hist[d]||[]).length).length;
+function diaTemp(){ if(!TR.temp) return 0; return Math.min(TEMPORADAS[TR.temp.id].dias, diasPraticadosDesde(TR.temp.ini,hojeISO)+1); }
+function tempAtiva(){ return TR.temp?TEMPORADAS[TR.temp.id]:null; }
+const durEf=()=>{const T=tempAtiva(); return T&&T.dur||dur;};
+const nivEf=()=>{const T=tempAtiva(); return T&&T.niv||+niv;};
+const escadaSuspensa=()=>{const T=tempAtiva(); return !!(T&&T.suspende);};
+function degrauAtual(){ if(!TR.esc) return null; return porChave[ESCADAS[TR.esc.id].d[TR.esc.deg]]||null; }
+const limpasDe=(id,deg)=>TR.limpas[id+":"+deg]||[];
+const prontoSubir=()=>TR.esc&&limpasDe(TR.esc.id,TR.esc.deg).length>=LIMPAS_PARA_SUBIR;
+function trilhaSig(){
+  const s=[];
+  if(TR.esc&&!escadaSuspensa()) s.push("e:"+TR.esc.id+":"+TR.esc.deg);
+  if(TR.temp) s.push("t:"+TR.temp.id+":"+diaTemp());
+  return s;
+}
+/* temporada concluída: ao chegar ao dia seguinte ao último dia de prática, ela se encerra sozinha */
+function checarTemporada(){
+  if(!TR.temp) return;
+  const T=TEMPORADAS[TR.temp.id];
+  if(diasPraticadosDesde(TR.temp.ini,hojeISO)>=T.dias){
+    (TR.concl.temporadas[TR.temp.id]=TR.concl.temporadas[TR.temp.id]||[]).push(hojeISO);
+    TR.ultimaTemp={id:TR.temp.id,fim:hojeISO}; TR.temp=null; salvarTR();
+  }
+}
+checarTemporada();
+/* para cada grupo da temporada, as cartas possíveis hoje, a partir da vez do dia (a 1ª é a preferida) */
+function gruposHoje(niv){
+  const T=tempAtiva(); if(!T) return [];
+  const k=diaTemp()-1;
+  return T.garante.map(g=>g.map((_,j)=>porChave[g[(k+j)%g.length]]).filter(c=>c&&nv(c)<=niv&&temEq(c)&&serveDupla(c))).filter(g=>g.length);
+}
+function garantidasHoje(niv){
+  if(cartasDia.length&&Object.keys(fixInfo).length){ const l=cartasDia.filter(c=>fixInfo[c.id]&&fixInfo[c.id].origem==="temporada"); if(l.length) return l; }
+  const out=[]; for(const g of gruposHoje(niv)){ const c=g.find(x=>!out.includes(x)); if(c) out.push(c); } return out;
+}
+function cartasFixas(niv){
+  /* a temporada escolhe primeiro; a escada, se perder o encaixe do seu naipe, ocupa outro */
+  const f=gruposHoje(niv).map(g=>({c:g[0],alts:g,origem:"temporada",rotulo:"temporada"}));
+  const c=degrauAtual();
+  if(c&&!escadaSuspensa()&&temEq(c)) f.push({c,origem:"escada",rotulo:`escada · degrau ${TR.esc.deg+1}`});
+  return f;
+}
+function chipsTrilha(){
+  let h="";
+  if(TR.esc){ const E=ESCADAS[TR.esc.id], c=degrauAtual();
+    h+=`<button class="eixo trilha" data-trilha title="Abrir as trilhas"><small>Escada</small><b>${E.nome} ${TR.esc.deg+1}/${E.d.length}</b>${escadaSuspensa()?"<i>em pausa hoje</i>":c&&!temEq(c)?"<i>falta equipamento</i>":prontoSubir()?"<i>↑ pronta para subir</i>":""}</button>`; }
+  if(TR.temp){ const T=TEMPORADAS[TR.temp.id];
+    h+=`<button class="eixo trilha" data-trilha title="Abrir as trilhas"><small>Temporada</small><b>${T.curto||T.nome}</b><i>dia ${diaTemp()}/${T.dias}</i></button>`; }
+  return h;
+}
+function abrirTrilhas(){ document.querySelector('.tabs [data-tab="desafios"]').click(); scrollTo({top:0,behavior:"smooth"}); }
+function mudouTrilha(){ salvarTR(); renderTrilhas(); clearTimeout(tEq); tEq=setTimeout(distribuir,300); }
+function marcarLimpa(on){
+  if(!TR.esc) return;
+  const key=TR.esc.id+":"+TR.esc.deg, L=(TR.limpas[key]||[]).filter(d=>d!==hojeISO);
+  if(on){ L.push(hojeISO); const c=degrauAtual(); if(c&&!done.has(c.k)) marcar(c,true); }
+  TR.limpas[key]=L; if(!L.length) delete TR.limpas[key];
+  salvarTR(); mostrarEixos(); renderTrilhas();
+  if(on&&L.length===LIMPAS_PARA_SUBIR){
+    const E=ESCADAS[TR.esc.id];
+    mostrarToast(TR.esc.deg+1<E.d.length?`Escada ${E.nome}: pronta para o próximo degrau. Suba quando quiser, em Trilhas.`:`Escada ${E.nome}: último degrau vencido!`);
+  }
+}
+function subir(d){
+  const E=ESCADAS[TR.esc.id], n=TR.esc.deg+d;
+  if(n<0) return;
+  if(n>=E.d.length){ (TR.concl.escadas[TR.esc.id]=TR.concl.escadas[TR.esc.id]||[]).push(hojeISO); mostrarToast(`Escada ${E.nome} concluída ✓`); TR.esc=null; }
+  else TR.esc.deg=n;
+  mudouTrilha();
+}
+function htmlEscada(id){
+  const E=ESCADAS[id], at=TR.esc&&TR.esc.id===id, conc=(TR.concl.escadas[id]||[]).length;
+  const deg=at?TR.esc.deg:-1;
+  const degs=E.d.map((k,i)=>{const c=porChave[k], st=i<deg?"venc":i===deg?"atual":"";
+    return `<button class="tr-deg ${st}${c&&!temEq(c)?" sem-eq":""}" data-acao="deg" data-n="${i}" title="${c&&!temEq(c)?"Precisa de "+eqTexto(c,"nome").toLowerCase():""}"><span>${i+1}</span>${c?c.t:k}</button>`;}).join("");
+  const cab=`<div class="d-cab"><h3>${E.nome}</h3><span class="small">${E.d.length} degraus</span></div><p class="small">${E.desc}</p>`;
+  if(!at) return `<article class="desafio tr-esc" data-esc="${id}">${cab}
+    <div class="tr-degs">${degs}</div>
+    ${conc?`<p class="small d-ok">Concluída ${conc} ${conc>1?"vezes":"vez"} ✓</p>`:""}
+    <p class="small tr-dica">Toque num degrau para começar dele, ou</p>
+    <div class="d-btns"><button class="btn" data-acao="entrar">Começar do primeiro degrau</button></div></article>`;
+  const c=degrauAtual(), L=limpasDe(id,deg), hoje=L.includes(hojeISO), pronta=L.length>=LIMPAS_PARA_SUBIR, ult=deg===E.d.length-1;
+  const naTir=c&&cartasDia.includes(c);
+  const estado=escadaSuspensa()?`<p class="small tr-aviso">A temporada Noite e sono deixa a escada em pausa: hoje a carta do degrau não entra na tiragem.</p>`
+    :c&&!temEq(c)?`<p class="small tr-aviso">Este degrau precisa de ${eqTexto(c,"nome").toLowerCase()}, que não está na sua lista de equipamentos. Marque o equipamento em “Ajustar a tiragem” ou pule o degrau.</p>`
+    :`<p class="small">${naTir?"A carta do degrau já está na tiragem de hoje.":"A carta do degrau entra na tiragem de hoje."}</p>`;
+  return `<article class="desafio ativo tr-esc" data-esc="${id}">${cab}
+    <div class="tr-degs">${degs}</div>
+    <div class="tr-atual"><small>Degrau ${deg+1} de ${E.d.length}</small><b>${c?c.t:"?"}</b>${c?`<span class="small">${c.d}</span>`:""}</div>
+    ${estado}
+    <div class="tr-limpas"><span class="small">Dias com a carta limpa, na dose toda:</span> ${Array.from({length:LIMPAS_PARA_SUBIR},(_,i)=>`<i class="${i<L.length?"cheio":""}"></i>`).join("")}
+      ${pronta?`<b class="d-ok">${ult?"último degrau vencido":"pronta para subir"}</b>`:""}</div>
+    <div class="d-btns">
+      ${c?`<button class="btn" data-acao="ver">Ver a carta</button>`:""}
+      <button class="btn${hoje?"":" primary"}" data-acao="limpa">${hoje?"Desfazer “limpa hoje”":"✓ Saiu limpa hoje"}</button>
+      ${pronta?`<button class="btn primary" data-acao="subir">${ult?"Concluir a escada":"↑ Subir para o degrau "+(deg+2)}</button>`:""}
+    </div>
+    <div class="small d-rodape"><span>${deg>0?`<button class="link" data-acao="descer">Descer um degrau</button>`:""}${c&&!temEq(c)&&!ult?` <button class="link" data-acao="pular">Pular este degrau</button>`:""}</span><button class="link" data-acao="sair">Deixar a escada</button></div>
+    <p class="small d-dica">Suba quando a carta sair limpa, na dose toda e com boa forma, em ${LIMPAS_PARA_SUBIR} dias diferentes. Ninguém sobe sozinho: a decisão é sua, e dá para descer quando quiser.${E.nota?" "+E.nota:""}</p></article>`;
+}
+function htmlTemporada(id){
+  const T=TEMPORADAS[id], at=TR.temp&&TR.temp.id===id, conc=(TR.concl.temporadas[id]||[]).length;
+  const fixa=[T.dur?"prática curta":"",T.niv?"nível suave":"",T.foco?"foco "+FOCOS[T.foco].toLowerCase():"",T.temas?"tema "+T.temas.map(t=>TEMAS[t].toLowerCase()).join(" e "):""].filter(Boolean).join(" · ");
+  const cab=`<div class="d-cab"><h3>${T.nome}</h3><span class="small">${T.dias} dias</span></div><p class="small">${T.desc}</p><p class="small tr-fixa">Fixa: ${fixa}</p>`;
+  if(!at){
+    const acabou=TR.ultimaTemp&&TR.ultimaTemp.id===id&&diasEntre(TR.ultimaTemp.fim,hojeISO)<=7;
+    return `<article class="desafio" data-temp="${id}">${cab}
+    ${acabou?`<p class="small d-ok">Temporada concluída em ${dataCurta(TR.ultimaTemp.fim)} ✓${T.teste?" Faça o teste de sentar e levantar para comparar com o do início.":""}</p>`:conc?`<p class="small d-ok">Concluída ${conc} ${conc>1?"vezes":"vez"} ✓</p>`:""}
+    <div class="d-btns"><button class="btn" data-acao="entrar">${conc?"Recomeçar a temporada":"Começar a temporada"}</button></div></article>`;
+  }
+  const dia=diaTemp(), feitos=diasPraticadosDesde(TR.temp.ini,hojeISO)+(praticou(hojeISO)?1:0);
+  const segs=Array.from({length:T.dias},(_,i)=>`<i class="${i<feitos?"cheio":i===feitos?"vez":""}"></i>`).join("");
+  const g=garantidasHoje(nivEf());
+  const teste=T.teste&&(dia===1||dia===T.dias)&&!testes.srt.some(r=>r.d===hojeISO);
+  return `<article class="desafio ativo" data-temp="${id}">${cab}
+    <div class="tr-atual"><small>Dia ${dia} de ${T.dias}</small><b>Garantidas hoje</b><span class="small">${g.length?g.map(c=>`<button class="link" data-acao="carta" data-k="${esc(c.k)}">${c.t}</button>`).join(" · "):"nenhuma com o seu equipamento"}</span></div>
+    ${teste?`<p class="small tr-aviso">${dia===1?"Primeiro dia":"Último dia"}: faça o teste de sentar e levantar, logo abaixo, nesta mesma aba.</p>`:""}
+    ${T.suspende&&TR.esc?`<p class="small">Enquanto durar, a escada ${ESCADAS[TR.esc.id].nome} fica em pausa.</p>`:""}
+    <div class="j-barra d-dias" role="progressbar" aria-valuemin="0" aria-valuemax="${T.dias}" aria-valuenow="${feitos}" aria-label="Dias de prática">${segs}</div>
+    <div class="small d-rodape"><span>Começou em ${dataCurta(TR.temp.ini)} · conta os dias em que você pratica</span><button class="link" data-acao="sair">Encerrar</button></div></article>`;
+}
+function renderTrilhas(){
+  if(!$("#tr-escadas")) return;
+  const ordE=Object.keys(ESCADAS).sort((a,b)=>(TR.esc&&TR.esc.id===b?1:0)-(TR.esc&&TR.esc.id===a?1:0));
+  const ordT=Object.keys(TEMPORADAS).sort((a,b)=>(TR.temp&&TR.temp.id===b?1:0)-(TR.temp&&TR.temp.id===a?1:0));
+  $("#tr-escadas").innerHTML=ordE.map(htmlEscada).join("");
+  $("#tr-temp").innerHTML=ordT.map(htmlTemporada).join("");
+}
+function comecarEscada(id,deg){
+  if(TR.esc&&TR.esc.id!==id&&!confirm(`Trocar a escada ${ESCADAS[TR.esc.id].nome} por ${ESCADAS[id].nome}? O que você registrou na outra fica guardado.`)) return;
+  TR.esc={id,deg,ini:hojeISO}; mudouTrilha();
+}
+$("#tr-escadas").addEventListener("click",e=>{
+  const b=e.target.closest("[data-acao]"); if(!b) return;
+  const id=b.closest("[data-esc]").dataset.esc, ac=b.dataset.acao, at=TR.esc&&TR.esc.id===id;
+  if(ac==="entrar") comecarEscada(id,0);
+  else if(ac==="deg"){ const n=+b.dataset.n;
+    if(at){ if(n!==TR.esc.deg&&confirm(`Ir para o degrau ${n+1} (${porChave[ESCADAS[id].d[n]].t})?`)){ TR.esc.deg=n; mudouTrilha(); } }
+    else comecarEscada(id,n); }
+  else if(ac==="ver"){ const c=degrauAtual(); if(c) abrir(c); }
+  else if(ac==="limpa") marcarLimpa(!limpasDe(id,TR.esc.deg).includes(hojeISO));
+  else if(ac==="subir") subir(1);
+  else if(ac==="descer") subir(-1);
+  else if(ac==="pular") subir(1);
+  else if(ac==="sair"){ if(confirm(`Deixar a escada ${ESCADAS[id].nome}? O que você registrou fica guardado.`)){ TR.esc=null; mudouTrilha(); } }
+});
+$("#tr-temp").addEventListener("click",e=>{
+  const b=e.target.closest("[data-acao]"); if(!b) return;
+  const id=b.closest("[data-temp]").dataset.temp, ac=b.dataset.acao;
+  if(ac==="carta"){ const c=porChave[b.dataset.k]; if(c) abrir(c); }
+  else if(ac==="entrar"){
+    if(TR.temp&&!confirm(`Encerrar a temporada ${TEMPORADAS[TR.temp.id].nome} e começar ${TEMPORADAS[id].nome}?`)) return;
+    TR.temp={id,ini:hojeISO}; mudouTrilha();
+  }
+  else if(ac==="sair"){ if(confirm(`Encerrar a temporada ${TEMPORADAS[id].nome} antes do fim?`)){ TR.temp=null; mudouTrilha(); } }
+});
+/* na ficha da carta do degrau: registrar que saiu limpa */
+function notaEscada(c){
+  if(!TR.esc||degrauAtual()!==c) return "";
+  const E=ESCADAS[TR.esc.id], L=limpasDe(TR.esc.id,TR.esc.deg), hoje=L.includes(hojeISO);
+  return `<div class="note tr-note"><b>Escada ${E.nome} · degrau ${TR.esc.deg+1} de ${E.d.length}</b>
+    Saiu limpa, na dose toda e com boa forma? Com ${LIMPAS_PARA_SUBIR} dias assim, o próximo degrau fica pronto (${Math.min(L.length,LIMPAS_PARA_SUBIR)} de ${LIMPAS_PARA_SUBIR}).
+    <div><button class="btn${hoje?"":" primary"}" data-limpa="${hoje?0:1}">${hoje?"Desfazer “limpa hoje”":"✓ Saiu limpa hoje"}</button></div></div>`;
+}
+$("#m-body").addEventListener("click",e=>{
+  const b=e.target.closest("[data-limpa]"); if(!b) return;
+  marcarLimpa(b.dataset.limpa==="1"); $("#modal").close();
+});
+
 const CAT_DESAFIO = {corpo:"Corpo",mente:"Mente e respiração",dia:"Movimento no dia a dia"};
 /* tipo: "tempo" (segundos somados com cronômetro), "vezes" (repetições contadas) ou "marca" (feito / não feito) */
 const DESAFIOS = {
@@ -2587,7 +2881,7 @@ function renderTeste(){
   ["#t-ad","#t-dd","#t-as","#t-ds"].forEach(s=>$(s).onchange=()=>$("#t-nota").textContent=fmtNota(calc()));
   $("#t-salvar").onclick=()=>{
     testes.srt=testes.srt.filter(r=>r.d!==hojeISO).concat([{d:hojeISO,nota:calc()}]);
-    store.set("mn-testes",testes); renderTeste(); checarConquistas();
+    store.set("mn-testes",testes); renderTeste(); renderTrilhas(); checarConquistas();
   };
 }
 
@@ -2652,7 +2946,7 @@ function mostrarToast(txt){
   clearTimeout(tToast); tToast=setTimeout(()=>t.hidden=true,5000);
 }
 $("#toast").onclick=()=>$("#toast").hidden=true;
-function renderPainelDesafios(){ renderDesafios(); renderTeste(); renderConquistas(); }
+function renderPainelDesafios(){ renderTrilhas(); renderDesafios(); renderTeste(); renderConquistas(); }
 checarConquistas();
 
 /* ---------- aplicativo: instalação, uso sem internet e dados persistentes ---------- */
@@ -2675,7 +2969,7 @@ if(matchMedia("(display-mode: standalone)").matches||navigator.standalone) pedir
 
 /* ---------- ajustar a tiragem: aberto em telas largas, fechado no celular ---------- */
 if(matchMedia("(min-width:760px)").matches) $("#ajustar").open=true;
-$("#eixos").addEventListener("click",()=>{ const d=$("#ajustar"); d.open=true; d.scrollIntoView({block:"nearest",behavior:"smooth"}); });
+$("#eixos").addEventListener("click",e=>{ if(e.target.closest("[data-trilha]")){ abrirTrilhas(); return; } const d=$("#ajustar"); d.open=true; d.scrollIntoView({block:"nearest",behavior:"smooth"}); });
 
 /* ---------- configurações e Como usar ---------- */
 /* ---------- ferramentas: temporizador de intervalos (fora das cartas; só as preferências ficam guardadas) ---------- */
