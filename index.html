@@ -146,6 +146,33 @@ dialog::backdrop{background:rgba(20,16,12,.55)}
 
 header{position:relative}
 .h-tit{padding-right:52px}
+.cfg-btn.ferr-btn{right:50px;display:flex;align-items:center;justify-content:center}
+header .h-tit{padding-right:102px}
+@media (min-width:561px){header .tabs{margin-right:102px}}
+dialog.ferr{--c:var(--back1)}
+#ferr-corpo{flex:1;overflow:auto;padding:18px 22px}
+#ferr-corpo .kicker{color:var(--c);font-weight:600;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+#ferr-corpo h2{font-size:clamp(26px,5vw,34px);margin:4px 0 8px;line-height:1.1}
+.iv-campo{margin:10px 0}
+.iv-campo>b{display:block;font-size:14px;margin-bottom:4px}
+.iv-chips{display:flex;flex-wrap:wrap;gap:6px}
+.iv-chips .chip{padding:6px 14px}
+.iv-passo{align-items:center;gap:14px}
+.iv-passo span{font-family:Fraunces,Georgia,serif;font-size:24px;min-width:2ch;text-align:center}
+.iv-ir{width:100%;padding:14px;font-size:17px;margin:4px 0 14px}
+.iv-resp{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;border-left:4px solid var(--s-ar)}
+.iv-resp small{display:block;color:var(--muted);font-size:13px}
+.iv-feito{border-left:4px solid var(--c);background:var(--bg);border-radius:0 12px 12px 0;padding:12px 14px;margin:0 0 14px}
+.iv-painel{min-height:58vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border-radius:18px;padding:20px;background:var(--bg);transition:background .3s}
+.iv-painel[data-fase="trab"]{background:var(--back1);color:#fff}
+.iv-painel[data-fase="desc"]{background:color-mix(in srgb,var(--s-ar) 22%,var(--paper))}
+.iv-fase{font-size:clamp(22px,6vw,34px);font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+.iv-tempo{font-family:Fraunces,Georgia,serif;font-size:clamp(84px,26vw,170px);line-height:1;font-variant-numeric:tabular-nums;margin:8px 0}
+.iv-rod{font-size:20px}
+.iv-prox{opacity:.75;margin-top:6px}
+.iv-painel[data-fase="trab"] .small{color:#fff}
+.iv-bts{display:grid;grid-template-columns:2fr 1fr 1fr;gap:8px;margin-top:12px}
+.iv-bts .btn{padding:14px 10px}
 .cfg-btn{position:absolute;top:0;right:0;width:42px;height:42px;padding:0;font-size:22px;line-height:1;border-radius:999px;background:var(--paper)}
 dialog.cfg{--c:var(--back1)}
 dialog.cfg-guia{max-width:720px}
@@ -397,6 +424,7 @@ dialog.f-noti::backdrop{background:rgba(20,16,12,.55)}
 <body>
 <div class="wrap">
   <header>
+    <button class="btn cfg-btn ferr-btn" id="abrir-ferr" aria-haspopup="dialog" aria-label="Ferramentas" title="Ferramentas"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 9h18v10H3z"/><path d="M9 9V6.3h6V9"/><path d="M3 13.2h18"/><path d="M10.4 12v2.6h3.2V12"/></g></svg></button>
     <button class="btn cfg-btn f-noti-ponto" id="abrir-config" aria-haspopup="dialog" aria-label="Configurações" title="Configurações">⚙</button>
     <div class="h-tit">
       <h1>Clareira</h1>
@@ -624,6 +652,11 @@ dialog.f-noti::backdrop{background:rgba(20,16,12,.55)}
   <div class="r-ctrl" id="r-ctrl"></div>
 </dialog>
 
+<dialog id="ferr" class="aula ferr" aria-label="Ferramentas">
+  <div class="a-top"><span><b>Ferramentas</b> · fora das cartas</span><span class="a-topbtns"><button class="btn" id="ferr-sair">Sair</button></span></div>
+  <div id="ferr-corpo"></div>
+</dialog>
+
 <dialog id="aula" class="aula" aria-label="Modo aula">
   <div class="a-top"><span id="a-prog"></span><span class="a-topbtns"><button class="btn voz" id="a-voz" aria-pressed="false" title="Ler a carta em voz alta" aria-label="Ler em voz alta">🔊</button><button class="btn" id="a-sair">Sair</button></span></div>
   <div class="a-card" id="a-card"></div>
@@ -730,6 +763,10 @@ function fNoticias(){
 /* NOTÍCIAS deste app: a mais recente primeiro. A cada atualização, acrescente uma no topo
    (id = data AAAA-MM-DD; -b, -c... se houver mais de uma no mesmo dia). */
 const NOTICIAS = [
+  {id:"2026-12-02-ferr", titulo:"Uma caixa de ferramentas", itens:[
+    "No alto, ao lado da engrenagem, há agora uma caixa de ferramentas para usar fora das cartas.",
+    "Temporizador de intervalos: trabalho, descanso e rodadas, com sinais diferentes para cada parte e uma voz que anuncia as rodadas. Dá para treinar sem olhar a tela.",
+    "A Respiração continua na sua aba, e a caixa tem um atalho para ela."]},
   {id:"2026-12-02", titulo:"Nasce o Largo, a praça de todos os apps", itens:[
     "O Largo reúne todos os apps num lugar só: Clareira, Mirante, Coxia, Oficina, Varanda, Claraboia e Galpão, com uma pergunta rápida para ajudar a escolher por onde começar e as novidades de todos juntas. Fica em nelsonsntn.github.io/largo.",
     "Nos ajustes (⚙) há agora um item para voltar ao Largo."]},
@@ -2641,6 +2678,89 @@ if(matchMedia("(min-width:760px)").matches) $("#ajustar").open=true;
 $("#eixos").addEventListener("click",()=>{ const d=$("#ajustar"); d.open=true; d.scrollIntoView({block:"nearest",behavior:"smooth"}); });
 
 /* ---------- configurações e Como usar ---------- */
+/* ---------- ferramentas: temporizador de intervalos (fora das cartas; só as preferências ficam guardadas) ---------- */
+const FI=Object.assign({trab:30,desc:15,rod:8,prep:10,voz:true},store.get("mn-ferr",{}));
+const salvarFI=()=>store.set("mn-ferr",FI);
+let IV=null, ivCtx=null, ivWake=null;
+function ivTom(f,dur,vol){ try{ ivCtx=ivCtx||new (window.AudioContext||window.webkitAudioContext)(); if(ivCtx.state==="suspended") ivCtx.resume();
+  const o=ivCtx.createOscillator(),g=ivCtx.createGain(),t=ivCtx.currentTime; o.type="triangle"; o.frequency.value=f;
+  g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(vol,t+0.01); g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+  o.connect(g).connect(ivCtx.destination); o.start(t); o.stop(t+dur+0.05);}catch{} }
+const ivFmt=s=>Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0");
+const ivTot=()=>FI.rod*FI.trab+(FI.rod-1)*FI.desc;
+async function ivAcesa(){ try{ if("wakeLock" in navigator&&!ivWake){ ivWake=await navigator.wakeLock.request("screen"); ivWake.addEventListener("release",()=>ivWake=null); } }catch{} }
+function ivApaga(){ try{ ivWake&&ivWake.release(); }catch{} ivWake=null; }
+document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible"&&IV&&!IV.fimTudo) ivAcesa(); });
+function ivComecar(){
+  ivParar(); const segs=[];
+  if(FI.prep) segs.push({t:"prep",seg:FI.prep,rot:"Prepare-se"});
+  for(let i=1;i<=FI.rod;i++){ segs.push({t:"trab",seg:FI.trab,rot:"Trabalho",r:i}); if(i<FI.rod&&FI.desc) segs.push({t:"desc",seg:FI.desc,rot:"Descanso",r:i}); }
+  ivTom(660,0.12,0.2); IV={segs,i:-1,fim:0,resta:0,pausado:false,ult:null,timer:null,fimTudo:false};
+  ivSeg(0); IV.timer=setInterval(ivTick,200); ivAcesa(); pintarFerr();
+}
+function ivSeg(i){
+  const s=IV.segs[i]; IV.i=i; IV.resta=s.seg; IV.fim=Date.now()+s.seg*1000; IV.ult=null;
+  if(s.t==="trab"){ ivTom(880,0.5,0.32); if(FI.voz) falar(s.r===FI.rod&&FI.rod>1?"Última rodada. Vai.":`Rodada ${s.r}. Vai.`); }
+  else if(s.t==="desc"){ ivTom(523,0.6,0.28); if(FI.voz) falar("Descanso."); }
+  else if(FI.voz) falar(`Prepare-se. ${FI.rod} rodadas de ${FI.trab} segundos.`);
+  ivVer();
+}
+function ivTick(){
+  if(!IV||IV.pausado||IV.fimTudo) return;
+  const r=(IV.fim-Date.now())/1000;
+  if(r<=0){ IV.i+1<IV.segs.length?ivSeg(IV.i+1):ivFim(); return; }
+  const c=Math.ceil(r); if(c<=3&&c!==IV.ult){ IV.ult=c; ivTom(660,0.12,0.18); }
+  IV.resta=r; ivVer();
+}
+function ivVer(){
+  if(!IV) return; const s=IV.segs[IV.i], d=$("#iv-painel"); if(!d) return;
+  d.dataset.fase=s.t;
+  $("#iv-fase").textContent=IV.pausado?"Pausado":s.rot;
+  $("#iv-tempo").textContent=ivFmt(Math.ceil(IV.resta));
+  $("#iv-rod").textContent=s.r?`Rodada ${s.r} de ${FI.rod}`:`${FI.rod} rodadas pela frente`;
+  const prox=IV.segs[IV.i+1]; $("#iv-prox").textContent=prox?`Depois: ${prox.rot.toLowerCase()} · ${prox.seg} s`:"Depois: fim";
+}
+function ivFim(){
+  clearInterval(IV.timer); IV.fimTudo=true; ivTom(880,0.4,0.3); setTimeout(()=>ivTom(1175,0.8,0.3),350);
+  try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch{}
+  if(FI.voz) falar("Fim. Respire e solte."); ivApaga(); pintarFerr();
+}
+function ivParar(){ if(IV){ clearInterval(IV.timer); IV=null; } ivApaga(); }
+function ivPausa(){
+  if(!IV||IV.fimTudo) return;
+  if(IV.pausado){ IV.fim=Date.now()+IV.resta*1000; IV.pausado=false; } else { IV.resta=Math.max(0,(IV.fim-Date.now())/1000); IV.pausado=true; calar(); }
+  $("#iv-pausa").textContent=IV.pausado?"Continuar":"Pausar"; ivVer();
+}
+function ivPular(){ if(!IV||IV.fimTudo) return; IV.pausado=false; $("#iv-pausa").textContent="Pausar"; IV.i+1<IV.segs.length?ivSeg(IV.i+1):ivFim(); }
+function fiSet(k,v){ FI[k]=v; salvarFI(); pintarFerr(); }
+function fiPasso(k,d,min,max){ FI[k]=Math.max(min,Math.min(max,FI[k]+d)); salvarFI(); pintarFerr(); }
+function pintarFerr(){
+  const el=$("#ferr-corpo"), ch=(k,vals,suf)=>`<div class="iv-chips">${vals.map(v=>`<button class="chip" aria-pressed="${FI[k]===v}" onclick="fiSet('${k}',${v})">${v}${suf}</button>`).join("")}</div>`;
+  if(IV&&!IV.fimTudo){
+    el.innerHTML=`<div class="iv-painel" id="iv-painel"><div class="iv-fase" id="iv-fase"></div><div class="iv-tempo" id="iv-tempo" aria-live="off"></div>
+      <div class="iv-rod" id="iv-rod"></div><div class="iv-prox small" id="iv-prox"></div></div>
+      <div class="iv-bts"><button class="btn primary" id="iv-pausa" onclick="ivPausa()">${IV.pausado?"Continuar":"Pausar"}</button><button class="btn" onclick="ivPular()">Pular</button><button class="btn" onclick="ivParar();pintarFerr()">Parar</button></div>`;
+    ivVer(); return;
+  }
+  let h="";
+  if(IV&&IV.fimTudo){ h+=`<div class="iv-feito"><b>Feito.</b> ${FI.rod} rodadas de ${FI.trab} s. Respire e solte.</div>`; IV=null; }
+  h+=`<div class="kicker">Temporizador de intervalos</div><h2>Trabalho e descanso</h2>
+    <p class="small" style="margin:0 0 10px">Para repetir um movimento em rodadas: agachar, saltar, rastejar, carregar. Um sinal agudo começa o trabalho, um grave começa o descanso, e três bipes curtos avisam o fim de cada parte. Dá para usar sem olhar a tela.</p>
+    <div class="iv-campo"><b>Trabalho</b>${ch("trab",[20,30,40,45,60],"s")}</div>
+    <div class="iv-campo"><b>Descanso</b>${ch("desc",[10,15,20,30,60],"s")}</div>
+    <div class="iv-campo"><b>Rodadas</b><div class="iv-chips iv-passo"><button class="chip" onclick="fiPasso('rod',-1,1,30)" aria-label="Uma rodada a menos">−</button><span>${FI.rod}</span><button class="chip" onclick="fiPasso('rod',1,1,30)" aria-label="Uma rodada a mais">+</button></div></div>
+    <div class="iv-campo"><b>Antes de começar</b>${ch("prep",[0,5,10],"s")}</div>
+    <label class="t-chk" style="display:flex;margin:8px 0"><input type="checkbox" ${FI.voz?"checked":""} onchange="fiSet('voz',this.checked)"> Voz que anuncia as rodadas</label>
+    <p class="small" style="margin:0 0 10px">${FI.rod} × ${FI.trab} s, com ${FI.rod-1} ${FI.rod-1===1?"descanso":"descansos"} de ${FI.desc} s: ${ivFmt(ivTot())} no todo.</p>
+    <button class="btn primary iv-ir" onclick="ivComecar()">Começar</button>
+    <div class="iv-resp"><div><b>Respiração</b><small>O treino guiado em blocos continua na sua aba, ao lado da Tiragem do dia.</small></div><button class="btn" onclick="$('#ferr').close();abrirResp()">Abrir</button></div>
+    <p class="small" style="margin-top:14px">O nível de cada carta vale aqui também: pare se doer ou se faltar o ar, e ajuste o tempo ao seu dia.</p>`;
+  el.innerHTML=h;
+}
+function abrirFerr(){ pintarFerr(); $("#ferr").showModal(); }
+$("#abrir-ferr").onclick=abrirFerr;
+$("#ferr-sair").onclick=()=>{ $("#ferr").close(); };
+$("#ferr").addEventListener("close",()=>{ ivParar(); calar(); });
 $("#abrir-config").onclick=()=>{ $("#cfg-instalar").hidden=!pedidoInstalar; $("#config").showModal(); };
 $("#cfg-guia").onclick=()=>{ $("#guia").showModal(); $("#guia .m-body").scrollTop=0; };
 function abrirBaralho(){ if(!$("#config").open) $("#config").showModal(); filtrar(); $("#dlg-baralho").showModal(); }
