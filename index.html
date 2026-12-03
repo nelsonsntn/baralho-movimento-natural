@@ -942,7 +942,7 @@ function fNoticias(){
    Cada app é uma nota do acorde Ré maior pentatônico; o Largo toca todas.
    Uso no app:
      fSomIniciar("galpao")      — id: largo, clareira, mirante, coxia, oficina,
-                                   varanda, galpao, claraboia, claustro, jardim
+                                   varanda, galpao, claraboia, claustro, jardim, caramanchao
      A abertura toca uma vez ao abrir. Se o navegador segura o som até um toque,
      aparece a tela Entrar (ícone, nome, rua do app); tocar nela toca a abertura.
      Vale também ao voltar depois de 10 min fora. A transição
@@ -952,7 +952,7 @@ function fNoticias(){
      (localStorage "familia-som", mesmo endereço clarejo.com.br).
    ===================================================================== */
 (function(){
-const N={D3:146.83,E3:164.81,A3:220,D4:293.66,E4:329.63,Fs4:369.99,A4:440,B4:493.88,D5:587.33,Fs5:739.99,A5:880,D6:1174.66,A6:1760};
+const N={D3:146.83,E3:164.81,A3:220,B3:246.94,D4:293.66,E4:329.63,Fs4:369.99,A4:440,B4:493.88,D5:587.33,Fs5:739.99,A5:880,D6:1174.66,A6:1760};
 const VOL=0.4, CHAVE="familia-som";
 let ctx=null,out,wet,nbuf,APP=null,tocouAbertura=false,querAbertura=false,ultimaAbertura=0,saiuEm=0;
 
@@ -1044,10 +1044,13 @@ const S={
    transicao:t=>I.lapis(t)},
  claustro:{ping:t=>{I.pura(N.E4,t,.5,.12);I.pura(N.B4,t,.5,.08);},
    abrir:t=>{I.pura(N.E4,t,1.4);I.pura(N.B4,t+.32,1.1);},transicao:t=>I.pagina(t)},
+ caramanchao:{ping:t=>{I.madeira(N.B3,t,.4);I.clique(t,.12,1800);},
+   abrir:t=>{I.madeira(N.B3,t,.38);I.clique(t,.14,1800);I.madeira(N.B3*1.5,t+.34,.32);I.clique(t+.34,.12,2100);I.pura(N.B3,t+.62,1.2,.08);I.pura(N.Fs4,t+.62,1.2,.05);},
+   transicao:t=>{I.madeira(N.B3*2,t,.22);I.clique(t,.08,2000);}},
  jardim:{ping:t=>I.gota(N.A4,t,.28),
    abrir:t=>{I.passaro(N.A6*1.2,t);I.gota(N.A4,t+.5);I.gota(N.A5,t+.78,.18);},transicao:t=>I.gota(N.A5,t,.6)}
 };
-const ORDEM=["coxia","galpao","oficina","clareira","claustro","varanda","jardim","mirante","claraboia"];
+const ORDEM=["coxia","galpao","oficina","clareira","claustro","caramanchao","varanda","jardim","mirante","claraboia"];
 S.largo={
   abrir:t=>{ORDEM.forEach((id,i)=>S[id].ping(t+i*.11));[N.D3,N.A3,N.Fs4,N.D5].forEach(f=>I.pura(f,t+ORDEM.length*.11,1.6,.07));},
   transicao:(t,alvo)=>{(S[alvo]&&S[alvo].ping?S[alvo]:S.mirante).ping(t);}
@@ -1078,7 +1081,8 @@ const ENTRADA={
   claraboia:{nome:"Claraboia",rua:"Belas artes",cor:"#5b4b8a",fundo:"#f5f2ea"},
   galpao:{nome:"Galpão",rua:"Mãos",cor:"#4b5563",fundo:"#e6e6e2"},
   claustro:{nome:"Claustro",rua:"Estudo",cor:"#6b6658",fundo:"#efece4"},
-  jardim:{nome:"Jardim",rua:"Vida em comum",cor:"#7d6a4f",fundo:"#f1ece3"}
+  jardim:{nome:"Jardim",rua:"Vida em comum",cor:"#7d6a4f",fundo:"#f1ece3"},
+  caramanchao:{nome:"Caramanchão",rua:"Jogos de tabuleiro",cor:"#4b3527",fundo:"#f4efe6"}
 };
 let entradaEl=null;
 function mostraEntrada(){
