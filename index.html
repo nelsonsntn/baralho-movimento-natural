@@ -552,7 +552,7 @@ dialog.f-noti::backdrop{background:rgba(20,16,12,.55)}
   <div class="m-body">
     <button class="cfg-item" onclick="fSomAlternar()"><span><b>Sons</b><small>Abertura e troca de aba · vale para todos os apps</small></span><span class="fsom-estado">Ligado</span></button>
     <button class="cfg-item" id="cfg-noti" onclick="fNoticias()"><span><b>Notícias</b><small class="fni-sub">O que mudou em cada atualização</small></span><span aria-hidden="true"><span class="fni-ponto"></span>›</span></button>
-    <button class="cfg-item" id="cfg-largo" onclick="location.href='https://nelsonsntn.github.io/largo/'"><span><b>← Voltar ao Largo</b><small>Todos os apps num lugar só</small></span><span aria-hidden="true">›</span></button>
+    <button class="cfg-item" id="cfg-largo" onclick="location.href='https://clarejo.com.br/largo/'"><span><b>← Voltar ao Largo</b><small>Todos os apps num lugar só</small></span><span aria-hidden="true">›</span></button>
     <button class="cfg-item" id="cfg-guia"><span><b>Como usar</b><small>Para que serve o baralho, o arco da aula, os eixos, a respiração, os desafios e o uso no celular</small></span><span aria-hidden="true">›</span></button>
     <button class="cfg-item" id="cfg-instalar" hidden><span><b>Instalar no aparelho</b><small>Ícone na tela inicial e uso sem internet</small></span><span aria-hidden="true">›</span></button>
     <button class="cfg-item" id="cfg-percurso"><span><b>Seu percurso</b><small>Dias praticados, últimos 28 dias, exportar, importar e apagar o histórico</small></span><span aria-hidden="true">›</span></button>
@@ -811,7 +811,7 @@ function fNoticias(){
      toca ao trocar de aba (.f-abas button, .tabs [role=tab]) ou com fSomTransicao().
      Ajustes: fSomAlternar() liga/desliga; fSomEstado() devolve "Ligado"/"Desligado";
      elementos .fsom-estado recebem o texto. A escolha vale para todos os apps
-     (localStorage "familia-som", mesmo endereço nelsonsntn.github.io).
+     (localStorage "familia-som", mesmo endereço clarejo.com.br).
    ===================================================================== */
 (function(){
 const N={D3:146.83,E3:164.81,A3:220,D4:293.66,E4:329.63,Fs4:369.99,A4:440,B4:493.88,D5:587.33,Fs5:739.99,A5:880,D6:1174.66,A6:1760};
@@ -1021,6 +1021,11 @@ fSomIniciar("clareira");
 /* NOTÍCIAS deste app: a mais recente primeiro. A cada atualização, acrescente uma no topo
    (id = data AAAA-MM-DD; -b, -c... se houver mais de uma no mesmo dia). */
 const NOTICIAS = [
+  {id:"2026-12-03-endereco", titulo:"Endereço novo: clarejo.com.br", itens:[
+    "Os apps da família ganharam casa própria. Agora a Clareira fica em clarejo.com.br/clareira, e o endereço antigo continua funcionando: ele traz você para cá.",
+    "Por ser um endereço novo, o navegador o trata como outro site: o que você tinha salvo no endereço antigo não veio junto, e o percurso recomeça aqui.",
+    "Se você tinha instalado o app no celular, abra clarejo.com.br/clareira e instale de novo. Depois pode apagar o ícone antigo."
+  ]},
   {id:"2026-12-03-sons", titulo:"Um som para abrir", itens:[
     "Agora a Clareira tem som próprio ao abrir: vento e duas notas de flauta. Ao trocar de aba, folhas.",
     "Cada app da família tem a sua nota, e todas formam um mesmo acorde. No Largo, elas tocam juntas.",

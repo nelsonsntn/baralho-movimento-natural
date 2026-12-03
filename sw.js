@@ -1,6 +1,6 @@
 /* Service worker da Clareira: guarda o aplicativo para funcionar sem internet.
    A versão muda a cada atualização (atualizar.sh), e o cache antigo é descartado. */
-const VERSAO="baralho-20261203-012418";
+const VERSAO="baralho-20261203-061421";
 const ESSENCIAIS=["./","./index.html","./manifest.webmanifest","./icone.svg","./icone-180.png","./icone-192.png","./icone-512.png","./icone-mascara-512.png"];
 
 self.addEventListener("install",e=>{
