@@ -1163,6 +1163,9 @@ fSomIniciar("clareira");
 /* NOTÍCIAS deste app: a mais recente primeiro. A cada atualização, acrescente uma no topo
    (id = data AAAA-MM-DD; -b, -c... se houver mais de uma no mesmo dia). */
 const NOTICIAS = [
+  {id:"2026-12-05-largo", titulo:"Direto pelo Largo", itens:[
+    "Os caminhos do “Como está hoje?”, no Largo, agora abrem este app direto na prática certa, sem precisar procurar."
+  ]},
   {id:"2026-12-03-enxuta", titulo:"Tudo num lugar, como nos outros apps", itens:[
     "No fim da Tiragem do dia há agora “＋ Acrescentar ao dia”: a respiração guiada, as trilhas, uma carta avulsa do baralho e o temporizador, num lugar só.",
     "O alto da tela ficou igual ao dos outros apps da família. Nada mudou no baralho nem no seu percurso."
@@ -3471,6 +3474,15 @@ document.querySelectorAll("dialog.cfg [data-fechar]").forEach(b=>b.onclick=()=>b
 document.querySelectorAll("dialog.cfg").forEach(d=>d.addEventListener("click",e=>{ if(e.target===d) d.close(); }));
 
 /* ---------- gesto de voltar do celular: faz o mesmo que os botões de voltar/fechar ---------- */
+/* ?abrir=despertar|respiracao (vindo do Largo): lido e tirado do endereço antes da guarda do botão Voltar. */
+const ABRIR_PEDIDO=(()=>{ try{ const u=new URL(location.href), a=u.searchParams.get("abrir"); if(!a) return null; u.searchParams.delete("abrir"); history.replaceState(history.state,"",u.pathname+u.search+u.hash); return a; }catch(e){ return null; } })();
+function abrirPedido(){
+  if(ABRIR_PEDIDO==="respiracao") return abrirResp();
+  if(ABRIR_PEDIDO==="despertar"){   // o Baralho só com o naipe Despertar
+    ["#f-esc","#f-tema","#f-foco","#f-niv","#f-eq","#f-hist"].forEach(id=>{ $(id).value=""; });
+    fNaipe="despertar"; abrirBaralho();
+  }
+}
 function guardaVoltar(){ if(!(history.state&&history.state.mnGuarda)) history.pushState({mnGuarda:1},""); }
 window.addEventListener("popstate",()=>{
   const d=[...document.querySelectorAll("dialog[open]")].pop();
@@ -3482,6 +3494,7 @@ guardaVoltar();
 document.addEventListener("pointerdown",guardaVoltar,{capture:true,once:true});
 
 inicio();
+abrirPedido();   // abre por cima, sem esperar a animação das cartas
 fNotiIniciar({lista:NOTICIAS, chave:"mn-noticias", app:"Clareira", artigo:"na", jaUsava:NOTI_JA_USAVA});
 </script>
 </body>
